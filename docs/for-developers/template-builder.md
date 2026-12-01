@@ -543,10 +543,11 @@ Known behaviour of the applications:
 - **Embedded fonts.** LibreOffice uses embedded fonts from DOCX and ODT, also when converting to PDF. Word uses
   them from DOCX too (not tested automatically).
 - **Cell padding.** With a 1 pt border, cell text in DOCX and ODT can be up to 2 pt apart in LibreOffice.
-- **Space at the top of a page after a page break.** Word, and LibreOffice opening a DOCX, drop the space before of
-  the paragraph that follows a page break. The ODT says the same (that paragraph gets no space before), also when
-  markers sit between the break and the paragraph. If filling removes that paragraph, the next one keeps its space in
-  ODT.
+- **Space at the top of a page after a page break.** LibreOffice drops the space before of the paragraph that follows
+  a page break when it opens a DOCX, but not in an ODT. The ODT therefore says it: the first paragraph, table or rule
+  after a break, and the first one of every branch of a conditional there, has no space before. Not inside a loop
+  (every copy would lose it) and not in a table cell (LibreOffice ignores a break there). Content that only becomes
+  first because filling removed what came before it keeps its space in ODT.
 - **Table indent in DOCX.** The builder writes no Word compatibility mode, so Word and LibreOffice use the legacy
   table layout, in which `tblInd` places the first cell's text; the builder adds the left cell margin so the table's
   edge sits at the indent. Word in a newer compatibility mode would place the table one cell margin further right.
