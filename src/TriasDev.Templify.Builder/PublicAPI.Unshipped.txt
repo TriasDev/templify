@@ -750,3 +750,5 @@ TriasDev.Templify.Builder.ParagraphOptions.KeepWithNext(bool value = true) -> Tr
 TriasDev.Templify.Builder.ParagraphOptions.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
 TriasDev.Templify.Builder.ParagraphOptions.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
 TriasDev.Templify.Builder.BlockComposer.Spacer(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.BlockComposer!
+TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length spaceAbove, TriasDev.Templify.Builder.Length spaceBelow, TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.BlockComposer!
+TriasDev.Templify.Builder.ParagraphStyleComposer.BorderBottom(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!

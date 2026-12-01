@@ -299,6 +299,9 @@ internal sealed class ModelJsonWriter
                 _json.WriteNumber("outlineLevel", level);
             }
 
+            BorderIf("borderBottom", p.BorderBottom);
+            LengthIf("borderBottomSpace", p.BorderBottom is null ? null : p.BorderBottomSpace);
+
             _json.WriteEndObject();
         });
 
@@ -630,6 +633,8 @@ internal sealed class ModelJsonWriter
                     _json.WriteString("spaceAbove", JsonValues.Length(rule.SpaceBefore));
                     _json.WriteString("spaceBelow", JsonValues.Length(rule.SpaceAfter));
                 }
+
+                LengthIf("width", rule.Width);
 
                 _json.WriteEndObject();
                 _json.WriteEndObject();

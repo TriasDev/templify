@@ -161,7 +161,7 @@ internal sealed class JsonComposition
             Guard(at, () =>
             {
                 Keys(e, at, "name", "basedOn", "next", "font", "size", "color", "bold", "italic", "spaceBefore", "spaceAfter", "lineSpacing",
-                    "lineHeight", "minimumLineHeight", "alignment", "indentStart", "indentEnd", "firstLineIndent", "keepWithNext", "keepLinesTogether", "outlineLevel");
+                    "lineHeight", "minimumLineHeight", "alignment", "indentStart", "indentEnd", "firstLineIndent", "keepWithNext", "keepLinesTogether", "outlineLevel", "borderBottom", "borderBottomSpace");
                 s.Paragraph(_paragraphStyles[style.Name], p =>
                 {
                     Apply(String(e, "basedOn", at), v => p.BasedOn(ParagraphStyle(v)));
@@ -183,6 +183,14 @@ internal sealed class JsonComposition
                     Apply(Bool(e, "keepWithNext", at), v => p.KeepWithNext(v));
                     Apply(Bool(e, "keepLinesTogether", at), v => p.KeepLinesTogether(v));
                     Apply(Int(e, "outlineLevel", at), v => p.OutlineLevel(v));
+                    if (Border(e, "borderBottom", at) is { } bottom)
+                    {
+                        p.BorderBottom(bottom.Width, bottom.Color, Length(e, "borderBottomSpace", at) ?? Builder.Length.Zero);
+                    }
+                    else if (e.TryGetProperty("borderBottomSpace", out _))
+                    {
+                        Fail(at + "/borderBottomSpace", "'borderBottomSpace' needs 'borderBottom'.");
+                    }
                 });
             });
         }
@@ -479,9 +487,18 @@ internal sealed class JsonComposition
         {
             Keys(block, at, "rule");
             at += "/rule";
-            Keys(rule, at, "line", "spaceAbove", "spaceBelow");
+            Keys(rule, at, "line", "spaceAbove", "spaceBelow", "width");
             Model.BorderLine line = Border(rule, "line", at) ?? throw Missing(at, "line");
-            c.Rule(line.Width, line.Color, Length(rule, "spaceAbove", at) ?? Builder.Length.Zero, Length(rule, "spaceBelow", at) ?? Builder.Length.Zero);
+            Length above = Length(rule, "spaceAbove", at) ?? Builder.Length.Zero;
+            Length below = Length(rule, "spaceBelow", at) ?? Builder.Length.Zero;
+            if (Length(rule, "width", at) is { } width)
+            {
+                c.Rule(line.Width, line.Color, above, below, width);
+            }
+            else
+            {
+                c.Rule(line.Width, line.Color, above, below);
+            }
         }
         else if (block.TryGetProperty("spacer", out _))
         {

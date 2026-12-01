@@ -220,7 +220,8 @@ internal sealed record TocBlock(int MaxLevel) : Block;
 internal sealed record SpacerBlock(Length Height) : Block;
 
 /// <summary>A horizontal rule: an empty paragraph whose top border is the line.</summary>
-internal sealed record RuleBlock(BorderLine Line, Length SpaceBefore, Length SpaceAfter) : Block;
+/// <param name="Width">The rule's width from the start of the frame; null for the whole frame.</param>
+internal sealed record RuleBlock(BorderLine Line, Length SpaceBefore, Length SpaceAfter, Length? Width = null) : Block;
 
 /// <summary>A table style as defined in a <see cref="StyleSheet"/>.</summary>
 internal sealed class TableStyleDefinition(TableStyleKey key)
@@ -282,6 +283,19 @@ internal static class BlockTree
             }
 
             foreach (TableBlock inner in Tables(Children(block, intoCells: false)))
+            {
+                yield return inner;
+            }
+        }
+    }
+
+    /// <summary>The blocks of a container, through conditionals, loops, components and lists but not into table cells.</summary>
+    public static IEnumerable<Block> InContainer(IEnumerable<Block> blocks)
+    {
+        foreach (Block block in blocks)
+        {
+            yield return block;
+            foreach (Block inner in InContainer(Children(block, intoCells: false)))
             {
                 yield return inner;
             }

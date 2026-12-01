@@ -459,6 +459,18 @@ internal static class DocxWriter
             yield return keepLines ? new KeepLines() : new KeepLines { Val = false };
         }
 
+        if (paragraph.BorderBottom is { } bottom)
+        {
+            // CT_PPrBase: pBdr after keepLines, before spacing; w:space is in points.
+            yield return new ParagraphBorders(new BottomBorder
+            {
+                Val = BorderValues.Single,
+                Size = (uint)Math.Clamp((int)Math.Round(bottom.Width.Points * 8, MidpointRounding.AwayFromZero), 2, 96),
+                Space = (uint)Math.Round((paragraph.BorderBottomSpace ?? Length.Zero).Points, MidpointRounding.AwayFromZero),
+                Color = bottom.Color.Hex,
+            });
+        }
+
         if (paragraph.SpaceBefore != null || paragraph.SpaceAfter != null || paragraph.LineHeight != null)
         {
             SpacingBetweenLines spacing = new SpacingBetweenLines();
@@ -667,7 +679,7 @@ internal static class DocxWriter
             // A marker is a paragraph of its own with one run, which is what the engine's block detection reads.
             MarkerBlock marker => [MarkerParagraph(marker.Text)],
             TableBlock table => WriteTable(table, frame),
-            RuleBlock rule => [RuleParagraph(rule)],
+            RuleBlock rule => [RuleParagraph(rule, frame)],
             SpacerBlock spacer => [SpacerParagraph(spacer)],
             TocBlock toc => TocParagraphs(toc),
             RawXmlBlock raw => [RawElement(RawXml(raw, frame))],
@@ -706,15 +718,25 @@ internal static class DocxWriter
             }));
 
         /// <summary>A rule: an empty 1 pt paragraph whose top border is the line (CT_PPrBase order: pBdr, spacing).</summary>
-        private static Paragraph RuleParagraph(RuleBlock rule) => new Paragraph(new ParagraphProperties(
-            new ParagraphBorders(Border<TopBorder>(rule.Line)),
-            new SpacingBetweenLines
+        /// <remarks>A shorter rule ends early: the paragraph's end indent is the rest of the frame.</remarks>
+        private static Paragraph RuleParagraph(RuleBlock rule, Length frame)
+        {
+            ParagraphProperties properties = new ParagraphProperties(
+                new ParagraphBorders(Border<TopBorder>(rule.Line)),
+                new SpacingBetweenLines
+                {
+                    Before = rule.SpaceBefore.Twips.ToString(CultureInfo.InvariantCulture),
+                    After = rule.SpaceAfter.Twips.ToString(CultureInfo.InvariantCulture),
+                    Line = "20",
+                    LineRule = LineSpacingRuleValues.Exact,
+                });
+            if (rule.Width is { } width)
             {
-                Before = rule.SpaceBefore.Twips.ToString(CultureInfo.InvariantCulture),
-                After = rule.SpaceAfter.Twips.ToString(CultureInfo.InvariantCulture),
-                Line = "20",
-                LineRule = LineSpacingRuleValues.Exact,
-            }));
+                properties.Append(new Indentation { Right = (frame - width).Twips.ToString(CultureInfo.InvariantCulture) });
+            }
+
+            return new Paragraph(properties);
+        }
 
         /// <summary>
         /// A table of contents as a TOC field marked dirty, without a cached result: Word and LibreOffice build it. The
@@ -957,12 +979,12 @@ internal static class DocxWriter
 
                 if (options?.KeepWithNext is { } keepNext)
                 {
-                    properties.Append(new KeepNext { Val = keepNext ? null : false });
+                    properties.Append(keepNext ? new KeepNext() : new KeepNext { Val = false });
                 }
 
                 if (options?.KeepLinesTogether is { } keepLines)
                 {
-                    properties.Append(new KeepLines { Val = keepLines ? null : false });
+                    properties.Append(keepLines ? new KeepLines() : new KeepLines { Val = false });
                 }
 
                 if (block.List is { } item && numbering.TryGetValue(item.Style, out int numId))

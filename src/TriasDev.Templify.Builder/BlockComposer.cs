@@ -289,15 +289,22 @@ public class BlockComposer
     /// <param name="spaceAbove">The space above the line.</param>
     /// <param name="spaceBelow">The space below the line.</param>
     /// <returns>This composer.</returns>
-    public BlockComposer Rule(Length thickness, Color color, Length spaceAbove, Length spaceBelow)
+    public BlockComposer Rule(Length thickness, Color color, Length spaceAbove, Length spaceBelow) => AddRule(thickness, color, spaceAbove, spaceBelow, null);
+
+    /// <summary>Adds a horizontal rule of a given width from the start of the container, with space above and below.</summary>
+    /// <param name="thickness">The line width; more than 0 and at most 6 pt.</param>
+    /// <param name="color">The colour.</param>
+    /// <param name="spaceAbove">The space above the line.</param>
+    /// <param name="spaceBelow">The space below the line.</param>
+    /// <param name="width">The rule's width; more than 0 and at most the container's width (checked when building).</param>
+    /// <returns>This composer.</returns>
+    public BlockComposer Rule(Length thickness, Color color, Length spaceAbove, Length spaceBelow, Length width) =>
+        AddRule(thickness, color, spaceAbove, spaceBelow, StyleRanges.Positive(width, nameof(width)));
+
+    private BlockComposer AddRule(Length thickness, Color color, Length spaceAbove, Length spaceBelow, Length? width)
     {
         EnsureOpen();
-        if (thickness <= Length.Zero || thickness > 6.Pt())
-        {
-            throw new ArgumentOutOfRangeException(nameof(thickness), thickness, "A line is more than 0 and at most 6 pt wide.");
-        }
-
-        _blocks.Add(new RuleBlock(new BorderLine(thickness, color), StyleRanges.NotNegative(spaceAbove, nameof(spaceAbove)), StyleRanges.NotNegative(spaceBelow, nameof(spaceBelow))));
+        _blocks.Add(new RuleBlock(StyleRanges.Line(thickness, color, nameof(thickness)), StyleRanges.NotNegative(spaceAbove, nameof(spaceAbove)), StyleRanges.NotNegative(spaceBelow, nameof(spaceBelow)), width));
         return this;
     }
 

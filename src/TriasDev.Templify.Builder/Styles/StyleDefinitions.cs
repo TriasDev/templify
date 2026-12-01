@@ -55,6 +55,12 @@ internal sealed class ParagraphProperties
     public bool? KeepLinesTogether { get; set; }
 
     public int? OutlineLevel { get; set; }
+
+    /// <summary>Gets or sets the line under the paragraph.</summary>
+    public BorderLine? BorderBottom { get; set; }
+
+    /// <summary>Gets or sets the space between the text and <see cref="BorderBottom"/>.</summary>
+    public Length? BorderBottomSpace { get; set; }
 }
 
 /// <summary>A paragraph style as defined in a <see cref="StyleSheet"/>.</summary>

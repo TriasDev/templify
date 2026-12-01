@@ -665,9 +665,20 @@ internal static class TableLayout
     /// <summary>Reports tables whose columns do not fit, whose rows have the wrong number of cells, or whose style is undefined.</summary>
     public static void Check(IEnumerable<Block> blocks, Length frame, StyleSheet styles, BuildContext context)
     {
+        CheckRules(blocks, frame, context);
         foreach (TableBlock table in BlockTree.Tables(blocks))
         {
             CheckTable(table, frame, styles, context);
+        }
+    }
+
+    /// <summary>Reports rules of a container that are wider than its frame.</summary>
+    private static void CheckRules(IEnumerable<Block> blocks, Length frame, BuildContext context)
+    {
+        foreach (RuleBlock rule in BlockTree.InContainer(blocks).OfType<RuleBlock>().Where(r => r.Width > frame))
+        {
+            context.At(rule);
+            context.Error(DiagnosticCodes.TableTooWide, $"A rule is {rule.Width} wide, but its container is {frame} wide.");
         }
     }
 
@@ -716,10 +727,7 @@ internal static class TableLayout
             int column = 0;
             foreach (TableCellModel cell in row.Cells)
             {
-                foreach (TableBlock nested in BlockTree.Tables(cell.Content))
-                {
-                    CheckTable(nested, CellFrame(widths, column, cell.Span, padding), styles, context);
-                }
+                Check(cell.Content, CellFrame(widths, column, cell.Span, padding), styles, context);
 
                 column += cell.Span;
             }

@@ -144,7 +144,7 @@ internal static class OdtWriter
             ParagraphBlock { List: { } item } paragraph => WrapInList(WriteParagraph(paragraph, frame), item),
             ParagraphBlock paragraph => WriteParagraph(paragraph, frame),
             TableBlock table => WriteTable(table, frame),
-            RuleBlock rule => new XElement(_text + "p", new XAttribute(_text + "style-name", RuleStyle(rule))),
+            RuleBlock rule => new XElement(_text + "p", new XAttribute(_text + "style-name", RuleStyle(rule, frame))),
             SpacerBlock spacer => new XElement(_text + "p", new XAttribute(_text + "style-name", SpacerStyle(spacer))),
             TocBlock toc => TableOfContents(toc),
             RawXmlBlock raw => new XElement(RawXml(raw, frame)),
@@ -485,7 +485,7 @@ internal static class OdtWriter
         private readonly Dictionary<string, string> _spacerStyles = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>An automatic paragraph style for a rule: a 1 pt line height and the line as the top border.</summary>
-        private string RuleStyle(RuleBlock rule)
+        private string RuleStyle(RuleBlock rule, Length frame)
         {
             XElement properties = new XElement(
                 _style + "paragraph-properties",
@@ -497,6 +497,12 @@ internal static class OdtWriter
                 new XAttribute(_fo + "border-left", "none"),
                 new XAttribute(_fo + "border-right", "none"),
                 new XAttribute(_fo + "padding", "0pt"));
+            if (rule.Width is { } width)
+            {
+                // A shorter rule ends early: the paragraph's end margin is the rest of the frame.
+                properties.Add(new XAttribute(_fo + "margin-right", (frame - width).ToString()));
+            }
+
             string signature = properties.ToString(SaveOptions.DisableFormatting);
             if (!_ruleStyles.TryGetValue(signature, out string? name))
             {
@@ -1022,6 +1028,13 @@ internal static class OdtWriter
         if (paragraph.KeepLinesTogether is bool keepTogether)
         {
             properties.Add(new XAttribute(_fo + "keep-together", keepTogether ? "always" : "auto"));
+        }
+
+        if (paragraph.BorderBottom is { } bottom)
+        {
+            properties.Add(
+                new XAttribute(_fo + "border-bottom", $"{bottom.Width} solid #{bottom.Color.Hex.ToLowerInvariant()}"),
+                new XAttribute(_fo + "padding-bottom", (paragraph.BorderBottomSpace ?? Length.Zero).ToString()));
         }
 
         return properties;

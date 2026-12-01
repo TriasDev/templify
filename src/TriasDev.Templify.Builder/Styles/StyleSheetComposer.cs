@@ -377,6 +377,19 @@ public sealed class ParagraphStyleComposer
         return this;
     }
 
+    /// <summary>Draws a line under the paragraph, for example under a running head.</summary>
+    /// <param name="width">The line width; more than 0 and at most 6 pt.</param>
+    /// <param name="color">The colour.</param>
+    /// <param name="space">The space between the text and the line; not negative.</param>
+    /// <returns>This composer.</returns>
+    public ParagraphStyleComposer BorderBottom(Length width, Color color, Length space)
+    {
+        _owner.EnsureOpen();
+        _style.Paragraph.BorderBottom = StyleRanges.Line(width, color, nameof(width));
+        _style.Paragraph.BorderBottomSpace = StyleRanges.NotNegative(space, nameof(space));
+        return this;
+    }
+
     /// <summary>
     /// Makes the style a heading of the given outline level: it appears in the navigation pane and the table of
     /// contents, and ODT writes its paragraphs as headings (<c>text:h</c>).
@@ -492,6 +505,11 @@ internal static class StyleRanges
 
         return value;
     }
+
+    public static BorderLine Line(Length width, Color color, string parameterName) =>
+        width <= Length.Zero || width > 6.Pt()
+            ? throw new ArgumentOutOfRangeException(parameterName, width, "A line is more than 0 and at most 6 pt wide.")
+            : new BorderLine(width, color);
 
     public static Length Positive(Length value, string parameterName)
     {
