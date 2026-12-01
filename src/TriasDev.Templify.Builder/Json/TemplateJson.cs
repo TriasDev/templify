@@ -167,6 +167,14 @@ public static class TemplateJson
         new TemplateBuildException([new BuildDiagnostic(DiagnosticCodes.TextNotExportable, $"The JSON would not build the same template for {language.Name}: {reason}")]);
 
     /// <summary>
+    /// Describes the definition format for an agent: every construct with where it is written, its keys, what they take
+    /// and an example; the value forms; with options, the host's components and the data paths. Deterministic JSON.
+    /// </summary>
+    /// <param name="options">The components and data to list; null for the format alone.</param>
+    /// <returns>The description as indented JSON.</returns>
+    public static string Describe(TemplateJsonDescribeOptions? options = null) => TemplateJsonDescribe.Write(options ?? new TemplateJsonDescribeOptions());
+
+    /// <summary>
     /// Imports a JSON definition. The result builds with <see cref="TemplateBuilder.Build"/> like a C# definition;
     /// problems are reported as build errors with the JSON pointer in <see cref="BuildDiagnostic.Location"/>.
     /// </summary>

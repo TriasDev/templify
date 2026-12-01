@@ -787,3 +787,10 @@ TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(TriasDev.Templify.Builder.T
 TriasDev.Templify.Builder.BlockComposer.TableOfContents(int maxLevel, System.Action<TriasDev.Templify.Builder.TableOfContentsComposer!>! entries) -> TriasDev.Templify.Builder.BlockComposer!
 TriasDev.Templify.Builder.TableOfContentsComposer
 TriasDev.Templify.Builder.TableOfContentsComposer.Level(int level, TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableOfContentsComposer!
+TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions
+TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
+TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Components.init -> void
+TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog?
+TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.init -> void
+TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.TemplateJsonDescribeOptions() -> void
+static TriasDev.Templify.Builder.Json.TemplateJson.Describe(TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions? options = null) -> string!

@@ -95,6 +95,9 @@ public sealed partial class ComponentCatalog
 
     internal Registration? Find(string name) => _byName.GetValueOrDefault(name);
 
+    /// <summary>Gets the registrations, by name (ordinal).</summary>
+    internal IEnumerable<Registration> Registrations => _byName.Values.OrderBy(r => r.Name, StringComparer.Ordinal);
+
     internal Registration? Find(Type type) => _byType.GetValueOrDefault(type);
 
     private static bool IsAllowed(Type type)
@@ -121,6 +124,38 @@ public sealed partial class ComponentCatalog
         public string Name { get; } = name;
 
         public Type Type { get; } = type;
+
+        /// <summary>The parameters as JSON names and value types, for the description an agent reads.</summary>
+        public IEnumerable<(string Name, string Type)> DescribeParameters() =>
+            parameters.Select(p => (JsonNamingPolicy.CamelCase.ConvertName(p.Parameter.Name!), TypeName(p.Parameter.ParameterType)));
+
+        private static string TypeName(Type type)
+        {
+            type = Nullable.GetUnderlyingType(type) ?? type;
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(IReadOnlyList<>))
+            {
+                return "list of " + TypeName(type.GetGenericArguments()[0]);
+            }
+
+            if (type.IsEnum)
+            {
+                return "one of " + string.Join(", ", Enum.GetNames(type).Select(n => char.ToLowerInvariant(n[0]) + n[1..]));
+            }
+
+            return type == typeof(TemplatePath) || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(TemplatePath<>)) ? "path"
+                : type == typeof(string) ? "text"
+                : type == typeof(bool) ? "boolean"
+                : type == typeof(int) || type == typeof(long) ? "integer"
+                : type == typeof(double) || type == typeof(decimal) ? "number"
+                : type == typeof(ParagraphStyleKey) ? "paragraph style"
+                : type == typeof(CharacterStyleKey) ? "character style"
+                : type == typeof(BoxStyleKey) ? "box style"
+                : type == typeof(TableStyleKey) ? "table style"
+                : type == typeof(ListStyleKey) ? "list style"
+                : type == typeof(Length) ? "length"
+                : type == typeof(Color) ? "color"
+                : type.Name;
+        }
 
         /// <summary>Gets a value indicating whether the component takes parameters (a reference without any has no <c>params</c>).</summary>
         public bool HasParameters => parameters.Count > 0;
