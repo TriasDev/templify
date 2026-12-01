@@ -115,18 +115,9 @@ internal static class OdtWriter
         {
             List<Block> flattened = BlockFlattener.Flatten(blocks).ToList();
             List<XElement> elements = new List<XElement>();
-            bool afterPageBreak = false;
             for (int i = 0; i < flattened.Count; i++)
             {
-                elements.Add(WriteBlock(afterPageBreak ? TopOfPage(flattened[i]) : flattened[i], frame));
-
-                // Markers vanish when filling, so the paragraph after them is the one at the top of the page.
-                afterPageBreak = flattened[i] switch
-                {
-                    PageBreakBlock => true,
-                    MarkerBlock => afterPageBreak,
-                    _ => false,
-                };
+                elements.Add(WriteBlock(flattened[i], frame));
                 if (Spacers.After(flattened[i], i + 1 < flattened.Count ? flattened[i + 1] : null, raw => RawIsParagraph(raw, frame)))
                 {
                     elements.Add(WriteParagraph(Spacers.Paragraph, frame));
@@ -142,16 +133,8 @@ internal static class OdtWriter
         /// </summary>
         public List<XElement> WritePartBlocks(IReadOnlyList<Block> blocks, Length frame)
         {
-            return WriteBlocks(blocks, frame);
+            return WriteBlocks(TopOfPage.Apply(blocks), frame);
         }
-
-        /// <summary>
-        /// The first paragraph after a page break without space before. LibreOffice does this for DOCX (Word's rule: its
-        /// import writes margin-top 0 on that paragraph) but not for ODT, so the ODT says it itself (#298 F11).
-        /// </summary>
-        private static Block TopOfPage(Block block) => block is ParagraphBlock paragraph
-            ? paragraph with { Options = (paragraph.Options ?? new ParagraphOverrides(null, null, null, null)) with { SpaceBefore = Length.Zero } }
-            : block;
 
         private XElement WriteBlock(Block block, Length frame) => block switch
         {
@@ -239,7 +222,8 @@ internal static class OdtWriter
             string signature = parentName + "|" + properties.ToString(SaveOptions.DisableFormatting);
             if (!_paragraphStyles.TryGetValue(signature, out string? name))
             {
-                // Tab-only styles keep their earlier names (Tab1, Tab2, …), so templates without options are unchanged.
+                // Tab-only styles keep their earlier names (Tab1, Tab2, …), so templates without options are unchanged;
+                // any style with options (also a right tab) is a Para style.
                 string kind = prefix + (options is null ? "Tab" : "Para");
                 name = kind + (_paragraphStyles.Values.Count(v => v.StartsWith(kind, StringComparison.Ordinal)) + 1).ToString(CultureInfo.InvariantCulture);
                 _paragraphStyles[signature] = name;

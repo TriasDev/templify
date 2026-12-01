@@ -76,6 +76,91 @@ public sealed class OdtParityTests
         Assert.Equal("0pt", properties.Attribute(_fo + "margin-top")!.Value);
     }
 
+    [Fact]
+    public void LoopAfterPageBreak_KeepsItsSpace()
+    {
+        // Every copy of a loop body would lose its space; LibreOffice's DOCX import zeroes only the first.
+        TestDefinition definition = Define((t, c) => c.PageBreak().ForEach(t.Data["items"], "i", (i, b) => b.Paragraph(_heading, "Echo")));
+        Assert.Equal("Head", ParagraphStyleName(BuilderHarness.Build(definition, TemplateFormat.Odt), "Echo"));
+    }
+
+    [Fact]
+    public void PageBreakInACell_KeepsTheSpace()
+    {
+        // LibreOffice ignores a page break in a table cell and keeps the space in DOCX too.
+        TestDefinition definition = Define((_, c) => c.Table(tb =>
+        {
+            tb.Columns(cols => cols.Relative(1));
+            tb.Row(r => r.Cell(x => x.Paragraph(_body, "One").PageBreak().Paragraph(_heading, "Echo")));
+        }));
+        Assert.Equal("Head", ParagraphStyleName(BuilderHarness.Build(definition, TemplateFormat.Odt), "Echo"));
+    }
+
+    [Fact]
+    public void TopOfPage_DoesNotChangeTheModel()
+    {
+        // The ODT writer works on copies: the DOCX and the JSON of the same definition stay as they were.
+        TestDefinition definition = Define((t, c) => c.PageBreak().If(t.Data["show"], b => b.Paragraph(_heading, "Echo")).Else(b => b.Paragraph(_heading, "Golf")));
+        GeneratedTemplate odt = BuilderHarness.Build(definition, TemplateFormat.Odt);
+        BuilderHarness.AssertInvariants(definition, odt);
+        BuilderHarness.AssertInvariants(definition, BuilderHarness.Build(definition, TemplateFormat.Docx));
+    }
+
+    public static TheoryData<string, string> TopOfPageCases => new TheoryData<string, string>
+    {
+        { "else", "Golf" },
+        { "table", "Tango" },
+        { "rule", "Romeo" },
+        { "list", "Lima" },
+    };
+
+    [Theory]
+    [MemberData(nameof(TopOfPageCases))]
+    [Trait("Category", "LibreOffice")]
+    public void LibreOffice_ContentAfterPageBreakStartsLikeDocx(string kind, string word)
+    {
+        ListStyleKey bullets = new ListStyleKey("Bullets");
+        TestDefinition definition = new TestDefinition(t =>
+        {
+            t.Styles(StyleSheet.Create(s =>
+            {
+                s.Paragraph(_body, p => p.Size(10.Pt()).SpaceBefore(4.Pt()).SpaceAfter(10.Pt()));
+                s.Paragraph(_heading, p => p.BasedOn(_body).Size(16.Pt()).SpaceBefore(28.Pt()));
+                s.List(bullets, l => l.ItemStyle(_heading).Level(0, "•", 6.Mm(), 4.Mm()));
+            }));
+            t.Content(c =>
+            {
+                c.Paragraph(_body, "Alpha").PageBreak();
+                switch (kind)
+                {
+                    case "else":
+                        c.If(t.Data["show"], b => b.Paragraph(_heading, "Hotel")).Else(b => b.Paragraph(_heading, word));
+                        break;
+                    case "table":
+                        c.Table(tb =>
+                        {
+                            tb.SpaceBefore(20.Pt());
+                            tb.Columns(cols => cols.Relative(1));
+                            tb.Row(r => r.Cell(word));
+                        });
+                        break;
+                    case "rule":
+                        c.Rule(1.Pt(), Color.FromHex("000000"), 20.Pt(), 5.Pt()).Paragraph(_body, word);
+                        break;
+                    default:
+                        c.List(bullets, l => l.Item(word).Item("Mike"));
+                        break;
+                }
+            });
+        });
+        const string data = """{ "show": false }""";
+        double docx = PdfLayout.Words(PdfLayout.Pdf(definition, TemplateFormat.Docx, data), page: 2).Find(word).YMin;
+        double odt = PdfLayout.Words(PdfLayout.Pdf(definition, TemplateFormat.Odt, data), page: 2).Find(word).YMin;
+        // DOCX carries a table's space before on a 1 pt paragraph, which stays (a known 1 pt difference, #296).
+        double tolerance = kind == "table" ? 1.5 : 0.5;
+        Assert.InRange(odt, docx - tolerance, docx + tolerance);
+    }
+
     [Theory]
     [MemberData(nameof(Formats))]
     [Trait("Category", "LibreOffice")]
