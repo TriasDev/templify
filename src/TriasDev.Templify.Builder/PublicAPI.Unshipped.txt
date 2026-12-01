@@ -795,3 +795,23 @@ TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.init -> void
 TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.TemplateJsonDescribeOptions() -> void
 static TriasDev.Templify.Builder.Json.TemplateJson.Describe(TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions? options = null) -> string!
 static TriasDev.Templify.Builder.Json.TemplateJson.Schema(TriasDev.Templify.Builder.ComponentCatalog? components = null) -> string!
+TriasDev.Templify.Builder.Json.TemplateJsonNode
+TriasDev.Templify.Builder.Json.TemplateJsonNode.<Clone>$() -> TriasDev.Templify.Builder.Json.TemplateJsonNode!
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Deconstruct(out string! Pointer, out string! Kind, out string! Label, out int Depth) -> void
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Depth.get -> int
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Depth.init -> void
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Equals(TriasDev.Templify.Builder.Json.TemplateJsonNode? other) -> bool
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Kind.get -> string!
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Kind.init -> void
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Label.get -> string!
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Label.init -> void
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Pointer.get -> string!
+TriasDev.Templify.Builder.Json.TemplateJsonNode.Pointer.init -> void
+TriasDev.Templify.Builder.Json.TemplateJsonNode.TemplateJsonNode(string! Pointer, string! Kind, string! Label, int Depth) -> void
+override TriasDev.Templify.Builder.Json.TemplateJsonNode.Equals(object? obj) -> bool
+override TriasDev.Templify.Builder.Json.TemplateJsonNode.GetHashCode() -> int
+override TriasDev.Templify.Builder.Json.TemplateJsonNode.ToString() -> string!
+static TriasDev.Templify.Builder.Json.TemplateJson.Outline(string! json) -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.Json.TemplateJsonNode!>!
+static TriasDev.Templify.Builder.Json.TemplateJson.Read(string! json, string! pointer) -> string!
+static TriasDev.Templify.Builder.Json.TemplateJsonNode.operator !=(TriasDev.Templify.Builder.Json.TemplateJsonNode? left, TriasDev.Templify.Builder.Json.TemplateJsonNode? right) -> bool
+static TriasDev.Templify.Builder.Json.TemplateJsonNode.operator ==(TriasDev.Templify.Builder.Json.TemplateJsonNode? left, TriasDev.Templify.Builder.Json.TemplateJsonNode? right) -> bool

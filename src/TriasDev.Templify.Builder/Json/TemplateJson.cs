@@ -3,6 +3,8 @@
 
 using System.Globalization;
 
+using System.Text.Json.Nodes;
+
 namespace TriasDev.Templify.Builder.Json;
 
 /// <summary>
@@ -182,6 +184,27 @@ public static class TemplateJson
     /// <param name="components">The host's registered components; null to accept any component name.</param>
     /// <returns>The schema as indented JSON.</returns>
     public static string Schema(ComponentCatalog? components = null) => JsonSchemaWriter.Write(components);
+
+    /// <summary>
+    /// The outline of a definition, for an agent to find its way without reading all of it: every block, row, cell with
+    /// blocks of its own, list item, elseIf branch, in document order (page parts first, then the content), with its
+    /// JSON pointer, its kind, a short label and its depth. It reads the JSON as it is; it does not check it.
+    /// </summary>
+    /// <param name="json">The definition.</param>
+    /// <returns>The outline.</returns>
+    /// <exception cref="ArgumentException">The text is not JSON.</exception>
+    public static IReadOnlyList<TemplateJsonNode> Outline(string json) => JsonOutline.Build(json);
+
+    /// <summary>One part of a definition by JSON pointer (RFC 6901), for example <c>/content/3/blocks/1</c>.</summary>
+    /// <param name="json">The definition.</param>
+    /// <param name="pointer">The pointer; empty for the whole definition.</param>
+    /// <returns>The part as indented JSON.</returns>
+    /// <exception cref="ArgumentException">The text is not JSON, or the pointer is malformed or names nothing.</exception>
+    public static string Read(string json, string pointer)
+    {
+        JsonNode? node = JsonPointer.Resolve(JsonOutline.Parse(json), pointer);
+        return node is null ? "null" : node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+    }
 
     /// <summary>
     /// Imports a JSON definition. The result builds with <see cref="TemplateBuilder.Build"/> like a C# definition;
