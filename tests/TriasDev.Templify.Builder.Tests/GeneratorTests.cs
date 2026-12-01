@@ -141,11 +141,12 @@ public sealed class GeneratorTests
     {
         (string? source, ImmutableArray<Diagnostic> generator, _) = Run(LanguageVersion.CSharp14, Client);
 
-        Assert.DoesNotContain(" Number ", Block(source!, "LoopItem<global::Client.Line>"), StringComparison.Ordinal);
+        // Loop metadata lives under line.Loop, so a data property Number is generated on the item (it was {{@number}}).
+        Assert.Contains(" Number ", Block(source!, "LoopItem<global::Client.Line>"), StringComparison.Ordinal);
         Assert.DoesNotContain(" Exists ", Block(source!, "TemplatePath<global::Client.Order>"), StringComparison.Ordinal);
         Assert.DoesNotContain("LoopItem<global::Client.Order>", source!, StringComparison.Ordinal);
         Assert.Equal(
-            new[] { "'Line.Number' is not generated for LoopItem<Line>", "'Order.Exists' is not generated for TemplatePath<Order>" },
+            new[] { "'Order.Exists' is not generated for TemplatePath<Order>" },
             generator.Where(d => d.Id == "TBG001").Select(d => d.GetMessage(System.Globalization.CultureInfo.InvariantCulture)[..d.GetMessage(System.Globalization.CultureInfo.InvariantCulture).IndexOf(':', StringComparison.Ordinal)]).Order(StringComparer.Ordinal));
         Assert.All(generator, d => Assert.Equal("TBG001", d.Id));
         // The location is the data property's declaration (a file location: generators keep no syntax trees between runs).
@@ -310,11 +311,14 @@ public sealed class GeneratorTests
     }
 
     [Fact]
-    public void Collisions_AreInformationOnly()
+    public void Collisions_AreWarnings()
     {
+        // A data property that is not generated silently means the API member of the same name (order.Exists is the
+        // condition "order exists"): the build shows it (#274 final review).
         (_, ImmutableArray<Diagnostic> generator, _) = Run(LanguageVersion.CSharp14, Client);
 
-        Assert.All(generator, d => Assert.Equal(DiagnosticSeverity.Info, d.Severity));
+        Assert.NotEmpty(generator);
+        Assert.All(generator, d => Assert.Equal(DiagnosticSeverity.Warning, d.Severity));
     }
 
     [Fact]

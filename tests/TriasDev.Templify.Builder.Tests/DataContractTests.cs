@@ -34,10 +34,10 @@ public sealed class DataContractTests
             });
             c.ForEach(order["lines"], "line", (line, b) =>
             {
-                b.If(!line.IsFirst, r => r.Paragraph("---"));
+                b.If(!line.Loop.IsFirst, r => r.Paragraph("---"));
                 b.Paragraph(x =>
                 {
-                    x.Value(line.Number);
+                    x.Value(line.Loop.Number);
                     x.Value(line["description"]);
                     x.Value(order["currency"]);
                 });

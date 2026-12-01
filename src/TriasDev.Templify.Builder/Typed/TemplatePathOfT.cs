@@ -235,20 +235,8 @@ public sealed class LoopItem<T>
     /// <summary>Gets the item itself.</summary>
     public TemplatePath<T> Self => new TemplatePath<T>(Item.Self, _naming);
 
-    /// <summary>Gets the 0-based index (<c>@index</c>).</summary>
-    public TemplatePath Index => Item.Index;
-
-    /// <summary>Gets the 1-based number (<c>@number</c>).</summary>
-    public TemplatePath Number => Item.Number;
-
-    /// <summary>Gets the number of items (<c>@count</c>).</summary>
-    public TemplatePath Count => Item.Count;
-
-    /// <summary>Gets the condition that this is the first item.</summary>
-    public Condition IsFirst => Item.IsFirst;
-
-    /// <summary>Gets the condition that this is the last item.</summary>
-    public Condition IsLast => Item.IsLast;
+    /// <summary>Gets the loop's metadata: <c>line.Loop.Number</c> is <c>{{@number}}</c>; data properties named Number or Count stay data.</summary>
+    public LoopInfo Loop => Item.Loop;
 
     /// <summary>A value of the item.</summary>
     /// <typeparam name="TProperty">The type of the value.</typeparam>

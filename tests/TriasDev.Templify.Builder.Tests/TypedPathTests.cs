@@ -116,7 +116,7 @@ public sealed class TypedPathTests
             {
                 c.ForEach(d.Path(o => o.Order).Items(o => o.Lines), "line", (line, b) => b.Paragraph(x =>
                 {
-                    x.Value(line.Number);
+                    x.Value(line.Loop.Number);
                     x.Text(". ");
                     x.Value(line.Path(l => l.Description));
                 }));
@@ -134,7 +134,7 @@ public sealed class TypedPathTests
             {
                 c.ForEach(order["lines"], "line", (line, b) => b.Paragraph(x =>
                 {
-                    x.Value(line.Number);
+                    x.Value(line.Loop.Number);
                     x.Text(". ");
                     x.Value(line["description"]);
                 }));

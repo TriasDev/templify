@@ -147,7 +147,7 @@ public sealed class PathComparisonTests
     public void LoopMetadataAsOperand_RoundTrips(TemplateFormat format)
     {
         TestDefinition definition = new TestDefinition(t => t.Content(c =>
-            c.ForEach(t.Data["lines"], "line", (line, b) => b.If(line["position"].Eq(line.Index), x => x.Paragraph(line["name"])))));
+            c.ForEach(t.Data["lines"], "line", (line, b) => b.If(line["position"].Eq(line.Loop.Index), x => x.Paragraph(line["name"])))));
         (_, byte[] filled) = BuilderHarness.BuildAndFill(definition, format, """{ "lines": [ { "position": 0, "name": "kept" }, { "position": 5, "name": "dropped" } ] }""");
         Assert.Contains("kept", BuilderHarness.ParagraphTexts(format, filled));
         Assert.DoesNotContain("dropped", BuilderHarness.ParagraphTexts(format, filled));

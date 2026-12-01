@@ -35,10 +35,10 @@ public sealed class LoopTests
             });
             c.ForEach(order["lines"], "line", (line, b) =>
             {
-                b.If(!line.IsFirst, r => r.Paragraph("---"));
+                b.If(!line.Loop.IsFirst, r => r.Paragraph("---"));
                 b.Paragraph(x =>
                 {
-                    x.Value(line.Number);
+                    x.Value(line.Loop.Number);
                     x.Text(". ");
                     x.Value(line["description"]);
                     x.Text(": ");
@@ -53,12 +53,12 @@ public sealed class LoopTests
                     x.Text(" in ");
                     x.Value(order["number"]);
                     x.Text(" (");
-                    x.Value(tag.Number);
+                    x.Value(tag.Loop.Number);
                     x.Text("/");
-                    x.Value(tag.Count);
+                    x.Value(tag.Loop.Count);
                     x.Text(")");
                 }));
-                b.If(line.IsLast, r => r.Paragraph("end of lines"));
+                b.If(line.Loop.IsLast, r => r.Paragraph("end of lines"));
             });
         });
     });
@@ -176,7 +176,7 @@ public sealed class LoopTests
     {
         TestDefinition fromRoot = new TestDefinition(template => template.Content(c => c.ForEach(template.Data, "x", (_, b) => b.Paragraph("x"))));
         TestDefinition fromMetadata = new TestDefinition(template => template.Content(c =>
-            c.ForEach(template.Data["items"], "item", (item, b) => b.ForEach(item.Index, "x", (_, ib) => ib.Paragraph("x")))));
+            c.ForEach(template.Data["items"], "item", (item, b) => b.ForEach(item.Loop.Index, "x", (_, ib) => ib.Paragraph("x")))));
 
         Assert.Throws<ArgumentException>(() => TemplateBuilder.Build(fromRoot, BuilderHarness.Options(TemplateFormat.Docx)));
         Assert.Throws<ArgumentException>(() => TemplateBuilder.Build(fromMetadata, BuilderHarness.Options(TemplateFormat.Docx)));
@@ -186,7 +186,7 @@ public sealed class LoopTests
     public void Metadata_HasNoProperties()
     {
         TestDefinition definition = new TestDefinition(template => template.Content(c =>
-            c.ForEach(template.Data["items"], "item", (item, b) => b.Paragraph(item.Index["x"]))));
+            c.ForEach(template.Data["items"], "item", (item, b) => b.Paragraph(item.Loop.Index["x"]))));
 
         Assert.Throws<InvalidOperationException>(() => TemplateBuilder.Build(definition, BuilderHarness.Options(TemplateFormat.Docx)));
     }
@@ -202,8 +202,8 @@ public sealed class LoopTests
                 escaped = line;
                 b.ForEach(line["tags"], "tag", (tag, tb) =>
                 {
-                    tb.Paragraph(x => x.Value(line.Number));          // outer metadata in the inner loop
-                    tb.If(line.IsFirst, f => f.Paragraph("first"));   // the same, in a condition
+                    tb.Paragraph(x => x.Value(line.Loop.Number));          // outer metadata in the inner loop
+                    tb.If(line.Loop.IsFirst, f => f.Paragraph("first"));   // the same, in a condition
                     tb.Paragraph(tag["name"]);                        // fine
                 });
             });

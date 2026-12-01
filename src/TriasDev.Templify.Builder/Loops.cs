@@ -28,19 +28,36 @@ public sealed class LoopItem
     /// <param name="relative">Dot-separated segments.</param>
     public TemplatePath this[string relative] => Self[relative];
 
-    /// <summary>Gets the 0-based position of the item: <c>{{@index}}</c>. Only in this loop's own body, not in nested loops.</summary>
+    /// <summary>
+    /// Gets the loop's metadata: <c>line.Loop.Number</c> is <c>{{@number}}</c>. It is a member of its own, so a data
+    /// property named <c>Number</c>, <c>Count</c> or <c>Index</c> never reads as the metadata.
+    /// </summary>
+    public LoopInfo Loop => new LoopInfo(_scope);
+}
+
+/// <summary>The metadata of the current loop item (<see cref="LoopItem.Loop"/>). Only in this loop's own body, not in nested loops.</summary>
+public sealed class LoopInfo
+{
+    private readonly LoopScope _scope;
+
+    internal LoopInfo(LoopScope scope)
+    {
+        _scope = scope;
+    }
+
+    /// <summary>Gets the 0-based position of the item: <c>{{@index}}</c>.</summary>
     public TemplatePath Index => TemplatePath.ForMetadata(_scope, "index");
 
-    /// <summary>Gets the 1-based position of the item: <c>{{@number}}</c>. Only in this loop's own body.</summary>
+    /// <summary>Gets the 1-based position of the item: <c>{{@number}}</c>.</summary>
     public TemplatePath Number => TemplatePath.ForMetadata(_scope, "number");
 
-    /// <summary>Gets the number of items: <c>{{@count}}</c>. Only in this loop's own body.</summary>
+    /// <summary>Gets the number of items: <c>{{@count}}</c>.</summary>
     public TemplatePath Count => TemplatePath.ForMetadata(_scope, "count");
 
-    /// <summary>Gets a condition that holds for the first item: <c>@first</c>. Only in this loop's own body.</summary>
+    /// <summary>Gets a condition that holds for the first item: <c>@first</c>.</summary>
     public Condition IsFirst => TemplatePath.ForMetadata(_scope, "first");
 
-    /// <summary>Gets a condition that holds for the last item: <c>@last</c>. Only in this loop's own body.</summary>
+    /// <summary>Gets a condition that holds for the last item: <c>@last</c>.</summary>
     public Condition IsLast => TemplatePath.ForMetadata(_scope, "last");
 }
 

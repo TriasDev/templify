@@ -407,21 +407,11 @@
 [TPLB001]TriasDev.Templify.Builder.ListStyleKey.Id.get -> string!
 [TPLB001]TriasDev.Templify.Builder.ListStyleKey.ListStyleKey(string! id) -> void
 [TPLB001]TriasDev.Templify.Builder.LoopItem
-[TPLB001]TriasDev.Templify.Builder.LoopItem.Count.get -> TriasDev.Templify.Builder.TemplatePath
-[TPLB001]TriasDev.Templify.Builder.LoopItem.Index.get -> TriasDev.Templify.Builder.TemplatePath
-[TPLB001]TriasDev.Templify.Builder.LoopItem.IsFirst.get -> TriasDev.Templify.Builder.Condition!
-[TPLB001]TriasDev.Templify.Builder.LoopItem.IsLast.get -> TriasDev.Templify.Builder.Condition!
-[TPLB001]TriasDev.Templify.Builder.LoopItem.Number.get -> TriasDev.Templify.Builder.TemplatePath
 [TPLB001]TriasDev.Templify.Builder.LoopItem.Self.get -> TriasDev.Templify.Builder.TemplatePath
 [TPLB001]TriasDev.Templify.Builder.LoopItem.this[string! relative].get -> TriasDev.Templify.Builder.TemplatePath
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>
-[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Count.get -> TriasDev.Templify.Builder.TemplatePath
-[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Index.get -> TriasDev.Templify.Builder.TemplatePath
-[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.IsFirst.get -> TriasDev.Templify.Builder.Condition!
-[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.IsLast.get -> TriasDev.Templify.Builder.Condition!
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Item.get -> TriasDev.Templify.Builder.LoopItem!
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Items<TItem>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TItem>!>!>! member) -> TriasDev.Templify.Builder.TemplateCollection<TItem>
-[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Number.get -> TriasDev.Templify.Builder.TemplatePath
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Path<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! member) -> TriasDev.Templify.Builder.TemplatePath<TProperty>
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Self.get -> TriasDev.Templify.Builder.TemplatePath<T>
 [TPLB001]TriasDev.Templify.Builder.PageComposer
@@ -813,3 +803,11 @@
 [TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonNode.Pointer.get -> string!
 [TPLB001]override TriasDev.Templify.Builder.Json.TemplateJsonNode.ToString() -> string!
 [TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Outline(string! json) -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.Json.TemplateJsonNode!>!
+[TPLB001]TriasDev.Templify.Builder.LoopInfo
+[TPLB001]TriasDev.Templify.Builder.LoopInfo.Count.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopInfo.Index.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopInfo.IsFirst.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.LoopInfo.IsLast.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.LoopInfo.Number.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem.Loop.get -> TriasDev.Templify.Builder.LoopInfo!
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Loop.get -> TriasDev.Templify.Builder.LoopInfo!

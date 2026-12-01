@@ -28,9 +28,9 @@ public sealed class TypedPathGenerator : IIncrementalGenerator
     private static readonly DiagnosticDescriptor _collision = new DiagnosticDescriptor(
         "TBG001",
         "Data property not generated",
-        "'{0}.{1}' is not generated for {2}: it already has a member '{1}'; write the lambda, for example .Path(x => x.{1})",
+        "'{0}.{1}' is not generated for {2}: it already has a member '{1}', which '.{1}' means instead; write the lambda, for example .Path(x => x.{1})",
         "TemplifyBuilder",
-        DiagnosticSeverity.Info,
+        DiagnosticSeverity.Warning,
         isEnabledByDefault: true);
 
     private static readonly DiagnosticDescriptor _languageVersion = new DiagnosticDescriptor(

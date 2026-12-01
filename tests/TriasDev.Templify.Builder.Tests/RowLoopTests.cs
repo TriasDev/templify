@@ -41,7 +41,7 @@ public sealed class RowLoopTests
                     {
                         cell.Paragraph(x =>
                         {
-                            x.Value(line.Number);
+                            x.Value(line.Loop.Number);
                             x.Text(". ");
                             x.Value(line["description"]);
                         });

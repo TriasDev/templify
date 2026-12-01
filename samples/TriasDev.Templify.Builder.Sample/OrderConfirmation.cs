@@ -208,7 +208,7 @@ public sealed class OrderConfirmation(BrandTheme theme) : ITemplateDefinition
             {
                 rows.Row(r =>
                 {
-                    r.Cell(line.Number);
+                    r.Cell(line.Loop.Number);
                     r.Cell(cell =>
                     {
                         cell.Paragraph(x =>

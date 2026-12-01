@@ -107,7 +107,7 @@ public sealed class TypedOrderConfirmation(BrandTheme theme) : ITemplateDefiniti
             {
                 rows.Row(r =>
                 {
-                    r.Cell(line.Number);
+                    r.Cell(line.Loop.Number);
                     r.Cell(cell =>
                     {
                         cell.Paragraph(x =>
