@@ -728,7 +728,9 @@ Known differences become build warnings when the construct is used. The first en
     publishes the builder, so it cannot reach NuGet by accident.
   - **As built (#289):** package `src/TriasDev.Templify.Builder`, component `builder` (so the tags read
     `builder-v0.x.y`), `release-type: simple` with `version.txt` as the single version source of the builder and the
-    test kit (both csproj files read it), `additional-paths` for the test kit, the builder tests and the sample,
+    test kit (both csproj files read it), `additional-paths` for the test kit, the builder tests and the sample (this option does not exist in release-please
+    and was ignored; replaced before the merge into main by the package `src` minus `src/TriasDev.Templify`, see
+    CONTRIBUTING.md "Builder releases"),
     `bump-minor-pre-major`, the first release pinned with `release-as: 0.1.0` (manifest `0.0.0` = never released),
     and `separate-pull-requests`, so core and builder get their own release PRs. A release-please dry run against
     `feature/builder` showed core 1.11.0 (#253, #254, #255, #272 only) and builder 0.1.0 (the builder's features)
