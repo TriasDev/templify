@@ -48,7 +48,7 @@ public sealed class InvoiceTemplate(BrandTheme theme) : ITemplateDefinition
             {
                 x.Value(line["description"]);
                 x.Tab();
-                x.Value(line["amount"], ValueFormat.Currency, Strong);
+                x.Value(Strong, line["amount"], ValueFormat.Currency);
             }));
             c.Switch(order["status"], s =>
             {
