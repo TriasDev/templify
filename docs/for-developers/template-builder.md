@@ -67,7 +67,9 @@ problem with a code (`TB…`).
 ### Styles
 
 Styles are named, and the names are stable: a user who edits the template sees "Section Heading", not direct
-formatting. A `StyleSheet` defines paragraph, character, table, box and list styles. It is usually built from a theme
+formatting. Text formatting, alignment and indents come only from styles. One paragraph may set four layout options of
+its own (space before and after, keep with next, keep lines together); see "Content blocks". A `StyleSheet` defines
+paragraph, character, table, box and list styles. It is usually built from a theme
 record, so one theme restyles every template of a product:
 
 ```csharp
@@ -76,13 +78,19 @@ public static StyleSheet Create(BrandTheme t) => StyleSheet.Create(s =>
     s.Defaults(d => d.Font(t.Body).Size(10.Pt()).Color(t.Ink).ParagraphStyle(Body));
     s.Paragraph(Body, p => p.SpaceAfter(6.Pt()).LineSpacing(1.15));
     s.Paragraph(Heading, p => p.BasedOn(Body).Size(13.Pt()).Bold().Color(t.Accent).KeepWithNext().OutlineLevel(1));
+    s.Paragraph(RunHead, p => p.BasedOn(Body).Size(8.Pt()).BorderBottom(0.75.Pt(), t.Line, 3.Pt()));
     s.Character(Strong, c => c.Bold());
     s.Table(Grid, g => g.HeaderRule(1.Pt(), t.Accent).RowRule(0.5.Pt(), t.Line).CellPadding(3.Pt(), 5.Pt())
         .ParagraphStyle(TableText).HeaderParagraphStyle(TableHeader));
+    s.Table(Marked, g => g.OuterBorder(Sides.Top, 0.75.Pt(), t.Line).RowRule(0.5.Pt(), t.Line).CellPadding(8.Pt(), 6.Pt(), 9.Pt(), 6.Pt()));
     s.Box(Success, b => b.Border(0.75.Pt(), t.SuccessBorder).Background(t.SuccessBackground).Padding(6.Pt(), 8.Pt()));
     s.List(Bullets, l => l.ItemStyle(ListItem).Level(0, "•", 6.Mm(), 4.Mm()));
 });
 ```
+
+Padding takes one value, two (vertical, horizontal) or four (top, right, bottom, left). `OuterBorder(sides, …)` sets
+the table's outer lines on some sides only, for example a rule above a list table; `BorderBottom` on a paragraph style
+draws a line under its paragraphs (a running head).
 
 A paragraph without a style of its own inherits one, so most paragraphs need none:
 
@@ -256,11 +264,12 @@ template.Page(page => page
 
 | Block | API |
 |---|---|
-| Paragraph | `Paragraph(style, text \| path \| x => …)`, with `Text`, `Value`, `Tab`, `TabRight`, `LineBreak`, `Image`, `PageNumber`, `PageCount`, inline `If`, `Expression` |
+| Paragraph | `Paragraph(style, text \| path \| x => …)`, with `Text`, `Value`, `Tab`, `TabRight`, `LineBreak`, `Image`, `PageNumber`, `PageCount`, inline `If`, `Expression`; layout options as a last argument: `Paragraph(style, text, p => p.SpaceBefore(7.Pt()).KeepWithNext())` (also `SpaceAfter`, `KeepLinesTogether`; `null` as the style keeps the inherited one) |
+| Spacer | `Spacer(height)`: vertical space without a style, an empty paragraph exactly that high (at most 72 pt) |
 | Page break | `PageBreak()` |
-| Table | `Table(t => …)`: `Style`, `Columns` (`Fixed`, `Relative`), `HeaderRow`, `Row`, `ForEachRow`, `RowsIf`; cells with `ColumnSpan`, `Background`, `VerticalAlignment` and any blocks |
+| Table | `Table(t => …)`: `Style`, `Columns` (`Fixed`, `Relative`), `Indent`, `SpaceBefore`, `SpaceAfter`, `HeaderRow`, `Row`, `ForEachRow`, `RowsIf`; cells with `ColumnSpan`, `Background`, `VerticalAlignment`, `Padding(top, right, bottom, left)`, `Border(sides, width, color)` and any blocks |
 | Box | `Box(boxStyle, b => …)`: a framed, shaded block (a one-cell table) |
-| Rule | `Rule(thickness, color[, above, below])` |
+| Rule | `Rule(thickness, color[, above, below[, width]])`; with a width the rule is that long from the start of its container |
 | List | `List(listStyle, l => …)`: `Item(text \| path \| x => …)`, `Item(level, …)`, `ForEach`, `If` |
 | Image | `Image(ImageSource.Png(bytes), altText, ImageFit.Within(w, h))`, PNG and JPEG |
 | Table of contents | `TableOfContents(maxLevel)` over the styles with an outline level |
@@ -269,8 +278,16 @@ template.Page(page => page
 
 Templify removes the marker paragraphs (`{{#if}}`, `{{/foreach}}`, …) when it fills a template. So that a table cell
 still ends with a paragraph and a table never touches the next one afterwards, the builder adds an invisible 1 pt
-paragraph in the style "Template Spacer" where that could happen (a cell ending with a conditional, a loop or a table; a
-table followed by a marker). A style display name must not contain a comma (TB2006).
+paragraph in the style "Template Spacer" where that could happen: after a table that a marker follows, and at the end of
+a cell that ends with a table or that filling may empty. There is one per position, so a box ending with a conditional
+does not grow. A style display name must not contain a comma (TB2006).
+
+The four paragraph layout options are written as the paragraph's own properties on top of its named style (in Word a
+visible override in the paragraph dialog; in LibreOffice an automatic style whose parent is the named style).
+A cell's own `Border` replaces the table style's line on those sides of that cell; on an edge shared with a neighbour
+both formats draw the wider line. A cell's own `Padding` replaces the table style's for that cell. A table's `Indent`
+steps it in from the start of its frame and narrows its columns; an indent not smaller than the frame, a rule wider than
+its container and cell padding that leaves no width are build errors (TB7002).
 
 A style always comes first (`Paragraph(style, text)`, `Text(style, text)`, `Value(style, path[, format])`), like the
 options before the content in JSON. The methods that add content return their composer, so short parts chain:
@@ -395,9 +412,9 @@ the text as Templify placeholders, and conditions are strings in Templify's cond
 | Where | Form |
 |---|---|
 | Text | a string with `{{path}}`, `{{path:format}}`, `{{(condition):format}}`, `[[key]]`, a tab `\t` and a line break `\n`; styled: `{"text": "{{order.number}}", "style": "StrongText"}`; a list mixes strings, styled text, `{"if": …}`, `{"tabRight": true}`, `{"pageNumber": true}`, `{"pageCount": true}`, `{"image": …}` |
-| Block | a string (a paragraph in the inherited style), `{"style", "paragraph"}`, `{"style", "box": [blocks]}`, `{"style", "list": [items]}`, `{"style", "columns", "spaceAfter", "table": [rows]}`, `if`, `forEach`, `{"section": "name", "blocks": [blocks]}`, `component`, `pageBreak`, `rule`, `toc`, `raw` |
+| Block | a string (a paragraph in the inherited style), `{"style", "paragraph", "spaceBefore", "spaceAfter", "keepWithNext", "keepLinesTogether"}`, `{"spacer": "14pt"}`, `{"style", "box": [blocks]}`, `{"style", "list": [items]}`, `{"style", "columns", "indent", "spaceBefore", "spaceAfter", "table": [rows]}`, `if`, `forEach`, `{"section": "name", "blocks": [blocks]}`, `component`, `pageBreak`, `{"rule": {"line", "spaceAbove", "spaceBelow", "width"}}`, `toc`, `raw` |
 | Row | `{"header", "allowSplit", "paragraphStyle", "row": [cells]}`, `forEachRow`, `rowsIf` |
-| Cell | a string (one paragraph), `{"style": "Label", "content": "…"}` (one paragraph in its own style), or `{"span", "background", "verticalAlign", "content": [blocks]}` |
+| Cell | a string (one paragraph), `{"style": "Label", "content": "…"}` (one paragraph in its own style), or `{"span", "background", "verticalAlign", "border", "padding", "content": [blocks]}` |
 | List item | a string, `{"level", "item"}`, `forEach`, `if` |
 | Image | `{"image": "logo", "alt": "…", "width": "40mm"}`; one size is enough, the other follows from the image's proportions |
 | Component | `{"component": "address", "params": {"address": "order.customer.address"}}`; a component without parameters is `{"component": "terms"}` |
@@ -412,7 +429,11 @@ is no `{{#if}}` inside strings. An expression whose condition is raw has no text
 - **Lengths** carry a unit: `"10mm"`, `"6pt"`, `"2cm"`, `"0.5in"`. A table column is a length (fixed) or a number
   (relative weight).
 - **Colours** are `"#1F4E79"` or a theme token `"$accent"`. A **line** is a thickness and a colour: `"0.5pt $line"`.
-- **Padding** (`padding`, `cellPadding`) is one value for all sides or two (vertical, horizontal): `"6pt 8pt"`.
+- **Padding** (`padding`, `cellPadding`) is one to four lengths in CSS order: one for all sides, two (vertical,
+  horizontal) `"6pt 8pt"`, three (top, horizontal, bottom) or four (top, right, bottom, left) `"8pt 6pt 9pt 6pt"`.
+- **Lines per side** (`outerBorder` of a table style, `border` of a cell) are one line for all four sides, or an object
+  with the sides that have one: `{"top": "0.75pt $line"}`. A paragraph style's `borderBottom` is a line, with
+  `borderBottomSpace` the space between the text and the line.
 - **Value formats** are Templify's: `date:…`, `number:…`, `currency`, `uppercase`, `lowercase`, `raw`, `join`, and the
   boolean formats (`yesno`, `checkmark`, …). A format the host registered with Templify (`ValueFormat.Custom("janein")`)
   is exported as written and listed in `TemplateJsonImportOptions.ValueFormats` on import; any other name is an error.
@@ -517,6 +538,9 @@ Known behaviour of the applications:
 - **Embedded fonts.** LibreOffice uses embedded fonts from DOCX and ODT, also when converting to PDF. Word uses
   them from DOCX too (not tested automatically).
 - **Cell padding.** With a 1 pt border, cell text in DOCX and ODT can be up to 2 pt apart in LibreOffice.
+- **Table indent in DOCX.** The builder writes no Word compatibility mode, so Word and LibreOffice use the legacy
+  table layout, in which `tblInd` places the first cell's text; the builder adds the left cell margin so the table's
+  edge sits at the indent. Word in a newer compatibility mode would place the table one cell margin further right.
 
 ## Known limits
 

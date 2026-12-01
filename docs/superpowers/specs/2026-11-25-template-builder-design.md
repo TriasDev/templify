@@ -61,7 +61,9 @@ workaround. The builder's conformance tests double as engine regression tests.
 
 A downloaded template must be pleasant to adapt by hand. That means:
 
-- paragraph and character formatting comes from **named styles**, never direct formatting;
+- paragraph and character formatting comes from **named styles**, never direct formatting; since #296 one paragraph
+  may set four layout options of its own — space before and after, keep with next, keep lines together — written as a
+  visible override on its named style (`docs/superpowers/specs/2026-12-01-builder-formatting-gaps-design.md`);
 - markers are **visible**, in a dedicated style;
 - loop variables have **readable names**;
 - lists are **real lists**;
@@ -619,6 +621,11 @@ ITemplateDefinition.Compose ──▶ composers ──▶ semantic model (intern
 | Box / Rule (#282) | a box is a one-cell `w:tbl` over the container's width: the box style's border as `tblBorders`, padding as `tblCellMar`, background as the cell's `shd`; rows may split. A rule is an empty paragraph (exact 1 pt line) with a top `pBdr` and spacing | the same one-cell `table:table` with per-cell border, padding and background; a rule is an empty paragraph in an automatic style (`fo:border-top`, `fo:line-height` 1 pt) |
 | Bullet list (#283) | items are paragraphs with `numPr` (`ilvl`, one `numId` per list style used) after `pStyle` (the list's item style); `numbering.xml` with an `abstractNum` of bullet levels (`lvlText`, `ind left/hanging`); loops and conditionals over items are block markers between item paragraphs | `text:list-style` (`text:list-level-style-bullet`, label alignment: tab stop at the indent, `fo:text-indent` = −hanging); each item is a `text:list` of its own, nested to its level — consecutive lists of one style read as one list, and loop/conditional markers stay paragraphs between them. LibreOffice's *text* export draws its own bullets per level; the rendered document shows the style's |
 | Table of contents (#284) | a paragraph with a complex field `TOC \o "1-N" \h \z \u`, `w:dirty="true"`, no cached result | `text:table-of-content` (`text:outline-level` N, an entry template per level with link, text, right tab with dot leader, page number), empty `text:index-body` |
+| Paragraph options (#296) | `w:pPr` of the paragraph: `keepNext`, `keepLines` after `pStyle`, `w:spacing` with only the attributes set | an automatic paragraph style with the named style as parent; when either spacing is set both `fo:margin-top` and `fo:margin-bottom` (the other resolved through `BasedOn`), `fo:keep-with-next`, `fo:keep-together`; one style per combination, shared with the right tab |
+| Spacer (#296) | an unstyled `w:p` with `spacing before=0 after=0 line=<height> lineRule=exact` | `text:p` in an automatic style (`…Gap1`): margins 0, fixed `fo:line-height` |
+| Short rule, style bottom border (#296) | the rule paragraph gets `w:ind w:right` = frame − width; a style's `pBdr/bottom` with `w:space` in points | `fo:margin-right` = frame − width; a style's `fo:border-bottom` and `fo:padding-bottom` |
+| Per-side padding and borders (#296) | `tblCellMar` per side; a cell's `tcMar`; `tblBorders` per side; a cell's `tcBorders` with its own sides (merged with the header rule, own wins) | the cell style's four paddings and four edge lines; a cell's own line replaces the computed one on that side |
+| Table indent, space before (#296) | `tblInd` = indent + left cell margin (legacy layout measures it to the first cell's text); a 1 pt paragraph before the table carries the space before | `fo:margin-left`, `fo:margin-top` on the table |
 | End of a part | the body, headers and footers always end with a paragraph (Word keeps one after a final table; LibreOffice 26.8's text export loops forever on a DOCX whose body ends with a table — found in #279) | — |
 | Column widths | fixed widths as given; relative weights share the container frame (page frame, or a cell's width minus its horizontal padding for nested tables) | same resolution |
 | Right tab (`TabRight`) | `w:tabs/w:tab w:val="right"` at the frame width, measured from the frame's start | an automatic paragraph style with `style:tab-stop style:type="right"`, positioned at frame width − the style's start indent (ODF measures from the indent) |
