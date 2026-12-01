@@ -19,6 +19,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # The typed-path source generator ships inside the builder package and must load in the oldest supported compiler
+      # (Roslyn 5.0, .NET 10 SDK); a newer Microsoft.CodeAnalysis.CSharp would break it for those consumers (CS9057).
+      - dependency-name: "Microsoft.CodeAnalysis.CSharp"
 
   - package-ecosystem: "github-actions"
     directory: "/"
