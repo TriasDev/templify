@@ -284,12 +284,19 @@ internal static class OdtWriter
                 result.Add(new XElement(_table + "table-column", new XAttribute(_table + "style-name", columnStyle)));
             }
 
-            // Collapsed borders: every cell carries the lines of its edges.
-            List<TableRowModel> rows = table.AllRows().ToList();
+            // Collapsed borders: every cell carries the lines of its edges. Only a plain row at the template's edge carries
+            // the outer line there: a loop's row is cloned (every clone would keep it) and a conditional row may be removed
+            // (taking it along). Such an edge gets a 1 pt row of its own that carries the outer line instead.
+            TableEdges edges = new TableEdges(table.Rows.FirstOrDefault() as TableRowModel, table.Rows.LastOrDefault() as TableRowModel);
+            if (table.Rows.Count > 0 && edges.First is null && style?.Outer.Top is { } outerTop)
+            {
+                result.Add(EdgeRow(widths.Length, top: null, bottom: outerTop));
+            }
+
             XElement? headerRows = null;
             foreach (TableRowItem item in table.Rows)
             {
-                foreach (XElement row in WriteRowItem(item, rows, widths, style))
+                foreach (XElement row in WriteRowItem(item, edges, widths, style))
                 {
                     if (item is TableRowModel { IsHeader: true })
                     {
@@ -307,20 +314,50 @@ internal static class OdtWriter
                 }
             }
 
+            if (table.Rows.Count > 0 && edges.Last is null && style?.Outer.Bottom is { } outerBottom)
+            {
+                result.Add(EdgeRow(widths.Length, top: outerBottom, bottom: null));
+            }
+
             return result;
         }
 
-        private IEnumerable<XElement> WriteRowItem(TableRowItem item, List<TableRowModel> rows, Length[] widths, TableStyleDefinition? style)
+        /// <summary>The plain rows at the template's top and bottom edge; null where a loop or conditional is.</summary>
+        private sealed record TableEdges(TableRowModel? First, TableRowModel? Last);
+
+        /// <summary>A 1 pt row over all columns that carries an outer line of the table (no side lines, no padding).</summary>
+        private XElement EdgeRow(int columns, BorderLine? top, BorderLine? bottom)
+        {
+            XElement cell = new XElement(
+                _table + "table-cell",
+                new XAttribute(_table + "style-name", CellStyle(top, bottom, null, null, null, null, Insets.Of(Length.Zero, Length.Zero))),
+                new XAttribute(_office + "value-type", "string"),
+                WriteBlock(new SpacerBlock(1.Pt()), Length.Zero));
+            if (columns > 1)
+            {
+                cell.Add(new XAttribute(_table + "number-columns-spanned", columns));
+            }
+
+            XElement row = new XElement(_table + "table-row", cell);
+            for (int i = 1; i < columns; i++)
+            {
+                row.Add(new XElement(_table + "covered-table-cell"));
+            }
+
+            return row;
+        }
+
+        private IEnumerable<XElement> WriteRowItem(TableRowItem item, TableEdges edges, Length[] widths, TableStyleDefinition? style)
         {
             switch (item)
             {
                 case TableRowModel row:
-                    yield return WriteRow(row, rows, widths, style);
+                    yield return WriteRow(row, edges, widths, style);
                     break;
 
                 case TableRowLoop loop:
                     yield return MarkerRow(TemplateSyntax.ForEach(loop.ItemName, loop.Collection), widths.Length);
-                    foreach (XElement row in loop.Rows.SelectMany(r => WriteRowItem(r, rows, widths, style)))
+                    foreach (XElement row in loop.Rows.SelectMany(r => WriteRowItem(r, edges, widths, style)))
                     {
                         yield return row;
                     }
@@ -333,7 +370,7 @@ internal static class OdtWriter
                     {
                         (Condition condition, List<TableRowItem> branchRows) = conditional.Branches[i];
                         yield return MarkerRow(i == 0 ? TemplateSyntax.If(condition) : TemplateSyntax.ElseIf(condition), widths.Length);
-                        foreach (XElement row in branchRows.SelectMany(r => WriteRowItem(r, rows, widths, style)))
+                        foreach (XElement row in branchRows.SelectMany(r => WriteRowItem(r, edges, widths, style)))
                         {
                             yield return row;
                         }
@@ -342,7 +379,7 @@ internal static class OdtWriter
                     if (conditional.Else is { } otherwise)
                     {
                         yield return MarkerRow(TemplateSyntax.Else, widths.Length);
-                        foreach (XElement row in otherwise.SelectMany(r => WriteRowItem(r, rows, widths, style)))
+                        foreach (XElement row in otherwise.SelectMany(r => WriteRowItem(r, edges, widths, style)))
                         {
                             yield return row;
                         }
@@ -378,7 +415,7 @@ internal static class OdtWriter
             return row;
         }
 
-        private XElement WriteRow(TableRowModel row, List<TableRowModel> rows, Length[] widths, TableStyleDefinition? style)
+        private XElement WriteRow(TableRowModel row, TableEdges edges, Length[] widths, TableStyleDefinition? style)
         {
             XElement result = new XElement(_table + "table-row");
             if (!row.AllowSplit)
@@ -386,9 +423,8 @@ internal static class OdtWriter
                 result.Add(new XAttribute(_table + "style-name", RowKeepStyle()));
             }
 
-            int index = rows.IndexOf(row);
-            bool first = index == 0;
-            bool last = index == rows.Count - 1;
+            bool first = ReferenceEquals(row, edges.First);
+            bool last = ReferenceEquals(row, edges.Last);
             int column = 0;
             foreach (TableCellModel cell in row.Cells)
             {
