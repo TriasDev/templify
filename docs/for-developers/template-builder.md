@@ -275,7 +275,7 @@ template.Page(page => page
 | Rule | `Rule(thickness, color[, above, below[, width]])`; with a width the rule is that long from the start of its container |
 | List | `List(listStyle, l => …)`: `Item(text \| path \| x => …)`, `Item(level, …)`, `ForEach`, `If` |
 | Image | `Image(ImageSource.Png(bytes), altText, ImageFit.Within(w, h))`, PNG and JPEG |
-| Table of contents | `TableOfContents(maxLevel)` over the styles with an outline level |
+| Table of contents | `TableOfContents(maxLevel)` over the styles with an outline level; entry styles per level: `TableOfContents(3, toc => toc.Level(1, Styles.TocPart).Level(2, Styles.TocSection))` |
 | Component | `Component(component)` |
 | Raw XML | `Raw(new RawBlock { Docx = ctx => …, Odt = ctx => …, Uses = [...] })` (see below) |
 
@@ -415,7 +415,7 @@ the text as Templify placeholders, and conditions are strings in Templify's cond
 | Where | Form |
 |---|---|
 | Text | a string with `{{path}}`, `{{path:format}}`, `{{(condition):format}}`, `[[key]]`, a tab `\t` and a line break `\n`; styled: `{"text": "{{order.number}}", "style": "StrongText"}`; a list mixes strings, styled text, `{"if": …}`, `{"tabRight": true}`, `{"pageNumber": true}`, `{"pageCount": true}`, `{"image": …}` |
-| Block | a string (a paragraph in the inherited style), `{"style", "paragraph", "spaceBefore", "spaceAfter", "keepWithNext", "keepLinesTogether"}`, `{"spacer": "14pt"}`, `{"style", "box": [blocks]}`, `{"style", "list": [items]}`, `{"style", "columns", "indent", "spaceBefore", "spaceAfter", "table": [rows]}`, `if`, `forEach`, `{"section": "name", "blocks": [blocks]}`, `component`, `pageBreak`, `{"rule": {"line", "spaceAbove", "spaceBelow", "width"}}`, `toc`, `raw` |
+| Block | a string (a paragraph in the inherited style), `{"style", "paragraph", "spaceBefore", "spaceAfter", "keepWithNext", "keepLinesTogether"}`, `{"spacer": "14pt"}`, `{"style", "box": [blocks]}`, `{"style", "list": [items]}`, `{"style", "columns", "indent", "spaceBefore", "spaceAfter", "table": [rows]}`, `if`, `forEach`, `{"section": "name", "blocks": [blocks]}`, `component`, `pageBreak`, `{"rule": {"line", "spaceAbove", "spaceBelow", "width"}}`, `{"toc": {"maxLevel": 3, "levels": {"1": "TocPart"}}}`, `raw` |
 | Row | `{"header", "allowSplit", "paragraphStyle", "row": [cells]}`, `forEachRow`, `rowsIf` |
 | Cell | a string (one paragraph), `{"style": "Label", "content": "…"}` (one paragraph in its own style), or `{"span", "background", "verticalAlign", "border", "padding", "content": [blocks]}` |
 | List item | a string, `{"level", "item"}`, `forEach`, `if` |
@@ -537,7 +537,10 @@ Known behaviour of the applications:
 - **Table of contents.** Word builds a DOCX table of contents when it opens the document (fill with
   `UpdateFieldsOnOpen = UpdateFieldsOnOpenMode.Auto`). Converters that refresh indexes on load (for example
   Stirling-PDF) build it from DOCX and ODT; a plain `soffice --convert-to pdf` does not. The build reports warning
-  TB9001.
+  TB9001. Entry styles (`toc.Level(level, style)`) become Word's "toc 1" … "toc 9" in DOCX, based on the chosen style
+  (LibreOffice reads them as "Contents N"), and the entry templates' styles in ODT; both lay out alike. DOCX has one entry
+  style per level for the whole document, so two tables of contents must agree (TB8003); an entry style must not be a
+  heading (TB8002).
 - **Word's built-in style names.** LibreOffice maps a DOCX style named like a Word built-in (`Body Text`,
   `Heading 1`) to its own style when it opens the file. Choose your own display names ("Body Copy").
 - **Embedded fonts.** LibreOffice uses embedded fonts from DOCX and ODT, also when converting to PDF. Word uses
