@@ -3,7 +3,6 @@
 
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Json.Schema;
 using TriasDev.Templify.Builder.Json;
 using TriasDev.Templify.Builder.Sample;
 using TriasDev.Templify.Core;
@@ -15,15 +14,14 @@ public sealed class JsonSchemaTests
 {
     public static TheoryData<string> Constructs => new TheoryData<string>(JsonVocabulary.All.Select(c => c.Name));
 
-    private static EvaluationResults Evaluate(string schema, string instance)
+    private sealed record Results(List<string> Errors)
     {
-        JsonSchema parsed = JsonSchema.FromText(schema);
-        using JsonDocument document = JsonDocument.Parse(instance);
-        return parsed.Evaluate(document.RootElement, new EvaluationOptions { OutputFormat = OutputFormat.List });
+        public bool IsValid => Errors.Count == 0;
     }
 
-    private static string Errors(EvaluationResults results) =>
-        string.Join(Environment.NewLine, (results.Details ?? []).Where(d => d.Errors is { Count: > 0 }).SelectMany(d => d.Errors!.Select(e => $"{d.InstanceLocation}: {e.Value}")).Take(20));
+    private static Results Evaluate(string schema, string instance) => new Results(new SchemaValidator(schema).Validate(instance));
+
+    private static string Errors(Results results) => string.Join(Environment.NewLine, results.Errors.Take(20));
 
     private static string SampleExport() =>
         TemplateJson.Export(new OrderConfirmation(BrandTheme.CreateDefault()), BuilderHarness.Options(TemplateFormat.Docx, "en-GB", SampleTexts.Catalog), SampleRunner.Components).Json;
@@ -31,7 +29,7 @@ public sealed class JsonSchemaTests
     [Fact]
     public void Schema_AcceptsTheSampleExport()
     {
-        EvaluationResults results = Evaluate(TemplateJson.Schema(SampleRunner.Components), SampleExport());
+        Results results = Evaluate(TemplateJson.Schema(SampleRunner.Components), SampleExport());
         Assert.True(results.IsValid, Errors(results));
     }
 
@@ -40,7 +38,7 @@ public sealed class JsonSchemaTests
     public void Schema_AcceptsEveryVocabularyExample(string name)
     {
         Construct construct = JsonVocabulary.All.Single(c => c.Name == name);
-        EvaluationResults results = Evaluate(TemplateJson.Schema(SampleRunner.Components), JsonVocabularyTests.Place(construct, JsonNode.Parse(construct.Example)!));
+        Results results = Evaluate(TemplateJson.Schema(SampleRunner.Components), JsonVocabularyTests.Place(construct, JsonNode.Parse(construct.Example)!));
         Assert.True(results.IsValid, Errors(results));
     }
 
