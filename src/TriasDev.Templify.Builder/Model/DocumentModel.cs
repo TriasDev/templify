@@ -362,6 +362,27 @@ internal static class BlockTree
     };
 }
 
+/// <summary>
+/// The entry styles of a template's tables of contents, per level. DOCX keeps them for the whole document (Word's
+/// "toc N"), so every table of contents uses them, also one that sets none; the build checks that tables agree.
+/// </summary>
+internal static class TocEntries
+{
+    public static SortedDictionary<int, ParagraphStyleKey> Of(IEnumerable<Block> blocks)
+    {
+        SortedDictionary<int, ParagraphStyleKey> levels = new SortedDictionary<int, ParagraphStyleKey>();
+        foreach (TocBlock toc in BlockTree.All(blocks).OfType<TocBlock>())
+        {
+            foreach ((int level, ParagraphStyleKey style) in toc.EntryStyles ?? new Dictionary<int, ParagraphStyleKey>())
+            {
+                levels.TryAdd(level, style);
+            }
+        }
+
+        return levels;
+    }
+}
+
 /// <summary>The content of a component, kept as a unit together with the component that produced it.</summary>
 internal sealed record ComponentBlock(ITemplateComponent Component, List<Block> Body) : Block;
 

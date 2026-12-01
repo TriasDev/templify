@@ -514,9 +514,14 @@ internal sealed class JsonComposition
             Keys(block, at, "toc");
             Keys(toc, at + "/toc", "maxLevel", "levels");
             int maxLevel = Int(toc, "maxLevel", at + "/toc") ?? 3;
-            if (toc.TryGetProperty("levels", out _))
+            if (toc.TryGetProperty("levels", out JsonElement levelsValue))
             {
                 string levelsAt = at + "/toc/levels";
+                if (levelsValue.ValueKind != JsonValueKind.Object)
+                {
+                    throw new JsonImportException(levelsAt, "'levels' is an object of entry styles by level, for example { \"1\": \"TocPart\" }.");
+                }
+
                 c.TableOfContents(maxLevel, t =>
                 {
                     foreach (JsonProperty level in Members(toc, "levels"))

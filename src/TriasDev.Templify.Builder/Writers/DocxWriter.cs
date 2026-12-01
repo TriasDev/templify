@@ -395,7 +395,7 @@ internal static class DocxWriter
 
         // Word (and LibreOffice, which maps "toc N" to its "Contents N") styles table-of-contents entries with the built-in
         // "toc 1" … "toc 9": they are written based on the entry styles the definition chose, so they look the same.
-        foreach ((int level, ParagraphStyleKey entry) in TocEntryStyles(model))
+        foreach ((int level, ParagraphStyleKey entry) in TocEntries.Of(model.Body.Concat(model.Page.AllBlocks)))
         {
             Style style = new Style { Type = StyleValues.Paragraph, StyleId = "TOC" + level.ToString(CultureInfo.InvariantCulture) };
             style.Append(
@@ -425,21 +425,6 @@ internal static class DocxWriter
         }
 
         return styles;
-    }
-
-    /// <summary>The entry styles of the template's tables of contents by level (the build checked they agree).</summary>
-    private static SortedDictionary<int, ParagraphStyleKey> TocEntryStyles(DocumentModel model)
-    {
-        SortedDictionary<int, ParagraphStyleKey> levels = new SortedDictionary<int, ParagraphStyleKey>();
-        foreach (TocBlock toc in BlockTree.All(model.Body.Concat(model.Page.AllBlocks)).OfType<TocBlock>())
-        {
-            foreach ((int level, ParagraphStyleKey style) in toc.EntryStyles ?? new Dictionary<int, ParagraphStyleKey>())
-            {
-                levels.TryAdd(level, style);
-            }
-        }
-
-        return levels;
     }
 
     /// <summary>Run properties in the order of CT_RPr: rFonts, b, bCs, i, iCs, color, sz, szCs.</summary>

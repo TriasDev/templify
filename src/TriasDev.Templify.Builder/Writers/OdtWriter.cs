@@ -439,6 +439,9 @@ internal static class OdtWriter
         private readonly Dictionary<string, string> _ruleStyles = new Dictionary<string, string>(StringComparer.Ordinal);
         private int _tocs;
 
+        // Document-wide, as in DOCX: a table of contents without entry styles uses those of the others.
+        private readonly Lazy<SortedDictionary<int, ParagraphStyleKey>> _tocEntries = new Lazy<SortedDictionary<int, ParagraphStyleKey>>(() => TocEntries.Of(model.Body.Concat(model.Page.AllBlocks)));
+
         /// <summary>A table of contents over the outline levels, with an empty index body (filled when a user updates it).</summary>
         private XElement TableOfContents(TocBlock toc)
         {
@@ -452,7 +455,7 @@ internal static class OdtWriter
                 source.Add(new XElement(
                     _text + "table-of-content-entry-template",
                     new XAttribute(_text + "outline-level", level),
-                    new XAttribute(_text + "style-name", toc.EntryStyles?.GetValueOrDefault(level)?.Id ?? "Contents_20_" + level.ToString(CultureInfo.InvariantCulture)),
+                    new XAttribute(_text + "style-name", _tocEntries.Value.GetValueOrDefault(level)?.Id ?? "Contents_20_" + level.ToString(CultureInfo.InvariantCulture)),
                     new XElement(_text + "index-entry-link-start"),
                     new XElement(_text + "index-entry-text"),
                     new XElement(_text + "index-entry-tab-stop", new XAttribute(_style + "type", "right"), new XAttribute(_style + "leader-char", ".")),

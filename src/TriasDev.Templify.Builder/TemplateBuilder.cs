@@ -131,6 +131,24 @@ public static class TemplateBuilder
                 used.TryAdd(level, style);
             }
         }
+
+        // DOCX writes "toc N" (id TOCN) for every styled level: a user style must not take that id or name.
+        foreach (int level in used.Keys)
+        {
+            string id = "TOC" + level.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            string name = "toc " + level.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            foreach ((string ownId, string ownName) in styles.ParagraphStyles.Select(s => (s.Key.Id, s.Key.DisplayName)).Concat(styles.CharacterStyles.Select(s => (s.Key.Id, s.Key.DisplayName))))
+            {
+                if (string.Equals(ownId, id, StringComparison.OrdinalIgnoreCase))
+                {
+                    context.Error(DiagnosticCodes.DuplicateStyleId, $"The style id '{ownId}' is the one Word gives the entries of table-of-contents level {level}, which has an entry style; choose another id.");
+                }
+                else if (string.Equals(ownName, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    context.Error(DiagnosticCodes.DuplicateStyleName, $"The style name '{ownName}' is the one Word gives the entries of table-of-contents level {level}, which has an entry style; choose another name.");
+                }
+            }
+        }
     }
 
     private static void CheckStylesAreDefined(IReadOnlyList<Block> body, StyleSheet styles, BuildContext context)

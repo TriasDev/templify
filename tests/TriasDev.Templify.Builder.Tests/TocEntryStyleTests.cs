@@ -96,6 +96,63 @@ public sealed class TocEntryStyleTests
     }
 
     [Theory]
+    [InlineData("TOC1", "My Toc", "TB2001")]
+    [InlineData("toc1", "My Toc", "TB2001")]
+    [InlineData("Mine", "toc 1", "TB2002")]
+    [InlineData("Other", "TOC 1", "TB2002")]
+    public void UserStyleTakingAGeneratedTocName_IsAnError(string id, string name, string code)
+    {
+        // DOCX writes "toc 1" (id TOC1) for a styled level 1: a user style with that id or name would be a duplicate.
+        TestDefinition definition = new TestDefinition(t =>
+        {
+            t.Styles(StyleSheet.Create(s =>
+            {
+                s.Paragraph(_body, p => p.Size(10.Pt()));
+                s.Paragraph(_tocPart, p => p.BasedOn(_body).Bold());
+                s.Paragraph(new ParagraphStyleKey(id, name), p => p.BasedOn(_body));
+            }));
+            t.Content(c => c.TableOfContents(2, toc => toc.Level(1, _tocPart)));
+        });
+        TemplateBuildException error = Assert.Throws<TemplateBuildException>(() => BuilderHarness.Build(definition, TemplateFormat.Docx));
+        Assert.Contains(error.Errors, e => e.Code == code);
+    }
+
+    [Fact]
+    public void UserStyleNamedLikeTocWithoutEntryStyles_StillBuilds() =>
+        BuilderHarness.Build(new TestDefinition(t =>
+        {
+            t.Styles(StyleSheet.Create(s => s.Paragraph(new ParagraphStyleKey("TOC1", "toc 1"), p => p.Bold())));
+            t.Content(c => c.TableOfContents(2));
+        }), TemplateFormat.Docx);
+
+    [Fact]
+    public void Odt_UnstyledTableOfContents_UsesTheDocumentsEntryStyles()
+    {
+        // DOCX entry styles are document-wide, so an unstyled table of contents gets them too; the ODT says the same.
+        TestDefinition definition = Define(c => c.TableOfContents(2, toc => toc.Level(1, _tocPart)).TableOfContents(2, toc => toc.Level(2, _tocSection)).TableOfContents(2));
+        List<string?> styles = BuilderHarness.ReadXml(BuilderHarness.Build(definition, TemplateFormat.Odt).Content.ToArray(), "content.xml")
+            .Descendants(_text + "table-of-content-entry-template").Select(e => e.Attribute(_text + "style-name")?.Value).ToList();
+        Assert.Equal(new[] { "TocPart", "TocSection", "TocPart", "TocSection", "TocPart", "TocSection" }, styles);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("\"TocPart\"")]
+    [InlineData("null")]
+    public void Json_LevelsNotAnObject_IsAnError(string levels)
+    {
+        string json = $$"""
+            {
+              "templifyDefinition": 1,
+              "identity": { "id": "toc", "version": 1 },
+              "content": [ { "toc": { "maxLevel": 2, "levels": {{levels}} } } ]
+            }
+            """;
+        TemplateBuildException error = Assert.Throws<TemplateBuildException>(() => Json.TemplateJson.Import(json));
+        Assert.Contains(error.Errors, e => e.Location == "/content/0/toc/levels");
+    }
+
+    [Theory]
     [MemberData(nameof(Formats))]
     public void Json_EntryStyles_RoundTrip(TemplateFormat format)
     {
