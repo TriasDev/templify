@@ -803,6 +803,8 @@ internal sealed class ModelJsonWriter
             _json.WriteEndArray();
         }
 
+        LengthIf("indent", table.Indent);
+        LengthIf("spaceBefore", table.SpaceBefore);
         LengthIf("spaceAfter", table.SpaceAfter);
         _json.WritePropertyName("table");
         Rows(table, table.Rows);

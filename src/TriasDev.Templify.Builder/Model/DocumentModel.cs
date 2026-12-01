@@ -135,6 +135,15 @@ internal sealed record TableBlock : Block
 
     public Length? SpaceAfter { get; set; }
 
+    /// <summary>Gets or sets the space before the table.</summary>
+    public Length? SpaceBefore { get; set; }
+
+    /// <summary>Gets or sets the distance from the start of the frame to the table; it narrows the columns.</summary>
+    public Length? Indent { get; set; }
+
+    /// <summary>The width the columns share: the frame minus the indent.</summary>
+    public Length ColumnFrame(Length frame) => frame - (Indent ?? Length.Zero);
+
     /// <summary>Every row of the table, also inside row loops and row conditionals.</summary>
     public IEnumerable<TableRowModel> AllRows() => TableRowItem.Flatten(Rows);
 }

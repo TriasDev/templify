@@ -484,7 +484,7 @@ internal sealed class JsonComposition
         }
         else if (block.TryGetProperty("table", out _))
         {
-            Keys(block, at, "style", "columns", "spaceAfter", "table");
+            Keys(block, at, "style", "columns", "indent", "spaceBefore", "spaceAfter", "table");
             c.Table(t => Table(t, block, at));
         }
         else if (block.TryGetProperty("rule", out JsonElement rule))
@@ -749,6 +749,8 @@ internal sealed class JsonComposition
             });
         }
 
+        Apply(Length(table, "indent", at), v => t.Indent(v));
+        Apply(Length(table, "spaceBefore", at), v => t.SpaceBefore(v));
         Apply(Length(table, "spaceAfter", at), v => t.SpaceAfter(v));
         Rows(new RowTarget(r => t.Row(r), (c, n, r) => t.ForEachRow(c, n, r), t.RowsIf, r => t.HeaderRow(r)), Required(table, "table", at), at + "/table");
     }

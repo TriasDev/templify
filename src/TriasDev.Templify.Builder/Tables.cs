@@ -242,6 +242,26 @@ public sealed class TableComposer
         return this;
     }
 
+    /// <summary>Sets the space before the table.</summary>
+    /// <param name="space">The space; not negative.</param>
+    /// <returns>This composer.</returns>
+    public TableComposer SpaceBefore(Length space)
+    {
+        EnsureOpen();
+        _table.SpaceBefore = StyleRanges.NotNegative(space, nameof(space));
+        return this;
+    }
+
+    /// <summary>Steps the table in from the start of its frame; the columns share the rest.</summary>
+    /// <param name="indent">The distance; not negative and less than the frame (checked when building).</param>
+    /// <returns>This composer.</returns>
+    public TableComposer Indent(Length indent)
+    {
+        EnsureOpen();
+        _table.Indent = StyleRanges.NotNegative(indent, nameof(indent));
+        return this;
+    }
+
     /// <summary>Adds a header row, repeated at the top of every page. Header rows come before all other rows.</summary>
     /// <param name="row">Describes the row's cells.</param>
     /// <returns>This composer.</returns>
@@ -744,6 +764,13 @@ internal static class TableLayout
             context.Error(DiagnosticCodes.UndefinedStyle, $"A box uses the box style '{box.Id}', which the template's style sheet does not define.");
         }
 
+        if (table.Indent is { } indent && indent >= frame)
+        {
+            context.Error(DiagnosticCodes.TableTooWide, $"A table is indented by {indent}, but its container is only {frame} wide.");
+            return;
+        }
+
+        frame = table.ColumnFrame(frame);
         Length fixedSum = table.Columns.Where(c => c.Fixed is not null).Aggregate(Length.Zero, (sum, c) => sum + c.Fixed!.Value);
         bool hasRelative = table.Columns.Any(c => c.Fixed is null);
         if (fixedSum > frame || (hasRelative && fixedSum == frame))

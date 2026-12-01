@@ -245,7 +245,7 @@ internal static class OdtWriter
         private XElement WriteTable(TableBlock table, Length frame)
         {
             TableStyleDefinition? style = model.Styles.Resolve(table);
-            Length[] widths = TableLayout.Resolve(table.Columns, frame);
+            Length[] widths = TableLayout.Resolve(table.Columns, table.ColumnFrame(frame));
             string name = prefix + "Table" + (++_tables).ToString(CultureInfo.InvariantCulture);
 
             XElement tableProperties = new XElement(
@@ -253,6 +253,16 @@ internal static class OdtWriter
                 new XAttribute(_style + "width", widths.Aggregate(Length.Zero, (a, b) => a + b).ToString()),
                 new XAttribute(_table + "align", "left"),
                 new XAttribute(_table + "border-model", "collapsing"));
+            if (table.Indent is { } indent)
+            {
+                tableProperties.Add(new XAttribute(_fo + "margin-left", indent.ToString()));
+            }
+
+            if (table.SpaceBefore is { } before)
+            {
+                tableProperties.Add(new XAttribute(_fo + "margin-top", before.ToString()));
+            }
+
             if (model.Styles.SpaceAfterOf(table) is { } space)
             {
                 tableProperties.Add(new XAttribute(_fo + "margin-bottom", space.ToString()));

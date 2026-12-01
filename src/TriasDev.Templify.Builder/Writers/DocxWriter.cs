@@ -765,12 +765,19 @@ internal static class DocxWriter
         private IEnumerable<OpenXmlElement> WriteTable(TableBlock table, Length frame)
         {
             TableStyleDefinition? style = model.Styles.Resolve(table);
-            Length[] widths = TableLayout.Resolve(table.Columns, frame);
+            Length[] widths = TableLayout.Resolve(table.Columns, table.ColumnFrame(frame));
             Insets padding = style?.Padding ?? TableStyleDefinition.DefaultPadding;
 
             // CT_TblPr order: tblW, tblBorders, tblLayout, tblCellMar, tblLook.
             TableProperties properties = new TableProperties(
                 new TableWidth { Width = widths.Sum(w => w.Twips).ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa });
+            if (table.Indent is { } indent)
+            {
+                // CT_TblPr: tblInd after tblW (and jc), before tblBorders. Without a compatibility mode in settings.xml
+                // (Word's legacy layout, which LibreOffice follows) tblInd places the first cell's text, not the table's
+                // edge: the edge is tblInd minus the left cell margin, so the margin is added back.
+                properties.Append(new TableIndentation { Width = (indent + padding.Left).Twips, Type = TableWidthUnitValues.Dxa });
+            }
             if (style != null && (!style.Outer.IsEmpty || style.RowRule != null || style.ColumnRule != null))
             {
                 properties.Append(new TableBorders(
@@ -795,7 +802,20 @@ internal static class DocxWriter
                 result.Append(WriteRowItem(item, widths, style));
             }
 
-            List<OpenXmlElement> elements = [result];
+            List<OpenXmlElement> elements = [];
+            if (table.SpaceBefore is { } before && before > Length.Zero)
+            {
+                // Word tables have no space before: a 1 pt paragraph with the space carries it (as for the space after).
+                elements.Add(new Paragraph(new ParagraphProperties(new SpacingBetweenLines
+                {
+                    Before = before.Twips.ToString(CultureInfo.InvariantCulture),
+                    After = "0",
+                    Line = "20",
+                    LineRule = LineSpacingRuleValues.Exact,
+                })));
+            }
+
+            elements.Add(result);
             if (model.Styles.SpaceAfterOf(table) is { } space && space > Length.Zero)
             {
                 // Word tables have no space after: a 1 pt paragraph with the space carries it.

@@ -764,3 +764,5 @@ TriasDev.Templify.Builder.Sides.None = 0 -> TriasDev.Templify.Builder.Sides
 TriasDev.Templify.Builder.Sides.Right = 2 -> TriasDev.Templify.Builder.Sides
 TriasDev.Templify.Builder.Sides.Top = 1 -> TriasDev.Templify.Builder.Sides
 TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+TriasDev.Templify.Builder.TableComposer.Indent(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.TableComposer!
+TriasDev.Templify.Builder.TableComposer.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.TableComposer!
