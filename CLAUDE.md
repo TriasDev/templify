@@ -12,12 +12,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Solution Structure
 
-`templify.slnx` holds 13 projects in solution folders that mirror the directories (same layout as TriasDev/tabular):
+`templify.slnx` holds 14 projects in solution folders that mirror the directories (same layout as TriasDev/tabular):
 
 - `src/` (only what ships to NuGet)
   - **TriasDev.Templify** - Core library with template processing logic
   - **TriasDev.Templify.Builder** - Code-first template builder (0.x preview, own version line): generates .docx/.odt templates from C#; uses the core's public API only. Design: `docs/superpowers/specs/2026-11-25-template-builder-design.md`, epic #261
   - **TriasDev.Templify.Builder.Testing** - Consumer test kit for the builder (same version line): `TemplateVerifier` (`VerifyAll` over languages × formats: build, ValidateTemplate, witness and sample fills, DOCX schema / ODT package, determinism, contract parity), `TemplateSnapshot` (canonical text dump), `LibreOfficeConverter`
+  - **TriasDev.Templify.Builder.Generators** - Roslyn source generator for typed data paths (`order.Number`); not a package of its own, it ships inside the builder package (`analyzers/dotnet/cs`). Must load in Roslyn 5.0 (.NET 10 SDK)
 - `tests/`
   - **TriasDev.Templify.Tests** - xUnit test suite (~2,360 tests, ~91% line / ~85% branch coverage)
   - **TriasDev.Templify.Tools.Tests** - xUnit tests for the tools/apps (GUI ViewModel/services headless, DocumentGenerator smoke tests)
@@ -108,6 +109,9 @@ Instead these tests are a **required local step**:
 
 ```bash
 dotnet test tests/TriasDev.Templify.Tests/TriasDev.Templify.Tests.csproj -c Release -f net11.0 --filter "Category=LibreOffice"
+# builder changes, and before every builder release PR (also needs poppler: pdftotext, pdftoppm, pdffonts, pdfimages
+# in /opt/homebrew/bin, /usr/local/bin or /usr/bin)
+dotnet test tests/TriasDev.Templify.Builder.Tests/TriasDev.Templify.Builder.Tests.csproj -c Release --filter "Category=LibreOffice"
 ```
 
 - all tests must **pass with 0 skipped** (a skip means `soffice` was not found — that is not a pass). Mention the result
