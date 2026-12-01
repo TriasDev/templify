@@ -6,8 +6,8 @@ one, change it in Word or LibreOffice and upload it again, and the builder check
 the template is allowed to read.
 
 !!! warning "Preview"
-    The builder is on its own `0.x` version line. Its API can change between minor versions until the first stable
-    release.
+    The builder is experimental: its API may change in any release until the first stable one. See
+    [Preview status](#preview-status).
 
 ```bash
 dotnet add package TriasDev.Templify.Builder --prerelease
@@ -20,6 +20,22 @@ confirmation in German and English, as DOCX and ODT, verifies it, fills it and w
 ```bash
 dotnet run --project samples/TriasDev.Templify.Builder.Sample -- output
 ```
+
+## Preview status
+
+`TriasDev.Templify.Builder` and `TriasDev.Templify.Builder.Testing` are a preview on their own `0.x` version line. They
+are marked `[Experimental("TPLB001")]`: code that uses them gets diagnostic **TPLB001** (an error by default) until it
+opts in, and their API may change in any release, without the compatibility rules of the core library (`TriasDev.Templify`
+itself is unaffected). Opt in for the whole project:
+
+```xml
+<PropertyGroup>
+  <NoWarn>$(NoWarn);TPLB001</NoWarn>
+</PropertyGroup>
+```
+
+Stored JSON definitions are versioned separately (`"templifyDefinition": 1`); a change of the format is announced with
+the release that makes it.
 
 ## Concepts
 

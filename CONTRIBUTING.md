@@ -586,10 +586,11 @@ release-please package (`src/TriasDev.Templify.Builder`, component `builder`, ta
   on nuget.org or when the core source changed since its tag.
 - Merging the builder's release PR runs `publish-builder` (builder tests, pack, Trusted Publishing with the `nuget`
   environment, as for core). The core release job is not involved.
-- After a builder release: move `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt` in both projects and set
-  `PackageValidationBaselineVersion` to the released version (from the second release on). A deliberate breaking
-  change in `0.x` is recorded with a compatibility suppression file
-  (`dotnet pack -p:GenerateCompatibilitySuppressionFile=true`).
+- The builder packages are experimental (`[assembly: Experimental("TPLB001")]`, docs "Preview status"): their API may
+  change in any `0.x` release, and the compatibility rules for core do not apply. There is no
+  `PackageValidationBaselineVersion` for them. Their `PublicAPI.*.txt` files are still kept (entries carry the
+  `[TPLB001]` prefix), so every change of the API is visible in review. After a builder release, move the
+  `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt` in both projects.
 - The first release is pinned with `"release-as": "0.1.0"` in `release-please-config.json`; remove that line after it.
 
 ---
