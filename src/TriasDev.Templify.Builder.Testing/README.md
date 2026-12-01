@@ -4,6 +4,8 @@ Test kit for [TriasDev.Templify.Builder](https://www.nuget.org/packages/TriasDev
 generates templates at runtime, so your CI is where your template definitions get verified. The kit does not depend
 on a test framework: call it from xUnit, NUnit or MSTest.
 
+> **Preview (0.x), experimental**, like the builder: opt in with `<NoWarn>$(NoWarn);TPLB001</NoWarn>`.
+
 ```csharp
 [Fact]
 public void InvoiceTemplate_IsValid() => TemplateVerifier.VerifyAll(

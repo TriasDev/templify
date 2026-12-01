@@ -1,6 +1,7 @@
 # TriasDev.Templify.Builder
 
-> **Preview (0.x).** The API may change between minor versions until the first stable release.
+> **Preview (0.x), experimental.** The API may change in any release until the first stable one. Using it reports
+> diagnostic `TPLB001`; opt in with `<NoWarn>$(NoWarn);TPLB001</NoWarn>` in your project.
 
 Describe Templify templates in C# and generate them at runtime as Word (`.docx`) or OpenDocument Text (`.odt`)
 files. [TriasDev.Templify](https://www.nuget.org/packages/TriasDev.Templify) then fills the generated templates with

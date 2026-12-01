@@ -81,14 +81,18 @@ public sealed class GeneratorTests
         .Select(path => (MetadataReference)MetadataReference.CreateFromFile(path))
         .ToArray();
 
-    private static (string? Source, ImmutableArray<Diagnostic> Generator, ImmutableArray<Diagnostic> Compiler) Run(LanguageVersion language, params string[] sources)
+    private static (string? Source, ImmutableArray<Diagnostic> Generator, ImmutableArray<Diagnostic> Compiler) Run(LanguageVersion language, params string[] sources) =>
+        Run(language, optedIn: true, sources);
+
+    private static (string? Source, ImmutableArray<Diagnostic> Generator, ImmutableArray<Diagnostic> Compiler) Run(LanguageVersion language, bool optedIn, params string[] sources)
     {
         CSharpParseOptions parse = new CSharpParseOptions(language);
+        CSharpCompilationOptions options = new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable);
         CSharpCompilation compilation = CSharpCompilation.Create(
             "Client",
             sources.Select(s => CSharpSyntaxTree.ParseText(s, parse)),
             _references,
-            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
+            optedIn ? Consumer(options) : options);
         GeneratorDriver driver = CSharpGeneratorDriver.Create([new TypedPathGenerator().AsSourceGenerator()], parseOptions: parse);
         driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation output, out ImmutableArray<Diagnostic> generator, TestContext.Current.CancellationToken);
         string? source = output.SyntaxTrees.FirstOrDefault(t => t.FilePath.EndsWith("TemplifyDataPaths.g.cs", StringComparison.Ordinal))?.ToString();
@@ -101,6 +105,10 @@ public sealed class GeneratorTests
         Assert.True(start >= 0, "no block for " + receiver);
         return source[start..source.IndexOf("        }", start, StringComparison.Ordinal)];
     }
+
+    /// <summary>A consumer project that opted in to the experimental builder API (NoWarn TPLB001).</summary>
+    private static CSharpCompilationOptions Consumer(CSharpCompilationOptions options) =>
+        options.WithSpecificDiagnosticOptions([new KeyValuePair<string, ReportDiagnostic>("TPLB001", ReportDiagnostic.Suppress)]);
 
     [Fact]
     public void Generates_PathsForEveryReachableType()
@@ -142,6 +150,16 @@ public sealed class GeneratorTests
         Assert.All(generator, d => Assert.Equal("TBG001", d.Id));
         // The location is the data property's declaration (a file location: generators keep no syntax trees between runs).
         Assert.All(generator, d => Assert.True(d.Location.GetLineSpan().StartLinePosition.Line > 0));
+    }
+
+    [Fact]
+    public void GeneratedCode_ReportsNoTPLB001_WhenTheConsumerDidNotOptIn()
+    {
+        // The consumer's own use of the builder reports TPLB001 (experimental); the generated code does not add to it.
+        (_, _, ImmutableArray<Diagnostic> compiler) = Run(LanguageVersion.CSharp14, optedIn: false, Client);
+
+        Assert.Contains(compiler, d => d.Id == "TPLB001");
+        Assert.DoesNotContain(compiler, d => d.Id == "TPLB001" && d.Location.SourceTree?.FilePath.EndsWith("TemplifyDataPaths.g.cs", StringComparison.Ordinal) == true);
     }
 
     [Fact]
@@ -213,7 +231,7 @@ public sealed class GeneratorTests
             }
             """;
         CSharpParseOptions parse = new CSharpParseOptions(LanguageVersion.CSharp14);
-        CSharpCompilation appCompilation = CSharpCompilation.Create("App", [CSharpSyntaxTree.ParseText(app, parse, cancellationToken: TestContext.Current.CancellationToken)], _references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        CSharpCompilation appCompilation = CSharpCompilation.Create("App", [CSharpSyntaxTree.ParseText(app, parse, cancellationToken: TestContext.Current.CancellationToken)], _references, Consumer(new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)));
         CSharpGeneratorDriver.Create([new TypedPathGenerator().AsSourceGenerator()], parseOptions: parse)
             .RunGeneratorsAndUpdateCompilation(appCompilation, out Compilation appOutput, out _, TestContext.Current.CancellationToken);
         Assert.Empty(appOutput.GetDiagnostics(TestContext.Current.CancellationToken).Where(d => d.Severity == DiagnosticSeverity.Error));
@@ -228,7 +246,7 @@ public sealed class GeneratorTests
                 public static TemplatePath<string> Number(TemplateComposer t) => t.DataAs<App.Order>().Number;
             }
             """;
-        CSharpCompilation clientCompilation = CSharpCompilation.Create("Client", [CSharpSyntaxTree.ParseText(client, parse, cancellationToken: TestContext.Current.CancellationToken)], _references.Append(appOutput.ToMetadataReference()), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        CSharpCompilation clientCompilation = CSharpCompilation.Create("Client", [CSharpSyntaxTree.ParseText(client, parse, cancellationToken: TestContext.Current.CancellationToken)], _references.Append(appOutput.ToMetadataReference()), Consumer(new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)));
         CSharpGeneratorDriver.Create([new TypedPathGenerator().AsSourceGenerator()], parseOptions: parse)
             .RunGeneratorsAndUpdateCompilation(clientCompilation, out Compilation clientOutput, out _, TestContext.Current.CancellationToken);
 

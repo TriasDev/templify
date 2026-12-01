@@ -12,8 +12,8 @@
     <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)version.txt').Trim())</Version>
     <Description>Code-first template builder for TriasDev.Templify: describe Word (.docx) and OpenDocument Text (.odt) templates in C# — styles, placeholders, conditionals and loops — and generate them at runtime. Templify fills the generated templates.</Description>
     <PackageTags>word;docx;odt;opendocument;libreoffice;template;templify;document-generation;templating;builder;fluent</PackageTags>
-    <!-- No PackageValidationBaselineVersion until the first release; then the previous 0.x release (CONTRIBUTING.md,
-         "Builder releases"). -->
+    <!-- No PackageValidationBaselineVersion: the builder is experimental (TPLB001), its API may change in any 0.x release
+         (CONTRIBUTING.md, "Builder releases"). -->
   </PropertyGroup>
 
   <ItemGroup>

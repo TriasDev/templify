@@ -1,815 +1,815 @@
 #nullable enable
-override TriasDev.Templify.Builder.BoxStyleKey.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.BoxStyleKey.GetHashCode() -> int
-override TriasDev.Templify.Builder.BoxStyleKey.ToString() -> string!
-override TriasDev.Templify.Builder.BuildDiagnostic.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.BuildDiagnostic.GetHashCode() -> int
-override TriasDev.Templify.Builder.BuildDiagnostic.ToString() -> string!
-override TriasDev.Templify.Builder.CharacterStyleKey.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.CharacterStyleKey.GetHashCode() -> int
-override TriasDev.Templify.Builder.CharacterStyleKey.ToString() -> string!
-override TriasDev.Templify.Builder.Color.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.Color.GetHashCode() -> int
-override TriasDev.Templify.Builder.Color.ToString() -> string!
-override TriasDev.Templify.Builder.Condition.ToString() -> string!
-override TriasDev.Templify.Builder.ContractEntry.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.ContractEntry.GetHashCode() -> int
-override TriasDev.Templify.Builder.ContractEntry.ToString() -> string!
-override TriasDev.Templify.Builder.DataCatalogEntry.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.DataCatalogEntry.GetHashCode() -> int
-override TriasDev.Templify.Builder.DataCatalogEntry.ToString() -> string!
-override TriasDev.Templify.Builder.FontFace.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.FontFace.GetHashCode() -> int
-override TriasDev.Templify.Builder.FontFace.ToString() -> string!
-override TriasDev.Templify.Builder.Length.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.Length.GetHashCode() -> int
-override TriasDev.Templify.Builder.Length.ToString() -> string!
-override TriasDev.Templify.Builder.ListStyleKey.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.ListStyleKey.GetHashCode() -> int
-override TriasDev.Templify.Builder.ListStyleKey.ToString() -> string!
-override TriasDev.Templify.Builder.PageSize.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.PageSize.GetHashCode() -> int
-override TriasDev.Templify.Builder.PageSize.ToString() -> string!
-override TriasDev.Templify.Builder.ParagraphStyleKey.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.ParagraphStyleKey.GetHashCode() -> int
-override TriasDev.Templify.Builder.ParagraphStyleKey.ToString() -> string!
-override TriasDev.Templify.Builder.RawBlock.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.RawBlock.GetHashCode() -> int
-override TriasDev.Templify.Builder.RawBlock.ToString() -> string!
-override TriasDev.Templify.Builder.TableStyleKey.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TableStyleKey.GetHashCode() -> int
-override TriasDev.Templify.Builder.TableStyleKey.ToString() -> string!
-override TriasDev.Templify.Builder.TemplateBuildOptions.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateBuildOptions.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateBuildOptions.ToString() -> string!
-override TriasDev.Templify.Builder.TemplateCollection<TItem>.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateCollection<TItem>.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateCollection<TItem>.ToString() -> string!
-override TriasDev.Templify.Builder.TemplateIdentity.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateIdentity.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateIdentity.ToString() -> string!
-override TriasDev.Templify.Builder.TemplateInspection.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateInspection.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateInspection.ToString() -> string!
-override TriasDev.Templify.Builder.TemplatePath.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplatePath.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplatePath.ToString() -> string!
-override TriasDev.Templify.Builder.TemplatePath<T>.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplatePath<T>.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplatePath<T>.ToString() -> string!
-override TriasDev.Templify.Builder.TemplateStamp.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateStamp.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateStamp.ToString() -> string!
-override TriasDev.Templify.Builder.ValueFormat.ToString() -> string!
-static TriasDev.Templify.Builder.BoxStyleKey.operator !=(TriasDev.Templify.Builder.BoxStyleKey? left, TriasDev.Templify.Builder.BoxStyleKey? right) -> bool
-static TriasDev.Templify.Builder.BoxStyleKey.operator ==(TriasDev.Templify.Builder.BoxStyleKey? left, TriasDev.Templify.Builder.BoxStyleKey? right) -> bool
-static TriasDev.Templify.Builder.BuildDiagnostic.operator !=(TriasDev.Templify.Builder.BuildDiagnostic? left, TriasDev.Templify.Builder.BuildDiagnostic? right) -> bool
-static TriasDev.Templify.Builder.BuildDiagnostic.operator ==(TriasDev.Templify.Builder.BuildDiagnostic? left, TriasDev.Templify.Builder.BuildDiagnostic? right) -> bool
-static TriasDev.Templify.Builder.BuilderStyles.TemplateMarker.get -> TriasDev.Templify.Builder.ParagraphStyleKey!
-static TriasDev.Templify.Builder.CharacterStyleKey.operator !=(TriasDev.Templify.Builder.CharacterStyleKey? left, TriasDev.Templify.Builder.CharacterStyleKey? right) -> bool
-static TriasDev.Templify.Builder.CharacterStyleKey.operator ==(TriasDev.Templify.Builder.CharacterStyleKey? left, TriasDev.Templify.Builder.CharacterStyleKey? right) -> bool
-static TriasDev.Templify.Builder.Color.FromHex(string! hex) -> TriasDev.Templify.Builder.Color
-static TriasDev.Templify.Builder.Color.FromRgb(byte red, byte green, byte blue) -> TriasDev.Templify.Builder.Color
-static TriasDev.Templify.Builder.Color.operator !=(TriasDev.Templify.Builder.Color left, TriasDev.Templify.Builder.Color right) -> bool
-static TriasDev.Templify.Builder.Color.operator ==(TriasDev.Templify.Builder.Color left, TriasDev.Templify.Builder.Color right) -> bool
-static TriasDev.Templify.Builder.Condition.operator !(TriasDev.Templify.Builder.Condition! operand) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.Condition.operator &(TriasDev.Templify.Builder.Condition! left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.Condition.operator |(TriasDev.Templify.Builder.Condition! left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.Condition.Raw(string! expression, params TriasDev.Templify.Builder.TemplatePath[]! uses) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.ContractEntry.operator !=(TriasDev.Templify.Builder.ContractEntry? left, TriasDev.Templify.Builder.ContractEntry? right) -> bool
-static TriasDev.Templify.Builder.ContractEntry.operator ==(TriasDev.Templify.Builder.ContractEntry? left, TriasDev.Templify.Builder.ContractEntry? right) -> bool
-static TriasDev.Templify.Builder.DataCatalog.ForType(System.Type! type, System.Text.Json.JsonNamingPolicy? naming = null) -> TriasDev.Templify.Builder.DataCatalog!
-static TriasDev.Templify.Builder.DataCatalog.From<T>(System.Text.Json.JsonNamingPolicy? naming = null) -> TriasDev.Templify.Builder.DataCatalog!
-static TriasDev.Templify.Builder.DataCatalogEntry.operator !=(TriasDev.Templify.Builder.DataCatalogEntry? left, TriasDev.Templify.Builder.DataCatalogEntry? right) -> bool
-static TriasDev.Templify.Builder.DataCatalogEntry.operator ==(TriasDev.Templify.Builder.DataCatalogEntry? left, TriasDev.Templify.Builder.DataCatalogEntry? right) -> bool
-static TriasDev.Templify.Builder.DataContract.FromJson(string! json) -> TriasDev.Templify.Builder.DataContract!
-static TriasDev.Templify.Builder.FontFace.Embedded(byte[]! fontFile) -> TriasDev.Templify.Builder.FontFace!
-static TriasDev.Templify.Builder.FontFace.Embedded(string! family, byte[]! fontFile) -> TriasDev.Templify.Builder.FontFace!
-static TriasDev.Templify.Builder.FontFace.operator !=(TriasDev.Templify.Builder.FontFace? left, TriasDev.Templify.Builder.FontFace? right) -> bool
-static TriasDev.Templify.Builder.FontFace.operator ==(TriasDev.Templify.Builder.FontFace? left, TriasDev.Templify.Builder.FontFace? right) -> bool
-static TriasDev.Templify.Builder.ImageFit.Exact(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ImageFit!
-static TriasDev.Templify.Builder.ImageFit.Height(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ImageFit!
-static TriasDev.Templify.Builder.ImageFit.Natural.get -> TriasDev.Templify.Builder.ImageFit!
-static TriasDev.Templify.Builder.ImageFit.Width(TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.ImageFit!
-static TriasDev.Templify.Builder.ImageFit.Within(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ImageFit!
-static TriasDev.Templify.Builder.ImageSource.FromBytes(byte[]! data) -> TriasDev.Templify.Builder.ImageSource!
-static TriasDev.Templify.Builder.ImageSource.Jpeg(byte[]! data) -> TriasDev.Templify.Builder.ImageSource!
-static TriasDev.Templify.Builder.ImageSource.Png(byte[]! data) -> TriasDev.Templify.Builder.ImageSource!
-static TriasDev.Templify.Builder.Json.TemplateJson.Export(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options, TriasDev.Templify.Builder.ComponentCatalog? components) -> TriasDev.Templify.Builder.Json.TemplateJsonDocument!
-static TriasDev.Templify.Builder.Json.TemplateJson.Export(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options) -> TriasDev.Templify.Builder.Json.TemplateJsonDocument!
-static TriasDev.Templify.Builder.Json.TemplateJson.Import(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions? options = null) -> TriasDev.Templify.Builder.ITemplateDefinition!
-static TriasDev.Templify.Builder.Length.FromMillimeters(double millimeters) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Length.FromPoints(double points) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Length.operator -(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Length.operator -(TriasDev.Templify.Builder.Length value) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Length.operator !=(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
-static TriasDev.Templify.Builder.Length.operator +(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Length.operator <(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
-static TriasDev.Templify.Builder.Length.operator <=(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
-static TriasDev.Templify.Builder.Length.operator ==(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
-static TriasDev.Templify.Builder.Length.operator >(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
-static TriasDev.Templify.Builder.Length.operator >=(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
-static TriasDev.Templify.Builder.Length.Zero.get -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.ListStyleKey.operator !=(TriasDev.Templify.Builder.ListStyleKey? left, TriasDev.Templify.Builder.ListStyleKey? right) -> bool
-static TriasDev.Templify.Builder.ListStyleKey.operator ==(TriasDev.Templify.Builder.ListStyleKey? left, TriasDev.Templify.Builder.ListStyleKey? right) -> bool
-static TriasDev.Templify.Builder.PageSize.A4.get -> TriasDev.Templify.Builder.PageSize!
-static TriasDev.Templify.Builder.PageSize.A5.get -> TriasDev.Templify.Builder.PageSize!
-static TriasDev.Templify.Builder.PageSize.Legal.get -> TriasDev.Templify.Builder.PageSize!
-static TriasDev.Templify.Builder.PageSize.Letter.get -> TriasDev.Templify.Builder.PageSize!
-static TriasDev.Templify.Builder.PageSize.operator !=(TriasDev.Templify.Builder.PageSize? left, TriasDev.Templify.Builder.PageSize? right) -> bool
-static TriasDev.Templify.Builder.PageSize.operator ==(TriasDev.Templify.Builder.PageSize? left, TriasDev.Templify.Builder.PageSize? right) -> bool
-static TriasDev.Templify.Builder.ParagraphStyleKey.operator !=(TriasDev.Templify.Builder.ParagraphStyleKey? left, TriasDev.Templify.Builder.ParagraphStyleKey? right) -> bool
-static TriasDev.Templify.Builder.ParagraphStyleKey.operator ==(TriasDev.Templify.Builder.ParagraphStyleKey? left, TriasDev.Templify.Builder.ParagraphStyleKey? right) -> bool
-static TriasDev.Templify.Builder.RawBlock.operator !=(TriasDev.Templify.Builder.RawBlock? left, TriasDev.Templify.Builder.RawBlock? right) -> bool
-static TriasDev.Templify.Builder.RawBlock.operator ==(TriasDev.Templify.Builder.RawBlock? left, TriasDev.Templify.Builder.RawBlock? right) -> bool
-static TriasDev.Templify.Builder.StyleSheet.Create(System.Action<TriasDev.Templify.Builder.StyleSheetComposer!>! styles) -> TriasDev.Templify.Builder.StyleSheet!
-static TriasDev.Templify.Builder.TableStyleKey.operator !=(TriasDev.Templify.Builder.TableStyleKey? left, TriasDev.Templify.Builder.TableStyleKey? right) -> bool
-static TriasDev.Templify.Builder.TableStyleKey.operator ==(TriasDev.Templify.Builder.TableStyleKey? left, TriasDev.Templify.Builder.TableStyleKey? right) -> bool
-static TriasDev.Templify.Builder.TemplateBuilder.Build(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options) -> TriasDev.Templify.Builder.GeneratedTemplate!
-static TriasDev.Templify.Builder.TemplateBuildOptions.operator !=(TriasDev.Templify.Builder.TemplateBuildOptions? left, TriasDev.Templify.Builder.TemplateBuildOptions? right) -> bool
-static TriasDev.Templify.Builder.TemplateBuildOptions.operator ==(TriasDev.Templify.Builder.TemplateBuildOptions? left, TriasDev.Templify.Builder.TemplateBuildOptions? right) -> bool
-static TriasDev.Templify.Builder.TemplateCollection<TItem>.implicit operator TriasDev.Templify.Builder.Condition!(TriasDev.Templify.Builder.TemplateCollection<TItem> collection) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplateCollection<TItem>.implicit operator TriasDev.Templify.Builder.TemplatePath(TriasDev.Templify.Builder.TemplateCollection<TItem> collection) -> TriasDev.Templify.Builder.TemplatePath
-static TriasDev.Templify.Builder.TemplateCollection<TItem>.operator !=(TriasDev.Templify.Builder.TemplateCollection<TItem> left, TriasDev.Templify.Builder.TemplateCollection<TItem> right) -> bool
-static TriasDev.Templify.Builder.TemplateCollection<TItem>.operator ==(TriasDev.Templify.Builder.TemplateCollection<TItem> left, TriasDev.Templify.Builder.TemplateCollection<TItem> right) -> bool
-static TriasDev.Templify.Builder.TemplateIdentity.operator !=(TriasDev.Templify.Builder.TemplateIdentity? left, TriasDev.Templify.Builder.TemplateIdentity? right) -> bool
-static TriasDev.Templify.Builder.TemplateIdentity.operator ==(TriasDev.Templify.Builder.TemplateIdentity? left, TriasDev.Templify.Builder.TemplateIdentity? right) -> bool
-static TriasDev.Templify.Builder.TemplateInspection.operator !=(TriasDev.Templify.Builder.TemplateInspection? left, TriasDev.Templify.Builder.TemplateInspection? right) -> bool
-static TriasDev.Templify.Builder.TemplateInspection.operator ==(TriasDev.Templify.Builder.TemplateInspection? left, TriasDev.Templify.Builder.TemplateInspection? right) -> bool
-static TriasDev.Templify.Builder.TemplateInspector.Inspect(System.IO.Stream! template) -> TriasDev.Templify.Builder.TemplateInspection!
-static TriasDev.Templify.Builder.TemplatePath.implicit operator TriasDev.Templify.Builder.Condition!(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath.operator !(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath.operator !=(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> bool
-static TriasDev.Templify.Builder.TemplatePath.operator &(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath.operator ==(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> bool
-static TriasDev.Templify.Builder.TemplatePath.operator |(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath.Root(string! path) -> TriasDev.Templify.Builder.TemplatePath
-static TriasDev.Templify.Builder.TemplatePath<T>.implicit operator TriasDev.Templify.Builder.Condition!(TriasDev.Templify.Builder.TemplatePath<T> path) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath<T>.implicit operator TriasDev.Templify.Builder.TemplatePath(TriasDev.Templify.Builder.TemplatePath<T> path) -> TriasDev.Templify.Builder.TemplatePath
-static TriasDev.Templify.Builder.TemplatePath<T>.operator !(TriasDev.Templify.Builder.TemplatePath<T> path) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath<T>.operator !=(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.TemplatePath<T> right) -> bool
-static TriasDev.Templify.Builder.TemplatePath<T>.operator &(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplatePath<T>.operator ==(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.TemplatePath<T> right) -> bool
-static TriasDev.Templify.Builder.TemplatePath<T>.operator |(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
-static TriasDev.Templify.Builder.TemplateStamp.operator !=(TriasDev.Templify.Builder.TemplateStamp? left, TriasDev.Templify.Builder.TemplateStamp? right) -> bool
-static TriasDev.Templify.Builder.TemplateStamp.operator ==(TriasDev.Templify.Builder.TemplateStamp? left, TriasDev.Templify.Builder.TemplateStamp? right) -> bool
-static TriasDev.Templify.Builder.TemplateStampRemover.Remove(System.IO.Stream! document) -> bool
-static TriasDev.Templify.Builder.TextCatalog.Combine(params TriasDev.Templify.Builder.ITextCatalog![]! catalogs) -> TriasDev.Templify.Builder.ITextCatalog!
-static TriasDev.Templify.Builder.TextCatalog.Empty.get -> TriasDev.Templify.Builder.ITextCatalog!
-static TriasDev.Templify.Builder.TextCatalog.FromDictionary(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>! texts) -> TriasDev.Templify.Builder.ITextCatalog!
-static TriasDev.Templify.Builder.TextCatalog.FromResourceManager(System.Resources.ResourceManager! resources, System.Globalization.CultureInfo? neutralLanguage = null) -> TriasDev.Templify.Builder.ITextCatalog!
-static TriasDev.Templify.Builder.Units.Mm(this double millimeters) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Units.Mm(this int millimeters) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Units.Pt(this double points) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.Units.Pt(this int points) -> TriasDev.Templify.Builder.Length
-static TriasDev.Templify.Builder.ValueFormat.Active.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Checkbox.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Checkmark.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Currency.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Custom(string! specifier) -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Date(string! pattern) -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Enabled.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Join(string? itemPath = null, string? separator = null) -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Lowercase.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Number(string! pattern) -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.OnOff.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Raw.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.TrueFalse.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.Uppercase.get -> TriasDev.Templify.Builder.ValueFormat!
-static TriasDev.Templify.Builder.ValueFormat.YesNo.get -> TriasDev.Templify.Builder.ValueFormat!
-TriasDev.Templify.Builder.BlockComposer
-TriasDev.Templify.Builder.BlockComposer.Box(TriasDev.Templify.Builder.BoxStyleKey! style, System.Action<TriasDev.Templify.Builder.BlockComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Component(TriasDev.Templify.Builder.ITemplateComponent! component) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.ForEach(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.BlockComposer!>! body) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.ForEach<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.BlockComposer!>! body) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.IfChain!
-TriasDev.Templify.Builder.BlockComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText, TriasDev.Templify.Builder.ImageFit! fit) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Image(TriasDev.Templify.Builder.ParagraphStyleKey! style, TriasDev.Templify.Builder.ImageSource! image, string! altText, TriasDev.Templify.Builder.ImageFit! fit) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.List(TriasDev.Templify.Builder.ListStyleKey! style, System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.PageBreak() -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(string! text) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! style, string! text) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! style, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! style, TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Raw(TriasDev.Templify.Builder.RawBlock! raw) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length spaceAbove, TriasDev.Templify.Builder.Length spaceBelow) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Switch(TriasDev.Templify.Builder.TemplatePath value, System.Action<TriasDev.Templify.Builder.SwitchComposer!>! cases) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Table(System.Action<TriasDev.Templify.Builder.TableComposer!>! table) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.TableOfContents() -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.TableOfContents(int maxLevel) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BoxStyleComposer
-TriasDev.Templify.Builder.BoxStyleComposer.Background(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.BoxStyleComposer!
-TriasDev.Templify.Builder.BoxStyleComposer.Border(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.BoxStyleComposer!
-TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length all) -> TriasDev.Templify.Builder.BoxStyleComposer!
-TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length vertical, TriasDev.Templify.Builder.Length horizontal) -> TriasDev.Templify.Builder.BoxStyleComposer!
-TriasDev.Templify.Builder.BoxStyleComposer.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.BoxStyleComposer!
-TriasDev.Templify.Builder.BoxStyleKey
-TriasDev.Templify.Builder.BoxStyleKey.<Clone>$() -> TriasDev.Templify.Builder.BoxStyleKey!
-TriasDev.Templify.Builder.BoxStyleKey.BoxStyleKey(string! id) -> void
-TriasDev.Templify.Builder.BoxStyleKey.Equals(TriasDev.Templify.Builder.BoxStyleKey? other) -> bool
-TriasDev.Templify.Builder.BoxStyleKey.Id.get -> string!
-TriasDev.Templify.Builder.BuildDiagnostic
-TriasDev.Templify.Builder.BuildDiagnostic.<Clone>$() -> TriasDev.Templify.Builder.BuildDiagnostic!
-TriasDev.Templify.Builder.BuildDiagnostic.BuildDiagnostic(string! Code, string! Message) -> void
-TriasDev.Templify.Builder.BuildDiagnostic.Code.get -> string!
-TriasDev.Templify.Builder.BuildDiagnostic.Code.init -> void
-TriasDev.Templify.Builder.BuildDiagnostic.Deconstruct(out string! Code, out string! Message) -> void
-TriasDev.Templify.Builder.BuildDiagnostic.Equals(TriasDev.Templify.Builder.BuildDiagnostic? other) -> bool
-TriasDev.Templify.Builder.BuildDiagnostic.Location.get -> string?
-TriasDev.Templify.Builder.BuildDiagnostic.Location.init -> void
-TriasDev.Templify.Builder.BuildDiagnostic.Message.get -> string!
-TriasDev.Templify.Builder.BuildDiagnostic.Message.init -> void
-TriasDev.Templify.Builder.BuilderStyles
-TriasDev.Templify.Builder.CellComposer
-TriasDev.Templify.Builder.CellComposer.Background(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CellComposer!
-TriasDev.Templify.Builder.CellComposer.ColumnSpan(int columns) -> TriasDev.Templify.Builder.CellComposer!
-TriasDev.Templify.Builder.CellComposer.VerticalAlignment(TriasDev.Templify.Builder.CellVerticalAlignment alignment) -> TriasDev.Templify.Builder.CellComposer!
-TriasDev.Templify.Builder.CellVerticalAlignment
-TriasDev.Templify.Builder.CellVerticalAlignment.Bottom = 2 -> TriasDev.Templify.Builder.CellVerticalAlignment
-TriasDev.Templify.Builder.CellVerticalAlignment.Center = 1 -> TriasDev.Templify.Builder.CellVerticalAlignment
-TriasDev.Templify.Builder.CellVerticalAlignment.Top = 0 -> TriasDev.Templify.Builder.CellVerticalAlignment
-TriasDev.Templify.Builder.CharacterStyleComposer
-TriasDev.Templify.Builder.CharacterStyleComposer.BasedOn(TriasDev.Templify.Builder.CharacterStyleKey! parent) -> TriasDev.Templify.Builder.CharacterStyleComposer!
-TriasDev.Templify.Builder.CharacterStyleComposer.Bold(bool value = true) -> TriasDev.Templify.Builder.CharacterStyleComposer!
-TriasDev.Templify.Builder.CharacterStyleComposer.Color(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CharacterStyleComposer!
-TriasDev.Templify.Builder.CharacterStyleComposer.Font(TriasDev.Templify.Builder.FontFace! font) -> TriasDev.Templify.Builder.CharacterStyleComposer!
-TriasDev.Templify.Builder.CharacterStyleComposer.Italic(bool value = true) -> TriasDev.Templify.Builder.CharacterStyleComposer!
-TriasDev.Templify.Builder.CharacterStyleComposer.Size(TriasDev.Templify.Builder.Length size) -> TriasDev.Templify.Builder.CharacterStyleComposer!
-TriasDev.Templify.Builder.CharacterStyleKey
-TriasDev.Templify.Builder.CharacterStyleKey.<Clone>$() -> TriasDev.Templify.Builder.CharacterStyleKey!
-TriasDev.Templify.Builder.CharacterStyleKey.CharacterStyleKey(string! id, string! displayName) -> void
-TriasDev.Templify.Builder.CharacterStyleKey.DisplayName.get -> string!
-TriasDev.Templify.Builder.CharacterStyleKey.Equals(TriasDev.Templify.Builder.CharacterStyleKey? other) -> bool
-TriasDev.Templify.Builder.CharacterStyleKey.Id.get -> string!
-TriasDev.Templify.Builder.Color
-TriasDev.Templify.Builder.Color.B.get -> byte
-TriasDev.Templify.Builder.Color.Color() -> void
-TriasDev.Templify.Builder.Color.Equals(TriasDev.Templify.Builder.Color other) -> bool
-TriasDev.Templify.Builder.Color.G.get -> byte
-TriasDev.Templify.Builder.Color.R.get -> byte
-TriasDev.Templify.Builder.ColumnsComposer
-TriasDev.Templify.Builder.ColumnsComposer.Fixed(TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.ColumnsComposer!
-TriasDev.Templify.Builder.ColumnsComposer.Relative(double weight) -> TriasDev.Templify.Builder.ColumnsComposer!
-TriasDev.Templify.Builder.ComponentCatalog
-TriasDev.Templify.Builder.ComponentCatalog.ComponentCatalog() -> void
-TriasDev.Templify.Builder.ComponentCatalog.DataNaming.get -> System.Text.Json.JsonNamingPolicy?
-TriasDev.Templify.Builder.ComponentCatalog.DataNaming.init -> void
-TriasDev.Templify.Builder.ComponentCatalog.Names.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
-TriasDev.Templify.Builder.ComponentCatalog.Register<TComponent>(string! name) -> TriasDev.Templify.Builder.ComponentCatalog!
-TriasDev.Templify.Builder.Condition
-TriasDev.Templify.Builder.ContractEntry
-TriasDev.Templify.Builder.ContractEntry.<Clone>$() -> TriasDev.Templify.Builder.ContractEntry!
-TriasDev.Templify.Builder.ContractEntry.ContractEntry(string! Path, TriasDev.Templify.Builder.ContractUsage Usage) -> void
-TriasDev.Templify.Builder.ContractEntry.Deconstruct(out string! Path, out TriasDev.Templify.Builder.ContractUsage Usage) -> void
-TriasDev.Templify.Builder.ContractEntry.Equals(TriasDev.Templify.Builder.ContractEntry? other) -> bool
-TriasDev.Templify.Builder.ContractEntry.Path.get -> string!
-TriasDev.Templify.Builder.ContractEntry.Path.init -> void
-TriasDev.Templify.Builder.ContractEntry.Usage.get -> TriasDev.Templify.Builder.ContractUsage
-TriasDev.Templify.Builder.ContractEntry.Usage.init -> void
-TriasDev.Templify.Builder.ContractUsage
-TriasDev.Templify.Builder.ContractUsage.Collection = 1 -> TriasDev.Templify.Builder.ContractUsage
-TriasDev.Templify.Builder.ContractUsage.Condition = 2 -> TriasDev.Templify.Builder.ContractUsage
-TriasDev.Templify.Builder.ContractUsage.Value = 0 -> TriasDev.Templify.Builder.ContractUsage
-TriasDev.Templify.Builder.DataCatalog
-TriasDev.Templify.Builder.DataCatalog.Contains(string! path) -> bool
-TriasDev.Templify.Builder.DataCatalog.Entries.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.DataCatalogEntry!>!
-TriasDev.Templify.Builder.DataCatalogEntry
-TriasDev.Templify.Builder.DataCatalogEntry.<Clone>$() -> TriasDev.Templify.Builder.DataCatalogEntry!
-TriasDev.Templify.Builder.DataCatalogEntry.ClrType.get -> System.Type!
-TriasDev.Templify.Builder.DataCatalogEntry.ClrType.init -> void
-TriasDev.Templify.Builder.DataCatalogEntry.DataCatalogEntry(string! Path, TriasDev.Templify.Builder.DataKind Kind, System.Type! ClrType) -> void
-TriasDev.Templify.Builder.DataCatalogEntry.Deconstruct(out string! Path, out TriasDev.Templify.Builder.DataKind Kind, out System.Type! ClrType) -> void
-TriasDev.Templify.Builder.DataCatalogEntry.Equals(TriasDev.Templify.Builder.DataCatalogEntry? other) -> bool
-TriasDev.Templify.Builder.DataCatalogEntry.Kind.get -> TriasDev.Templify.Builder.DataKind
-TriasDev.Templify.Builder.DataCatalogEntry.Kind.init -> void
-TriasDev.Templify.Builder.DataCatalogEntry.Path.get -> string!
-TriasDev.Templify.Builder.DataCatalogEntry.Path.init -> void
-TriasDev.Templify.Builder.DataContract
-TriasDev.Templify.Builder.DataContract.CreateWitness() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
-TriasDev.Templify.Builder.DataContract.Entries.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.ContractEntry!>!
-TriasDev.Templify.Builder.DataContract.Hash.get -> string!
-TriasDev.Templify.Builder.DataContract.ToJson() -> string!
-TriasDev.Templify.Builder.DataKind
-TriasDev.Templify.Builder.DataKind.Collection = 2 -> TriasDev.Templify.Builder.DataKind
-TriasDev.Templify.Builder.DataKind.Object = 1 -> TriasDev.Templify.Builder.DataKind
-TriasDev.Templify.Builder.DataKind.Open = 3 -> TriasDev.Templify.Builder.DataKind
-TriasDev.Templify.Builder.DataKind.Value = 0 -> TriasDev.Templify.Builder.DataKind
-TriasDev.Templify.Builder.DefaultStyleComposer
-TriasDev.Templify.Builder.DefaultStyleComposer.Color(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.DefaultStyleComposer!
-TriasDev.Templify.Builder.DefaultStyleComposer.Font(TriasDev.Templify.Builder.FontFace! font) -> TriasDev.Templify.Builder.DefaultStyleComposer!
-TriasDev.Templify.Builder.DefaultStyleComposer.Size(TriasDev.Templify.Builder.Length size) -> TriasDev.Templify.Builder.DefaultStyleComposer!
-TriasDev.Templify.Builder.DocumentPropertiesComposer
-TriasDev.Templify.Builder.DocumentPropertiesComposer.Author(string! author) -> TriasDev.Templify.Builder.DocumentPropertiesComposer!
-TriasDev.Templify.Builder.DocumentPropertiesComposer.Subject(string! subject) -> TriasDev.Templify.Builder.DocumentPropertiesComposer!
-TriasDev.Templify.Builder.DocumentPropertiesComposer.Title(string! title) -> TriasDev.Templify.Builder.DocumentPropertiesComposer!
-TriasDev.Templify.Builder.FirstPageComposer
-TriasDev.Templify.Builder.FirstPageComposer.Footer(System.Action<TriasDev.Templify.Builder.BlockComposer!>! footer) -> TriasDev.Templify.Builder.FirstPageComposer!
-TriasDev.Templify.Builder.FirstPageComposer.Header(System.Action<TriasDev.Templify.Builder.BlockComposer!>! header) -> TriasDev.Templify.Builder.FirstPageComposer!
-TriasDev.Templify.Builder.FirstPageComposer.NoFooter() -> TriasDev.Templify.Builder.FirstPageComposer!
-TriasDev.Templify.Builder.FirstPageComposer.NoHeader() -> TriasDev.Templify.Builder.FirstPageComposer!
-TriasDev.Templify.Builder.FontFace
-TriasDev.Templify.Builder.FontFace.<Clone>$() -> TriasDev.Templify.Builder.FontFace!
-TriasDev.Templify.Builder.FontFace.Equals(TriasDev.Templify.Builder.FontFace? other) -> bool
-TriasDev.Templify.Builder.FontFace.Family.get -> string!
-TriasDev.Templify.Builder.FontFace.FontFace(string! family) -> void
-TriasDev.Templify.Builder.FontFace.IsEmbedded.get -> bool
-TriasDev.Templify.Builder.GeneratedTemplate
-TriasDev.Templify.Builder.GeneratedTemplate.Content.get -> System.ReadOnlyMemory<byte>
-TriasDev.Templify.Builder.GeneratedTemplate.ContentHash.get -> string!
-TriasDev.Templify.Builder.GeneratedTemplate.Contract.get -> TriasDev.Templify.Builder.DataContract!
-TriasDev.Templify.Builder.GeneratedTemplate.FileExtension.get -> string!
-TriasDev.Templify.Builder.GeneratedTemplate.Format.get -> TriasDev.Templify.Core.TemplateFormat
-TriasDev.Templify.Builder.GeneratedTemplate.MediaType.get -> string!
-TriasDev.Templify.Builder.GeneratedTemplate.OpenRead() -> System.IO.Stream!
-TriasDev.Templify.Builder.GeneratedTemplate.Stamp.get -> TriasDev.Templify.Builder.TemplateStamp!
-TriasDev.Templify.Builder.GeneratedTemplate.Warnings.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.BuildDiagnostic!>!
-TriasDev.Templify.Builder.GeneratedTemplate.WriteTo(System.IO.Stream! destination) -> void
-TriasDev.Templify.Builder.IfChain
-TriasDev.Templify.Builder.IfChain.Else(System.Action<TriasDev.Templify.Builder.BlockComposer!>! otherwise) -> void
-TriasDev.Templify.Builder.IfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.IfChain!
-TriasDev.Templify.Builder.ImageFit
-TriasDev.Templify.Builder.ImageSource
-TriasDev.Templify.Builder.ImageSource.NaturalHeight.get -> TriasDev.Templify.Builder.Length
-TriasDev.Templify.Builder.ImageSource.NaturalWidth.get -> TriasDev.Templify.Builder.Length
-TriasDev.Templify.Builder.ImageSource.PixelHeight.get -> int
-TriasDev.Templify.Builder.ImageSource.PixelWidth.get -> int
-TriasDev.Templify.Builder.InlineComposer
-TriasDev.Templify.Builder.InlineComposer.Expression(TriasDev.Templify.Builder.Condition! condition, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.TextComposer!>! then) -> TriasDev.Templify.Builder.InlineIfChain!
-TriasDev.Templify.Builder.InlineComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText, TriasDev.Templify.Builder.ImageFit! fit) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.LineBreak() -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.PageCount() -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.PageCount(TriasDev.Templify.Builder.CharacterStyleKey! style) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.PageNumber() -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.PageNumber(TriasDev.Templify.Builder.CharacterStyleKey! style) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Tab() -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.TabRight() -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Text(TriasDev.Templify.Builder.CharacterStyleKey! style, string! text) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Text(string! text) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.CharacterStyleKey! style, TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.CharacterStyleKey! style, TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.InlineComposer!
-TriasDev.Templify.Builder.InlineIfChain
-TriasDev.Templify.Builder.InlineIfChain.Else(System.Action<TriasDev.Templify.Builder.TextComposer!>! otherwise) -> void
-TriasDev.Templify.Builder.InlineIfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.TextComposer!>! then) -> TriasDev.Templify.Builder.InlineIfChain!
-TriasDev.Templify.Builder.ITemplateComponent
-TriasDev.Templify.Builder.ITemplateComponent.Compose(TriasDev.Templify.Builder.BlockComposer! content) -> void
-TriasDev.Templify.Builder.ITemplateDefinition
-TriasDev.Templify.Builder.ITemplateDefinition.Compose(TriasDev.Templify.Builder.TemplateComposer! template) -> void
-TriasDev.Templify.Builder.ITemplateDefinition.Identity.get -> TriasDev.Templify.Builder.TemplateIdentity!
-TriasDev.Templify.Builder.ITextCatalog
-TriasDev.Templify.Builder.ITextCatalog.TryGet(string! key, System.Globalization.CultureInfo! language, out string! text) -> bool
-TriasDev.Templify.Builder.Json.TemplateJson
-TriasDev.Templify.Builder.Json.TemplateJsonDocument
-TriasDev.Templify.Builder.Json.TemplateJsonDocument.Assets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, byte[]!>!
-TriasDev.Templify.Builder.Json.TemplateJsonDocument.Json.get -> string!
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.AllowRawXml.get -> bool
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.AllowRawXml.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Assets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, byte[]!>?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Assets.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Components.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Data.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.TemplateJsonImportOptions() -> void
-TriasDev.Templify.Builder.Length
-TriasDev.Templify.Builder.Length.CompareTo(TriasDev.Templify.Builder.Length other) -> int
-TriasDev.Templify.Builder.Length.Equals(TriasDev.Templify.Builder.Length other) -> bool
-TriasDev.Templify.Builder.Length.Length() -> void
-TriasDev.Templify.Builder.Length.Millimeters.get -> double
-TriasDev.Templify.Builder.Length.Points.get -> double
-TriasDev.Templify.Builder.ListComposer
-TriasDev.Templify.Builder.ListComposer.ForEach(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.ForEach<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListIfChain!
-TriasDev.Templify.Builder.ListComposer.Item(int level, string! text) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.Item(int level, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.Item(int level, TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.Item(string! text) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.Item(System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListComposer.Item(TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.ListComposer!
-TriasDev.Templify.Builder.ListIfChain
-TriasDev.Templify.Builder.ListIfChain.Else(System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> void
-TriasDev.Templify.Builder.ListIfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListIfChain!
-TriasDev.Templify.Builder.ListStyleComposer
-TriasDev.Templify.Builder.ListStyleComposer.ItemStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.ListStyleComposer!
-TriasDev.Templify.Builder.ListStyleComposer.Level(int level, string! bullet, TriasDev.Templify.Builder.Length indent, TriasDev.Templify.Builder.Length hanging) -> TriasDev.Templify.Builder.ListStyleComposer!
-TriasDev.Templify.Builder.ListStyleKey
-TriasDev.Templify.Builder.ListStyleKey.<Clone>$() -> TriasDev.Templify.Builder.ListStyleKey!
-TriasDev.Templify.Builder.ListStyleKey.Equals(TriasDev.Templify.Builder.ListStyleKey? other) -> bool
-TriasDev.Templify.Builder.ListStyleKey.Id.get -> string!
-TriasDev.Templify.Builder.ListStyleKey.ListStyleKey(string! id) -> void
-TriasDev.Templify.Builder.LoopItem
-TriasDev.Templify.Builder.LoopItem.Count.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem.Index.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem.IsFirst.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.LoopItem.IsLast.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.LoopItem.Number.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem.Self.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem.this[string! relative].get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem<T>
-TriasDev.Templify.Builder.LoopItem<T>.Count.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem<T>.Index.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem<T>.IsFirst.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.LoopItem<T>.IsLast.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.LoopItem<T>.Item.get -> TriasDev.Templify.Builder.LoopItem!
-TriasDev.Templify.Builder.LoopItem<T>.Items<TItem>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TItem>!>!>! member) -> TriasDev.Templify.Builder.TemplateCollection<TItem>
-TriasDev.Templify.Builder.LoopItem<T>.Number.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.LoopItem<T>.Path<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! member) -> TriasDev.Templify.Builder.TemplatePath<TProperty>
-TriasDev.Templify.Builder.LoopItem<T>.Self.get -> TriasDev.Templify.Builder.TemplatePath<T>
-TriasDev.Templify.Builder.PageComposer
-TriasDev.Templify.Builder.PageComposer.FirstPage(System.Action<TriasDev.Templify.Builder.FirstPageComposer!>! firstPage) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageComposer.Footer(System.Action<TriasDev.Templify.Builder.BlockComposer!>! footer) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageComposer.Header(System.Action<TriasDev.Templify.Builder.BlockComposer!>! header) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageComposer.HeaderFooterDistance(TriasDev.Templify.Builder.Length header, TriasDev.Templify.Builder.Length footer) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageComposer.Margins(TriasDev.Templify.Builder.Length all) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageComposer.Margins(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageComposer.Size(TriasDev.Templify.Builder.PageSize! size) -> TriasDev.Templify.Builder.PageComposer!
-TriasDev.Templify.Builder.PageSize
-TriasDev.Templify.Builder.PageSize.<Clone>$() -> TriasDev.Templify.Builder.PageSize!
-TriasDev.Templify.Builder.PageSize.Equals(TriasDev.Templify.Builder.PageSize? other) -> bool
-TriasDev.Templify.Builder.PageSize.Height.get -> TriasDev.Templify.Builder.Length
-TriasDev.Templify.Builder.PageSize.PageSize(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Length height) -> void
-TriasDev.Templify.Builder.PageSize.Width.get -> TriasDev.Templify.Builder.Length
-TriasDev.Templify.Builder.ParagraphStyleComposer
-TriasDev.Templify.Builder.ParagraphStyleComposer.Alignment(TriasDev.Templify.Builder.TextAlignment alignment) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.BasedOn(TriasDev.Templify.Builder.ParagraphStyleKey! parent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.Bold(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.Color(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.FirstLineIndent(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.Font(TriasDev.Templify.Builder.FontFace! font) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.IndentEnd(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.IndentStart(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.Italic(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.KeepLinesTogether(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.KeepWithNext(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.LineHeight(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.LineSpacing(double multiple) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.MinimumLineHeight(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.Next(TriasDev.Templify.Builder.ParagraphStyleKey! next) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.OutlineLevel(int level) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.Size(TriasDev.Templify.Builder.Length size) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.ParagraphStyleKey
-TriasDev.Templify.Builder.ParagraphStyleKey.<Clone>$() -> TriasDev.Templify.Builder.ParagraphStyleKey!
-TriasDev.Templify.Builder.ParagraphStyleKey.DisplayName.get -> string!
-TriasDev.Templify.Builder.ParagraphStyleKey.Equals(TriasDev.Templify.Builder.ParagraphStyleKey? other) -> bool
-TriasDev.Templify.Builder.ParagraphStyleKey.Id.get -> string!
-TriasDev.Templify.Builder.ParagraphStyleKey.ParagraphStyleKey(string! id, string! displayName) -> void
-TriasDev.Templify.Builder.RawBlock
-TriasDev.Templify.Builder.RawBlock.<Clone>$() -> TriasDev.Templify.Builder.RawBlock!
-TriasDev.Templify.Builder.RawBlock.Docx.get -> System.Func<TriasDev.Templify.Builder.RawContext!, System.Xml.Linq.XElement!>!
-TriasDev.Templify.Builder.RawBlock.Docx.init -> void
-TriasDev.Templify.Builder.RawBlock.Equals(TriasDev.Templify.Builder.RawBlock? other) -> bool
-TriasDev.Templify.Builder.RawBlock.Odt.get -> System.Func<TriasDev.Templify.Builder.RawContext!, System.Xml.Linq.XElement!>!
-TriasDev.Templify.Builder.RawBlock.Odt.init -> void
-TriasDev.Templify.Builder.RawBlock.RawBlock() -> void
-TriasDev.Templify.Builder.RawBlock.Uses.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.TemplatePath>!
-TriasDev.Templify.Builder.RawBlock.Uses.init -> void
-TriasDev.Templify.Builder.RawContext
-TriasDev.Templify.Builder.RawContext.Frame.get -> TriasDev.Templify.Builder.Length
-TriasDev.Templify.Builder.RawContext.Placeholder(TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat? format = null) -> string!
-TriasDev.Templify.Builder.RowComposer
-TriasDev.Templify.Builder.RowComposer.AllowSplit() -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.RowComposer.Cell(string! text) -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.RowComposer.Cell(System.Action<TriasDev.Templify.Builder.CellComposer!>! cell) -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.RowComposer.Cell(TriasDev.Templify.Builder.ParagraphStyleKey! style, string! text) -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.RowComposer.Cell(TriasDev.Templify.Builder.ParagraphStyleKey! style, TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.RowComposer.Cell(TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.RowsComposer
-TriasDev.Templify.Builder.RowsComposer.ForEachRow(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsComposer!
-TriasDev.Templify.Builder.RowsComposer.ForEachRow<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsComposer!
-TriasDev.Templify.Builder.RowsComposer.Row(System.Action<TriasDev.Templify.Builder.RowComposer!>! row) -> TriasDev.Templify.Builder.RowsComposer!
-TriasDev.Templify.Builder.RowsComposer.RowsIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsIfChain!
-TriasDev.Templify.Builder.RowsIfChain
-TriasDev.Templify.Builder.RowsIfChain.Else(System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> void
-TriasDev.Templify.Builder.RowsIfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsIfChain!
-TriasDev.Templify.Builder.StyleSheet
-TriasDev.Templify.Builder.StyleSheetComposer
-TriasDev.Templify.Builder.StyleSheetComposer.Box(TriasDev.Templify.Builder.BoxStyleKey! key, System.Action<TriasDev.Templify.Builder.BoxStyleComposer!>! style) -> void
-TriasDev.Templify.Builder.StyleSheetComposer.Character(TriasDev.Templify.Builder.CharacterStyleKey! key, System.Action<TriasDev.Templify.Builder.CharacterStyleComposer!>! style) -> void
-TriasDev.Templify.Builder.StyleSheetComposer.Defaults(System.Action<TriasDev.Templify.Builder.DefaultStyleComposer!>! defaults) -> void
-TriasDev.Templify.Builder.StyleSheetComposer.List(TriasDev.Templify.Builder.ListStyleKey! key, System.Action<TriasDev.Templify.Builder.ListStyleComposer!>! style) -> void
-TriasDev.Templify.Builder.StyleSheetComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! key, System.Action<TriasDev.Templify.Builder.ParagraphStyleComposer!>! style) -> void
-TriasDev.Templify.Builder.StyleSheetComposer.Table(TriasDev.Templify.Builder.TableStyleKey! key, System.Action<TriasDev.Templify.Builder.TableStyleComposer!>! style) -> void
-TriasDev.Templify.Builder.SwitchComposer
-TriasDev.Templify.Builder.SwitchComposer.Case(string! value, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.SwitchComposer!
-TriasDev.Templify.Builder.SwitchComposer.Case(System.Collections.Generic.IEnumerable<string!>! values, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.SwitchComposer!
-TriasDev.Templify.Builder.SwitchComposer.Default(System.Action<TriasDev.Templify.Builder.BlockComposer!>! otherwise) -> TriasDev.Templify.Builder.SwitchComposer!
-TriasDev.Templify.Builder.TableComposer
-TriasDev.Templify.Builder.TableComposer.Columns(System.Action<TriasDev.Templify.Builder.ColumnsComposer!>! columns) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.ForEachRow(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.ForEachRow<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.HeaderRow(System.Action<TriasDev.Templify.Builder.RowComposer!>! row) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.Row(System.Action<TriasDev.Templify.Builder.RowComposer!>! row) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.RowsIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsIfChain!
-TriasDev.Templify.Builder.TableComposer.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.Style(TriasDev.Templify.Builder.TableStyleKey! style) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableStyleComposer
-TriasDev.Templify.Builder.TableStyleComposer.CellPadding(TriasDev.Templify.Builder.Length vertical, TriasDev.Templify.Builder.Length horizontal) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleComposer.ColumnRule(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleComposer.HeaderBackground(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleComposer.HeaderRule(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleComposer.RowRule(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleKey
-TriasDev.Templify.Builder.TableStyleKey.<Clone>$() -> TriasDev.Templify.Builder.TableStyleKey!
-TriasDev.Templify.Builder.TableStyleKey.Equals(TriasDev.Templify.Builder.TableStyleKey? other) -> bool
-TriasDev.Templify.Builder.TableStyleKey.Id.get -> string!
-TriasDev.Templify.Builder.TableStyleKey.TableStyleKey(string! id) -> void
-TriasDev.Templify.Builder.TemplateBuilder
-TriasDev.Templify.Builder.TemplateBuildException
-TriasDev.Templify.Builder.TemplateBuildException.Errors.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.BuildDiagnostic!>!
-TriasDev.Templify.Builder.TemplateBuildException.TemplateBuildException(System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.BuildDiagnostic!>! errors) -> void
-TriasDev.Templify.Builder.TemplateBuildOptions
-TriasDev.Templify.Builder.TemplateBuildOptions.<Clone>$() -> TriasDev.Templify.Builder.TemplateBuildOptions!
-TriasDev.Templify.Builder.TemplateBuildOptions.Equals(TriasDev.Templify.Builder.TemplateBuildOptions? other) -> bool
-TriasDev.Templify.Builder.TemplateBuildOptions.Format.get -> TriasDev.Templify.Core.TemplateFormat
-TriasDev.Templify.Builder.TemplateBuildOptions.Format.init -> void
-TriasDev.Templify.Builder.TemplateBuildOptions.Language.get -> System.Globalization.CultureInfo!
-TriasDev.Templify.Builder.TemplateBuildOptions.Language.init -> void
-TriasDev.Templify.Builder.TemplateBuildOptions.TemplateBuildOptions() -> void
-TriasDev.Templify.Builder.TemplateBuildOptions.Texts.get -> TriasDev.Templify.Builder.ITextCatalog!
-TriasDev.Templify.Builder.TemplateBuildOptions.Texts.init -> void
-TriasDev.Templify.Builder.TemplateCollection<TItem>
-TriasDev.Templify.Builder.TemplateCollection<TItem>.Equals(TriasDev.Templify.Builder.TemplateCollection<TItem> other) -> bool
-TriasDev.Templify.Builder.TemplateCollection<TItem>.Exists.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplateCollection<TItem>.IsEmpty.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplateCollection<TItem>.IsNotEmpty.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplateCollection<TItem>.TemplateCollection() -> void
-TriasDev.Templify.Builder.TemplateCollection<TItem>.Untyped.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.TemplateComposer
-TriasDev.Templify.Builder.TemplateComposer.Content(System.Action<TriasDev.Templify.Builder.BlockComposer!>! content) -> TriasDev.Templify.Builder.TemplateComposer!
-TriasDev.Templify.Builder.TemplateComposer.Data.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.TemplateComposer.DataAs<T>(System.Text.Json.JsonNamingPolicy? naming = null) -> TriasDev.Templify.Builder.TemplatePath<T>
-TriasDev.Templify.Builder.TemplateComposer.Page(System.Action<TriasDev.Templify.Builder.PageComposer!>! page) -> TriasDev.Templify.Builder.TemplateComposer!
-TriasDev.Templify.Builder.TemplateComposer.Properties(System.Action<TriasDev.Templify.Builder.DocumentPropertiesComposer!>! properties) -> TriasDev.Templify.Builder.TemplateComposer!
-TriasDev.Templify.Builder.TemplateComposer.Styles(TriasDev.Templify.Builder.StyleSheet! styles) -> TriasDev.Templify.Builder.TemplateComposer!
-TriasDev.Templify.Builder.TemplateComposer.Texts.get -> TriasDev.Templify.Builder.TemplateTexts!
-TriasDev.Templify.Builder.TemplateIdentity
-TriasDev.Templify.Builder.TemplateIdentity.<Clone>$() -> TriasDev.Templify.Builder.TemplateIdentity!
-TriasDev.Templify.Builder.TemplateIdentity.Deconstruct(out string! Id, out int Version) -> void
-TriasDev.Templify.Builder.TemplateIdentity.Equals(TriasDev.Templify.Builder.TemplateIdentity? other) -> bool
-TriasDev.Templify.Builder.TemplateIdentity.Id.get -> string!
-TriasDev.Templify.Builder.TemplateIdentity.Id.init -> void
-TriasDev.Templify.Builder.TemplateIdentity.TemplateIdentity(string! Id, int Version) -> void
-TriasDev.Templify.Builder.TemplateIdentity.Version.get -> int
-TriasDev.Templify.Builder.TemplateIdentity.Version.init -> void
-TriasDev.Templify.Builder.TemplateInspection
-TriasDev.Templify.Builder.TemplateInspection.<Clone>$() -> TriasDev.Templify.Builder.TemplateInspection!
-TriasDev.Templify.Builder.TemplateInspection.Deconstruct(out TriasDev.Templify.Core.TemplateFormat Format, out TriasDev.Templify.Builder.TemplateStamp? Stamp) -> void
-TriasDev.Templify.Builder.TemplateInspection.Equals(TriasDev.Templify.Builder.TemplateInspection? other) -> bool
-TriasDev.Templify.Builder.TemplateInspection.Format.get -> TriasDev.Templify.Core.TemplateFormat
-TriasDev.Templify.Builder.TemplateInspection.Format.init -> void
-TriasDev.Templify.Builder.TemplateInspection.Stamp.get -> TriasDev.Templify.Builder.TemplateStamp?
-TriasDev.Templify.Builder.TemplateInspection.Stamp.init -> void
-TriasDev.Templify.Builder.TemplateInspection.TemplateInspection(TriasDev.Templify.Core.TemplateFormat Format, TriasDev.Templify.Builder.TemplateStamp? Stamp) -> void
-TriasDev.Templify.Builder.TemplateInspector
-TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.TemplatePath.Contains(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.EndsWith(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Eq(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Eq(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Equals(TriasDev.Templify.Builder.TemplatePath other) -> bool
-TriasDev.Templify.Builder.TemplatePath.Exists.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Ge(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Gt(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.In(params string![]! values) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.IsEmpty.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.IsNotEmpty.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Le(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Lt(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.NotEq(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.NotEq(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.StartsWith(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.TemplatePath() -> void
-TriasDev.Templify.Builder.TemplatePath.this[string! relative].get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.TemplatePath<T>
-TriasDev.Templify.Builder.TemplatePath<T>.Contains(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.EndsWith(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Eq(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Eq(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Equals(TriasDev.Templify.Builder.TemplatePath<T> other) -> bool
-TriasDev.Templify.Builder.TemplatePath<T>.Exists.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Ge(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Gt(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.In(params string![]! values) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.IsEmpty.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.IsNotEmpty.get -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Items<TItem>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TItem>!>!>! member) -> TriasDev.Templify.Builder.TemplateCollection<TItem>
-TriasDev.Templify.Builder.TemplatePath<T>.Le(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Lt(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.NotEq(double value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.NotEq(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Path<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! member) -> TriasDev.Templify.Builder.TemplatePath<TProperty>
-TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(string! value) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.TemplatePath() -> void
-TriasDev.Templify.Builder.TemplatePath<T>.Untyped.get -> TriasDev.Templify.Builder.TemplatePath
-TriasDev.Templify.Builder.TemplateStamp
-TriasDev.Templify.Builder.TemplateStamp.<Clone>$() -> TriasDev.Templify.Builder.TemplateStamp!
-TriasDev.Templify.Builder.TemplateStamp.BuilderVersion.get -> string!
-TriasDev.Templify.Builder.TemplateStamp.BuilderVersion.init -> void
-TriasDev.Templify.Builder.TemplateStamp.ContractHash.get -> string!
-TriasDev.Templify.Builder.TemplateStamp.ContractHash.init -> void
-TriasDev.Templify.Builder.TemplateStamp.Deconstruct(out string! TemplateId, out int Version, out string! ContractHash, out string! Language, out string! BuilderVersion, out string! MinimumEngineVersion) -> void
-TriasDev.Templify.Builder.TemplateStamp.Equals(TriasDev.Templify.Builder.TemplateStamp? other) -> bool
-TriasDev.Templify.Builder.TemplateStamp.Language.get -> string!
-TriasDev.Templify.Builder.TemplateStamp.Language.init -> void
-TriasDev.Templify.Builder.TemplateStamp.MinimumEngineVersion.get -> string!
-TriasDev.Templify.Builder.TemplateStamp.MinimumEngineVersion.init -> void
-TriasDev.Templify.Builder.TemplateStamp.TemplateId.get -> string!
-TriasDev.Templify.Builder.TemplateStamp.TemplateId.init -> void
-TriasDev.Templify.Builder.TemplateStamp.TemplateStamp(string! TemplateId, int Version, string! ContractHash, string! Language, string! BuilderVersion, string! MinimumEngineVersion) -> void
-TriasDev.Templify.Builder.TemplateStamp.Version.get -> int
-TriasDev.Templify.Builder.TemplateStamp.Version.init -> void
-TriasDev.Templify.Builder.TemplateStampRemover
-TriasDev.Templify.Builder.TemplateTexts
-TriasDev.Templify.Builder.TemplateTexts.Language.get -> System.Globalization.CultureInfo!
-TriasDev.Templify.Builder.TemplateTexts.this[string! key].get -> string!
-TriasDev.Templify.Builder.TextAlignment
-TriasDev.Templify.Builder.TextAlignment.Center = 1 -> TriasDev.Templify.Builder.TextAlignment
-TriasDev.Templify.Builder.TextAlignment.End = 2 -> TriasDev.Templify.Builder.TextAlignment
-TriasDev.Templify.Builder.TextAlignment.Justify = 3 -> TriasDev.Templify.Builder.TextAlignment
-TriasDev.Templify.Builder.TextAlignment.Start = 0 -> TriasDev.Templify.Builder.TextAlignment
-TriasDev.Templify.Builder.TextCatalog
-TriasDev.Templify.Builder.TextComposer
-TriasDev.Templify.Builder.TextComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.TextComposer!>! then) -> TriasDev.Templify.Builder.InlineIfChain!
-TriasDev.Templify.Builder.TextComposer.Text(TriasDev.Templify.Builder.CharacterStyleKey! style, string! text) -> TriasDev.Templify.Builder.TextComposer!
-TriasDev.Templify.Builder.TextComposer.Text(string! text) -> TriasDev.Templify.Builder.TextComposer!
-TriasDev.Templify.Builder.TextComposer.Value(TriasDev.Templify.Builder.CharacterStyleKey! style, TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.TextComposer!
-TriasDev.Templify.Builder.TextComposer.Value(TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.TextComposer!
-TriasDev.Templify.Builder.TextComposer.Value(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.TextComposer!
-TriasDev.Templify.Builder.Units
-TriasDev.Templify.Builder.ValueFormat
-TriasDev.Templify.Builder.ValueFormat.Specifier.get -> string!
-TriasDev.Templify.Builder.DefaultStyleComposer.ParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.DefaultStyleComposer!
-TriasDev.Templify.Builder.RowComposer.ParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.RowComposer!
-TriasDev.Templify.Builder.TableStyleComposer.HeaderParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableStyleComposer.ParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableStyleComposer!
-static TriasDev.Templify.Builder.Json.TemplateJson.Export(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options, TriasDev.Templify.Builder.Json.TemplateJsonExportOptions! export) -> TriasDev.Templify.Builder.Json.TemplateJsonDocument!
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Components.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Indented.get -> bool
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Indented.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.TemplateJsonExportOptions() -> void
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.TextLanguages.get -> System.Collections.Generic.IReadOnlyList<System.Globalization.CultureInfo!>?
-TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.TextLanguages.init -> void
-TriasDev.Templify.Builder.TemplateDataAttribute
-TriasDev.Templify.Builder.TemplateDataAttribute.TemplateDataAttribute(System.Type! type) -> void
-TriasDev.Templify.Builder.TemplateDataAttribute.Type.get -> System.Type!
-TriasDev.Templify.Builder.GeneratedDataPathsAttribute
-TriasDev.Templify.Builder.GeneratedDataPathsAttribute.GeneratedDataPathsAttribute(System.Type! type, bool loopItem) -> void
-TriasDev.Templify.Builder.GeneratedDataPathsAttribute.LoopItem.get -> bool
-TriasDev.Templify.Builder.GeneratedDataPathsAttribute.Type.get -> System.Type!
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.ValueFormats.get -> System.Collections.Generic.IReadOnlyCollection<string!>?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.ValueFormats.init -> void
-TriasDev.Templify.Builder.BlockComposer.Section(string! name, System.Action<TriasDev.Templify.Builder.BlockComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.ImageSource.Name.get -> string?
-TriasDev.Templify.Builder.ImageSource.WithName(string! name) -> TriasDev.Templify.Builder.ImageSource!
-static TriasDev.Templify.Builder.Color.Token(string! name, TriasDev.Templify.Builder.Color value) -> TriasDev.Templify.Builder.Color
-static TriasDev.Templify.Builder.FontFace.Token(string! name, TriasDev.Templify.Builder.FontFace! face) -> TriasDev.Templify.Builder.FontFace!
-TriasDev.Templify.Builder.BlockComposer.Shared<T>() -> T!
-TriasDev.Templify.Builder.BlockComposer.Texts.get -> TriasDev.Templify.Builder.TemplateTexts!
-TriasDev.Templify.Builder.Color.TokenName.get -> string?
-TriasDev.Templify.Builder.FontFace.TokenName.get -> string?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Shared.get -> System.Collections.Generic.IReadOnlyList<object!>?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Shared.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Theme.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
-TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Theme.init -> void
-TriasDev.Templify.Builder.TemplateComposer.Share<T>(T! value) -> TriasDev.Templify.Builder.TemplateComposer!
-TriasDev.Templify.Builder.DataCatalog.ToJson() -> string!
-TriasDev.Templify.Builder.ComponentVersionAttribute.ComponentVersionAttribute(int version) -> void
-TriasDev.Templify.Builder.ComponentVersionAttribute.Version.get -> int
-TriasDev.Templify.Builder.ComponentVersionAttribute
-TriasDev.Templify.Builder.TemplateStamp.Components.get -> System.Collections.Generic.IReadOnlyDictionary<string!, int>!
-TriasDev.Templify.Builder.TemplateStamp.Components.init -> void
-TriasDev.Templify.Builder.TemplateCheckOptions
-TriasDev.Templify.Builder.TemplateCheckOptions.<Clone>$() -> TriasDev.Templify.Builder.TemplateCheckOptions!
-TriasDev.Templify.Builder.TemplateCheckOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
-TriasDev.Templify.Builder.TemplateCheckOptions.Components.init -> void
-TriasDev.Templify.Builder.TemplateCheckOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog!
-TriasDev.Templify.Builder.TemplateCheckOptions.Data.init -> void
-TriasDev.Templify.Builder.TemplateCheckOptions.Equals(TriasDev.Templify.Builder.TemplateCheckOptions? other) -> bool
-TriasDev.Templify.Builder.TemplateCheckOptions.Expected.get -> TriasDev.Templify.Builder.TemplateIdentity?
-TriasDev.Templify.Builder.TemplateCheckOptions.Expected.init -> void
-TriasDev.Templify.Builder.TemplateCheckOptions.TemplateCheckOptions() -> void
-TriasDev.Templify.Builder.TemplateCheckProblem
-TriasDev.Templify.Builder.TemplateCheckProblem.<Clone>$() -> TriasDev.Templify.Builder.TemplateCheckProblem!
-TriasDev.Templify.Builder.TemplateCheckProblem.Code.get -> string!
-TriasDev.Templify.Builder.TemplateCheckProblem.Code.init -> void
-TriasDev.Templify.Builder.TemplateCheckProblem.DataPath.get -> string?
-TriasDev.Templify.Builder.TemplateCheckProblem.DataPath.init -> void
-TriasDev.Templify.Builder.TemplateCheckProblem.Deconstruct(out string! Code, out TriasDev.Templify.Builder.TemplateCheckSeverity Severity, out string! Message) -> void
-TriasDev.Templify.Builder.TemplateCheckProblem.Equals(TriasDev.Templify.Builder.TemplateCheckProblem? other) -> bool
-TriasDev.Templify.Builder.TemplateCheckProblem.Location.get -> string?
-TriasDev.Templify.Builder.TemplateCheckProblem.Location.init -> void
-TriasDev.Templify.Builder.TemplateCheckProblem.Message.get -> string!
-TriasDev.Templify.Builder.TemplateCheckProblem.Message.init -> void
-TriasDev.Templify.Builder.TemplateCheckProblem.Severity.get -> TriasDev.Templify.Builder.TemplateCheckSeverity
-TriasDev.Templify.Builder.TemplateCheckProblem.Severity.init -> void
-TriasDev.Templify.Builder.TemplateCheckProblem.TemplateCheckProblem(string! Code, TriasDev.Templify.Builder.TemplateCheckSeverity Severity, string! Message) -> void
-TriasDev.Templify.Builder.TemplateCheckResult
-TriasDev.Templify.Builder.TemplateCheckResult.Format.get -> TriasDev.Templify.Core.TemplateFormat
-TriasDev.Templify.Builder.TemplateCheckResult.Problems.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.TemplateCheckProblem!>!
-TriasDev.Templify.Builder.TemplateCheckResult.Stamp.get -> TriasDev.Templify.Builder.TemplateStamp?
-TriasDev.Templify.Builder.TemplateCheckResult.Status.get -> TriasDev.Templify.Builder.TemplateCheckStatus
-TriasDev.Templify.Builder.TemplateCheckSeverity
-TriasDev.Templify.Builder.TemplateCheckSeverity.Error = 1 -> TriasDev.Templify.Builder.TemplateCheckSeverity
-TriasDev.Templify.Builder.TemplateCheckSeverity.Warning = 0 -> TriasDev.Templify.Builder.TemplateCheckSeverity
-TriasDev.Templify.Builder.TemplateCheckStatus
-TriasDev.Templify.Builder.TemplateCheckStatus.Broken = 2 -> TriasDev.Templify.Builder.TemplateCheckStatus
-TriasDev.Templify.Builder.TemplateCheckStatus.Ok = 0 -> TriasDev.Templify.Builder.TemplateCheckStatus
-TriasDev.Templify.Builder.TemplateCheckStatus.Warning = 1 -> TriasDev.Templify.Builder.TemplateCheckStatus
-override TriasDev.Templify.Builder.TemplateCheckOptions.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateCheckOptions.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateCheckOptions.ToString() -> string!
-override TriasDev.Templify.Builder.TemplateCheckProblem.Equals(object? obj) -> bool
-override TriasDev.Templify.Builder.TemplateCheckProblem.GetHashCode() -> int
-override TriasDev.Templify.Builder.TemplateCheckProblem.ToString() -> string!
-static TriasDev.Templify.Builder.TemplateCheckOptions.operator !=(TriasDev.Templify.Builder.TemplateCheckOptions? left, TriasDev.Templify.Builder.TemplateCheckOptions? right) -> bool
-static TriasDev.Templify.Builder.TemplateCheckOptions.operator ==(TriasDev.Templify.Builder.TemplateCheckOptions? left, TriasDev.Templify.Builder.TemplateCheckOptions? right) -> bool
-static TriasDev.Templify.Builder.TemplateCheckProblem.operator !=(TriasDev.Templify.Builder.TemplateCheckProblem? left, TriasDev.Templify.Builder.TemplateCheckProblem? right) -> bool
-static TriasDev.Templify.Builder.TemplateCheckProblem.operator ==(TriasDev.Templify.Builder.TemplateCheckProblem? left, TriasDev.Templify.Builder.TemplateCheckProblem? right) -> bool
-static TriasDev.Templify.Builder.TemplateInspector.Check(System.IO.Stream! template, TriasDev.Templify.Builder.TemplateCheckOptions! options) -> TriasDev.Templify.Builder.TemplateCheckResult!
-static TriasDev.Templify.Builder.TemplateInspector.CheckDefinition(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null, TriasDev.Templify.Builder.TemplateIdentity? expected = null) -> TriasDev.Templify.Builder.TemplateCheckResult!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, TriasDev.Templify.Builder.TemplatePath value, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, string! text, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.ParagraphOptions
-TriasDev.Templify.Builder.ParagraphOptions.KeepLinesTogether(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
-TriasDev.Templify.Builder.ParagraphOptions.KeepWithNext(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
-TriasDev.Templify.Builder.ParagraphOptions.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
-TriasDev.Templify.Builder.ParagraphOptions.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
-TriasDev.Templify.Builder.BlockComposer.Spacer(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length spaceAbove, TriasDev.Templify.Builder.Length spaceBelow, TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.ParagraphStyleComposer.BorderBottom(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
-TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.BoxStyleComposer!
-TriasDev.Templify.Builder.CellComposer.Padding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.CellComposer!
-TriasDev.Templify.Builder.TableStyleComposer.CellPadding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.CellComposer.Border(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CellComposer!
-TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.Sides.All = TriasDev.Templify.Builder.Sides.Top | TriasDev.Templify.Builder.Sides.Right | TriasDev.Templify.Builder.Sides.Bottom | TriasDev.Templify.Builder.Sides.Left -> TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.Sides.Bottom = 4 -> TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.Sides.Left = 8 -> TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.Sides.None = 0 -> TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.Sides.Right = 2 -> TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.Sides.Top = 1 -> TriasDev.Templify.Builder.Sides
-TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
-TriasDev.Templify.Builder.TableComposer.Indent(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TableComposer.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.TableComposer!
-TriasDev.Templify.Builder.TemplatePath.Contains(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.EndsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Eq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Ge(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Gt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Le(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Contains(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.EndsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Eq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Ge(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Gt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Le(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
-TriasDev.Templify.Builder.BlockComposer.TableOfContents(int maxLevel, System.Action<TriasDev.Templify.Builder.TableOfContentsComposer!>! entries) -> TriasDev.Templify.Builder.BlockComposer!
-TriasDev.Templify.Builder.TableOfContentsComposer
-TriasDev.Templify.Builder.TableOfContentsComposer.Level(int level, TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableOfContentsComposer!
-TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions
-TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
-TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Components.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog?
-TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.init -> void
-TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.TemplateJsonDescribeOptions() -> void
-static TriasDev.Templify.Builder.Json.TemplateJson.Describe(TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions? options = null) -> string!
-static TriasDev.Templify.Builder.Json.TemplateJson.Schema(TriasDev.Templify.Builder.ComponentCatalog? components = null) -> string!
-static TriasDev.Templify.Builder.Json.TemplateJson.Read(string! json, string! pointer) -> string!
-TriasDev.Templify.Builder.Json.TemplatePatchResult
-TriasDev.Templify.Builder.Json.TemplatePatchResult.Applied.get -> bool
-TriasDev.Templify.Builder.Json.TemplatePatchResult.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
-TriasDev.Templify.Builder.Json.TemplatePatchResult.Json.get -> string!
-static TriasDev.Templify.Builder.Json.TemplateJson.Patch(string! json, string! patch, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null) -> TriasDev.Templify.Builder.Json.TemplatePatchResult!
-TriasDev.Templify.Builder.Json.TemplatePreview
-TriasDev.Templify.Builder.Json.TemplatePreview.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
-TriasDev.Templify.Builder.Json.TemplatePreview.Document.get -> byte[]?
-TriasDev.Templify.Builder.Json.TemplatePreview.Text.get -> string?
-static TriasDev.Templify.Builder.Json.TemplateJson.Preview(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions! build, string? data = null) -> TriasDev.Templify.Builder.Json.TemplatePreview!
-TriasDev.Templify.Builder.Json.TemplateJsonNode
-TriasDev.Templify.Builder.Json.TemplateJsonNode.Depth.get -> int
-TriasDev.Templify.Builder.Json.TemplateJsonNode.Kind.get -> string!
-TriasDev.Templify.Builder.Json.TemplateJsonNode.Label.get -> string!
-TriasDev.Templify.Builder.Json.TemplateJsonNode.Pointer.get -> string!
-override TriasDev.Templify.Builder.Json.TemplateJsonNode.ToString() -> string!
-static TriasDev.Templify.Builder.Json.TemplateJson.Outline(string! json) -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.Json.TemplateJsonNode!>!
+[TPLB001]override TriasDev.Templify.Builder.BoxStyleKey.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.BoxStyleKey.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.BoxStyleKey.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.BuildDiagnostic.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.BuildDiagnostic.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.BuildDiagnostic.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.CharacterStyleKey.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.CharacterStyleKey.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.CharacterStyleKey.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.Color.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.Color.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.Color.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.Condition.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.ContractEntry.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.ContractEntry.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.ContractEntry.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.DataCatalogEntry.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.DataCatalogEntry.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.DataCatalogEntry.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.FontFace.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.FontFace.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.FontFace.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.Length.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.Length.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.Length.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.ListStyleKey.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.ListStyleKey.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.ListStyleKey.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.PageSize.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.PageSize.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.PageSize.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.ParagraphStyleKey.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.ParagraphStyleKey.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.ParagraphStyleKey.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.RawBlock.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.RawBlock.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.RawBlock.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TableStyleKey.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TableStyleKey.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TableStyleKey.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplateBuildOptions.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateBuildOptions.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateBuildOptions.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplateCollection<TItem>.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateCollection<TItem>.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateCollection<TItem>.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplateIdentity.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateIdentity.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateIdentity.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplateInspection.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateInspection.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateInspection.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplatePath.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplatePath.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplatePath.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplatePath<T>.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplatePath<T>.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplatePath<T>.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplateStamp.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateStamp.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateStamp.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.ValueFormat.ToString() -> string!
+[TPLB001]static TriasDev.Templify.Builder.BoxStyleKey.operator !=(TriasDev.Templify.Builder.BoxStyleKey? left, TriasDev.Templify.Builder.BoxStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.BoxStyleKey.operator ==(TriasDev.Templify.Builder.BoxStyleKey? left, TriasDev.Templify.Builder.BoxStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.BuildDiagnostic.operator !=(TriasDev.Templify.Builder.BuildDiagnostic? left, TriasDev.Templify.Builder.BuildDiagnostic? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.BuildDiagnostic.operator ==(TriasDev.Templify.Builder.BuildDiagnostic? left, TriasDev.Templify.Builder.BuildDiagnostic? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.BuilderStyles.TemplateMarker.get -> TriasDev.Templify.Builder.ParagraphStyleKey!
+[TPLB001]static TriasDev.Templify.Builder.CharacterStyleKey.operator !=(TriasDev.Templify.Builder.CharacterStyleKey? left, TriasDev.Templify.Builder.CharacterStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.CharacterStyleKey.operator ==(TriasDev.Templify.Builder.CharacterStyleKey? left, TriasDev.Templify.Builder.CharacterStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Color.FromHex(string! hex) -> TriasDev.Templify.Builder.Color
+[TPLB001]static TriasDev.Templify.Builder.Color.FromRgb(byte red, byte green, byte blue) -> TriasDev.Templify.Builder.Color
+[TPLB001]static TriasDev.Templify.Builder.Color.operator !=(TriasDev.Templify.Builder.Color left, TriasDev.Templify.Builder.Color right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Color.operator ==(TriasDev.Templify.Builder.Color left, TriasDev.Templify.Builder.Color right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Condition.operator !(TriasDev.Templify.Builder.Condition! operand) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.Condition.operator &(TriasDev.Templify.Builder.Condition! left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.Condition.operator |(TriasDev.Templify.Builder.Condition! left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.Condition.Raw(string! expression, params TriasDev.Templify.Builder.TemplatePath[]! uses) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.ContractEntry.operator !=(TriasDev.Templify.Builder.ContractEntry? left, TriasDev.Templify.Builder.ContractEntry? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.ContractEntry.operator ==(TriasDev.Templify.Builder.ContractEntry? left, TriasDev.Templify.Builder.ContractEntry? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.DataCatalog.ForType(System.Type! type, System.Text.Json.JsonNamingPolicy? naming = null) -> TriasDev.Templify.Builder.DataCatalog!
+[TPLB001]static TriasDev.Templify.Builder.DataCatalog.From<T>(System.Text.Json.JsonNamingPolicy? naming = null) -> TriasDev.Templify.Builder.DataCatalog!
+[TPLB001]static TriasDev.Templify.Builder.DataCatalogEntry.operator !=(TriasDev.Templify.Builder.DataCatalogEntry? left, TriasDev.Templify.Builder.DataCatalogEntry? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.DataCatalogEntry.operator ==(TriasDev.Templify.Builder.DataCatalogEntry? left, TriasDev.Templify.Builder.DataCatalogEntry? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.DataContract.FromJson(string! json) -> TriasDev.Templify.Builder.DataContract!
+[TPLB001]static TriasDev.Templify.Builder.FontFace.Embedded(byte[]! fontFile) -> TriasDev.Templify.Builder.FontFace!
+[TPLB001]static TriasDev.Templify.Builder.FontFace.Embedded(string! family, byte[]! fontFile) -> TriasDev.Templify.Builder.FontFace!
+[TPLB001]static TriasDev.Templify.Builder.FontFace.operator !=(TriasDev.Templify.Builder.FontFace? left, TriasDev.Templify.Builder.FontFace? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.FontFace.operator ==(TriasDev.Templify.Builder.FontFace? left, TriasDev.Templify.Builder.FontFace? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.ImageFit.Exact(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ImageFit!
+[TPLB001]static TriasDev.Templify.Builder.ImageFit.Height(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ImageFit!
+[TPLB001]static TriasDev.Templify.Builder.ImageFit.Natural.get -> TriasDev.Templify.Builder.ImageFit!
+[TPLB001]static TriasDev.Templify.Builder.ImageFit.Width(TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.ImageFit!
+[TPLB001]static TriasDev.Templify.Builder.ImageFit.Within(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ImageFit!
+[TPLB001]static TriasDev.Templify.Builder.ImageSource.FromBytes(byte[]! data) -> TriasDev.Templify.Builder.ImageSource!
+[TPLB001]static TriasDev.Templify.Builder.ImageSource.Jpeg(byte[]! data) -> TriasDev.Templify.Builder.ImageSource!
+[TPLB001]static TriasDev.Templify.Builder.ImageSource.Png(byte[]! data) -> TriasDev.Templify.Builder.ImageSource!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Export(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options, TriasDev.Templify.Builder.ComponentCatalog? components) -> TriasDev.Templify.Builder.Json.TemplateJsonDocument!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Export(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options) -> TriasDev.Templify.Builder.Json.TemplateJsonDocument!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Import(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions? options = null) -> TriasDev.Templify.Builder.ITemplateDefinition!
+[TPLB001]static TriasDev.Templify.Builder.Length.FromMillimeters(double millimeters) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Length.FromPoints(double points) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Length.operator -(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Length.operator -(TriasDev.Templify.Builder.Length value) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Length.operator !=(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Length.operator +(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Length.operator <(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Length.operator <=(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Length.operator ==(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Length.operator >(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Length.operator >=(TriasDev.Templify.Builder.Length left, TriasDev.Templify.Builder.Length right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.Length.Zero.get -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.ListStyleKey.operator !=(TriasDev.Templify.Builder.ListStyleKey? left, TriasDev.Templify.Builder.ListStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.ListStyleKey.operator ==(TriasDev.Templify.Builder.ListStyleKey? left, TriasDev.Templify.Builder.ListStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.PageSize.A4.get -> TriasDev.Templify.Builder.PageSize!
+[TPLB001]static TriasDev.Templify.Builder.PageSize.A5.get -> TriasDev.Templify.Builder.PageSize!
+[TPLB001]static TriasDev.Templify.Builder.PageSize.Legal.get -> TriasDev.Templify.Builder.PageSize!
+[TPLB001]static TriasDev.Templify.Builder.PageSize.Letter.get -> TriasDev.Templify.Builder.PageSize!
+[TPLB001]static TriasDev.Templify.Builder.PageSize.operator !=(TriasDev.Templify.Builder.PageSize? left, TriasDev.Templify.Builder.PageSize? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.PageSize.operator ==(TriasDev.Templify.Builder.PageSize? left, TriasDev.Templify.Builder.PageSize? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.ParagraphStyleKey.operator !=(TriasDev.Templify.Builder.ParagraphStyleKey? left, TriasDev.Templify.Builder.ParagraphStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.ParagraphStyleKey.operator ==(TriasDev.Templify.Builder.ParagraphStyleKey? left, TriasDev.Templify.Builder.ParagraphStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.RawBlock.operator !=(TriasDev.Templify.Builder.RawBlock? left, TriasDev.Templify.Builder.RawBlock? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.RawBlock.operator ==(TriasDev.Templify.Builder.RawBlock? left, TriasDev.Templify.Builder.RawBlock? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.StyleSheet.Create(System.Action<TriasDev.Templify.Builder.StyleSheetComposer!>! styles) -> TriasDev.Templify.Builder.StyleSheet!
+[TPLB001]static TriasDev.Templify.Builder.TableStyleKey.operator !=(TriasDev.Templify.Builder.TableStyleKey? left, TriasDev.Templify.Builder.TableStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TableStyleKey.operator ==(TriasDev.Templify.Builder.TableStyleKey? left, TriasDev.Templify.Builder.TableStyleKey? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateBuilder.Build(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options) -> TriasDev.Templify.Builder.GeneratedTemplate!
+[TPLB001]static TriasDev.Templify.Builder.TemplateBuildOptions.operator !=(TriasDev.Templify.Builder.TemplateBuildOptions? left, TriasDev.Templify.Builder.TemplateBuildOptions? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateBuildOptions.operator ==(TriasDev.Templify.Builder.TemplateBuildOptions? left, TriasDev.Templify.Builder.TemplateBuildOptions? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateCollection<TItem>.implicit operator TriasDev.Templify.Builder.Condition!(TriasDev.Templify.Builder.TemplateCollection<TItem> collection) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplateCollection<TItem>.implicit operator TriasDev.Templify.Builder.TemplatePath(TriasDev.Templify.Builder.TemplateCollection<TItem> collection) -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]static TriasDev.Templify.Builder.TemplateCollection<TItem>.operator !=(TriasDev.Templify.Builder.TemplateCollection<TItem> left, TriasDev.Templify.Builder.TemplateCollection<TItem> right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateCollection<TItem>.operator ==(TriasDev.Templify.Builder.TemplateCollection<TItem> left, TriasDev.Templify.Builder.TemplateCollection<TItem> right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateIdentity.operator !=(TriasDev.Templify.Builder.TemplateIdentity? left, TriasDev.Templify.Builder.TemplateIdentity? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateIdentity.operator ==(TriasDev.Templify.Builder.TemplateIdentity? left, TriasDev.Templify.Builder.TemplateIdentity? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateInspection.operator !=(TriasDev.Templify.Builder.TemplateInspection? left, TriasDev.Templify.Builder.TemplateInspection? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateInspection.operator ==(TriasDev.Templify.Builder.TemplateInspection? left, TriasDev.Templify.Builder.TemplateInspection? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateInspector.Inspect(System.IO.Stream! template) -> TriasDev.Templify.Builder.TemplateInspection!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.implicit operator TriasDev.Templify.Builder.Condition!(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.operator !(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.operator !=(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.operator &(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.operator ==(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.operator |(TriasDev.Templify.Builder.TemplatePath left, TriasDev.Templify.Builder.TemplatePath right) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath.Root(string! path) -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.implicit operator TriasDev.Templify.Builder.Condition!(TriasDev.Templify.Builder.TemplatePath<T> path) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.implicit operator TriasDev.Templify.Builder.TemplatePath(TriasDev.Templify.Builder.TemplatePath<T> path) -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.operator !(TriasDev.Templify.Builder.TemplatePath<T> path) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.operator !=(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.TemplatePath<T> right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.operator &(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.operator ==(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.TemplatePath<T> right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplatePath<T>.operator |(TriasDev.Templify.Builder.TemplatePath<T> left, TriasDev.Templify.Builder.Condition! right) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]static TriasDev.Templify.Builder.TemplateStamp.operator !=(TriasDev.Templify.Builder.TemplateStamp? left, TriasDev.Templify.Builder.TemplateStamp? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateStamp.operator ==(TriasDev.Templify.Builder.TemplateStamp? left, TriasDev.Templify.Builder.TemplateStamp? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateStampRemover.Remove(System.IO.Stream! document) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TextCatalog.Combine(params TriasDev.Templify.Builder.ITextCatalog![]! catalogs) -> TriasDev.Templify.Builder.ITextCatalog!
+[TPLB001]static TriasDev.Templify.Builder.TextCatalog.Empty.get -> TriasDev.Templify.Builder.ITextCatalog!
+[TPLB001]static TriasDev.Templify.Builder.TextCatalog.FromDictionary(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>! texts) -> TriasDev.Templify.Builder.ITextCatalog!
+[TPLB001]static TriasDev.Templify.Builder.TextCatalog.FromResourceManager(System.Resources.ResourceManager! resources, System.Globalization.CultureInfo? neutralLanguage = null) -> TriasDev.Templify.Builder.ITextCatalog!
+[TPLB001]static TriasDev.Templify.Builder.Units.Mm(this double millimeters) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Units.Mm(this int millimeters) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Units.Pt(this double points) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.Units.Pt(this int points) -> TriasDev.Templify.Builder.Length
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Active.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Checkbox.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Checkmark.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Currency.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Custom(string! specifier) -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Date(string! pattern) -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Enabled.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Join(string? itemPath = null, string? separator = null) -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Lowercase.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Number(string! pattern) -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.OnOff.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Raw.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.TrueFalse.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.Uppercase.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]static TriasDev.Templify.Builder.ValueFormat.YesNo.get -> TriasDev.Templify.Builder.ValueFormat!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Box(TriasDev.Templify.Builder.BoxStyleKey! style, System.Action<TriasDev.Templify.Builder.BlockComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Component(TriasDev.Templify.Builder.ITemplateComponent! component) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.ForEach(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.BlockComposer!>! body) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.ForEach<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.BlockComposer!>! body) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.IfChain!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText, TriasDev.Templify.Builder.ImageFit! fit) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Image(TriasDev.Templify.Builder.ParagraphStyleKey! style, TriasDev.Templify.Builder.ImageSource! image, string! altText, TriasDev.Templify.Builder.ImageFit! fit) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.List(TriasDev.Templify.Builder.ListStyleKey! style, System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.PageBreak() -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(string! text) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! style, string! text) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! style, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! style, TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Raw(TriasDev.Templify.Builder.RawBlock! raw) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length spaceAbove, TriasDev.Templify.Builder.Length spaceBelow) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Switch(TriasDev.Templify.Builder.TemplatePath value, System.Action<TriasDev.Templify.Builder.SwitchComposer!>! cases) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Table(System.Action<TriasDev.Templify.Builder.TableComposer!>! table) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.TableOfContents() -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.TableOfContents(int maxLevel) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer.Background(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.BoxStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer.Border(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.BoxStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length all) -> TriasDev.Templify.Builder.BoxStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length vertical, TriasDev.Templify.Builder.Length horizontal) -> TriasDev.Templify.Builder.BoxStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.BoxStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleKey
+[TPLB001]TriasDev.Templify.Builder.BoxStyleKey.<Clone>$() -> TriasDev.Templify.Builder.BoxStyleKey!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleKey.BoxStyleKey(string! id) -> void
+[TPLB001]TriasDev.Templify.Builder.BoxStyleKey.Equals(TriasDev.Templify.Builder.BoxStyleKey? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.BoxStyleKey.Id.get -> string!
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.<Clone>$() -> TriasDev.Templify.Builder.BuildDiagnostic!
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.BuildDiagnostic(string! Code, string! Message) -> void
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Code.get -> string!
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Code.init -> void
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Deconstruct(out string! Code, out string! Message) -> void
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Equals(TriasDev.Templify.Builder.BuildDiagnostic? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Location.get -> string?
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Location.init -> void
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Message.get -> string!
+[TPLB001]TriasDev.Templify.Builder.BuildDiagnostic.Message.init -> void
+[TPLB001]TriasDev.Templify.Builder.BuilderStyles
+[TPLB001]TriasDev.Templify.Builder.CellComposer
+[TPLB001]TriasDev.Templify.Builder.CellComposer.Background(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CellComposer!
+[TPLB001]TriasDev.Templify.Builder.CellComposer.ColumnSpan(int columns) -> TriasDev.Templify.Builder.CellComposer!
+[TPLB001]TriasDev.Templify.Builder.CellComposer.VerticalAlignment(TriasDev.Templify.Builder.CellVerticalAlignment alignment) -> TriasDev.Templify.Builder.CellComposer!
+[TPLB001]TriasDev.Templify.Builder.CellVerticalAlignment
+[TPLB001]TriasDev.Templify.Builder.CellVerticalAlignment.Bottom = 2 -> TriasDev.Templify.Builder.CellVerticalAlignment
+[TPLB001]TriasDev.Templify.Builder.CellVerticalAlignment.Center = 1 -> TriasDev.Templify.Builder.CellVerticalAlignment
+[TPLB001]TriasDev.Templify.Builder.CellVerticalAlignment.Top = 0 -> TriasDev.Templify.Builder.CellVerticalAlignment
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer.BasedOn(TriasDev.Templify.Builder.CharacterStyleKey! parent) -> TriasDev.Templify.Builder.CharacterStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer.Bold(bool value = true) -> TriasDev.Templify.Builder.CharacterStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer.Color(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CharacterStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer.Font(TriasDev.Templify.Builder.FontFace! font) -> TriasDev.Templify.Builder.CharacterStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer.Italic(bool value = true) -> TriasDev.Templify.Builder.CharacterStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleComposer.Size(TriasDev.Templify.Builder.Length size) -> TriasDev.Templify.Builder.CharacterStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleKey
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleKey.<Clone>$() -> TriasDev.Templify.Builder.CharacterStyleKey!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleKey.CharacterStyleKey(string! id, string! displayName) -> void
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleKey.DisplayName.get -> string!
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleKey.Equals(TriasDev.Templify.Builder.CharacterStyleKey? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.CharacterStyleKey.Id.get -> string!
+[TPLB001]TriasDev.Templify.Builder.Color
+[TPLB001]TriasDev.Templify.Builder.Color.B.get -> byte
+[TPLB001]TriasDev.Templify.Builder.Color.Color() -> void
+[TPLB001]TriasDev.Templify.Builder.Color.Equals(TriasDev.Templify.Builder.Color other) -> bool
+[TPLB001]TriasDev.Templify.Builder.Color.G.get -> byte
+[TPLB001]TriasDev.Templify.Builder.Color.R.get -> byte
+[TPLB001]TriasDev.Templify.Builder.ColumnsComposer
+[TPLB001]TriasDev.Templify.Builder.ColumnsComposer.Fixed(TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.ColumnsComposer!
+[TPLB001]TriasDev.Templify.Builder.ColumnsComposer.Relative(double weight) -> TriasDev.Templify.Builder.ColumnsComposer!
+[TPLB001]TriasDev.Templify.Builder.ComponentCatalog
+[TPLB001]TriasDev.Templify.Builder.ComponentCatalog.ComponentCatalog() -> void
+[TPLB001]TriasDev.Templify.Builder.ComponentCatalog.DataNaming.get -> System.Text.Json.JsonNamingPolicy?
+[TPLB001]TriasDev.Templify.Builder.ComponentCatalog.DataNaming.init -> void
+[TPLB001]TriasDev.Templify.Builder.ComponentCatalog.Names.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
+[TPLB001]TriasDev.Templify.Builder.ComponentCatalog.Register<TComponent>(string! name) -> TriasDev.Templify.Builder.ComponentCatalog!
+[TPLB001]TriasDev.Templify.Builder.Condition
+[TPLB001]TriasDev.Templify.Builder.ContractEntry
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.<Clone>$() -> TriasDev.Templify.Builder.ContractEntry!
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.ContractEntry(string! Path, TriasDev.Templify.Builder.ContractUsage Usage) -> void
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.Deconstruct(out string! Path, out TriasDev.Templify.Builder.ContractUsage Usage) -> void
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.Equals(TriasDev.Templify.Builder.ContractEntry? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.Path.get -> string!
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.Path.init -> void
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.Usage.get -> TriasDev.Templify.Builder.ContractUsage
+[TPLB001]TriasDev.Templify.Builder.ContractEntry.Usage.init -> void
+[TPLB001]TriasDev.Templify.Builder.ContractUsage
+[TPLB001]TriasDev.Templify.Builder.ContractUsage.Collection = 1 -> TriasDev.Templify.Builder.ContractUsage
+[TPLB001]TriasDev.Templify.Builder.ContractUsage.Condition = 2 -> TriasDev.Templify.Builder.ContractUsage
+[TPLB001]TriasDev.Templify.Builder.ContractUsage.Value = 0 -> TriasDev.Templify.Builder.ContractUsage
+[TPLB001]TriasDev.Templify.Builder.DataCatalog
+[TPLB001]TriasDev.Templify.Builder.DataCatalog.Contains(string! path) -> bool
+[TPLB001]TriasDev.Templify.Builder.DataCatalog.Entries.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.DataCatalogEntry!>!
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.<Clone>$() -> TriasDev.Templify.Builder.DataCatalogEntry!
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.ClrType.get -> System.Type!
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.ClrType.init -> void
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.DataCatalogEntry(string! Path, TriasDev.Templify.Builder.DataKind Kind, System.Type! ClrType) -> void
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.Deconstruct(out string! Path, out TriasDev.Templify.Builder.DataKind Kind, out System.Type! ClrType) -> void
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.Equals(TriasDev.Templify.Builder.DataCatalogEntry? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.Kind.get -> TriasDev.Templify.Builder.DataKind
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.Kind.init -> void
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.Path.get -> string!
+[TPLB001]TriasDev.Templify.Builder.DataCatalogEntry.Path.init -> void
+[TPLB001]TriasDev.Templify.Builder.DataContract
+[TPLB001]TriasDev.Templify.Builder.DataContract.CreateWitness() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+[TPLB001]TriasDev.Templify.Builder.DataContract.Entries.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.ContractEntry!>!
+[TPLB001]TriasDev.Templify.Builder.DataContract.Hash.get -> string!
+[TPLB001]TriasDev.Templify.Builder.DataContract.ToJson() -> string!
+[TPLB001]TriasDev.Templify.Builder.DataKind
+[TPLB001]TriasDev.Templify.Builder.DataKind.Collection = 2 -> TriasDev.Templify.Builder.DataKind
+[TPLB001]TriasDev.Templify.Builder.DataKind.Object = 1 -> TriasDev.Templify.Builder.DataKind
+[TPLB001]TriasDev.Templify.Builder.DataKind.Open = 3 -> TriasDev.Templify.Builder.DataKind
+[TPLB001]TriasDev.Templify.Builder.DataKind.Value = 0 -> TriasDev.Templify.Builder.DataKind
+[TPLB001]TriasDev.Templify.Builder.DefaultStyleComposer
+[TPLB001]TriasDev.Templify.Builder.DefaultStyleComposer.Color(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.DefaultStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.DefaultStyleComposer.Font(TriasDev.Templify.Builder.FontFace! font) -> TriasDev.Templify.Builder.DefaultStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.DefaultStyleComposer.Size(TriasDev.Templify.Builder.Length size) -> TriasDev.Templify.Builder.DefaultStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.DocumentPropertiesComposer
+[TPLB001]TriasDev.Templify.Builder.DocumentPropertiesComposer.Author(string! author) -> TriasDev.Templify.Builder.DocumentPropertiesComposer!
+[TPLB001]TriasDev.Templify.Builder.DocumentPropertiesComposer.Subject(string! subject) -> TriasDev.Templify.Builder.DocumentPropertiesComposer!
+[TPLB001]TriasDev.Templify.Builder.DocumentPropertiesComposer.Title(string! title) -> TriasDev.Templify.Builder.DocumentPropertiesComposer!
+[TPLB001]TriasDev.Templify.Builder.FirstPageComposer
+[TPLB001]TriasDev.Templify.Builder.FirstPageComposer.Footer(System.Action<TriasDev.Templify.Builder.BlockComposer!>! footer) -> TriasDev.Templify.Builder.FirstPageComposer!
+[TPLB001]TriasDev.Templify.Builder.FirstPageComposer.Header(System.Action<TriasDev.Templify.Builder.BlockComposer!>! header) -> TriasDev.Templify.Builder.FirstPageComposer!
+[TPLB001]TriasDev.Templify.Builder.FirstPageComposer.NoFooter() -> TriasDev.Templify.Builder.FirstPageComposer!
+[TPLB001]TriasDev.Templify.Builder.FirstPageComposer.NoHeader() -> TriasDev.Templify.Builder.FirstPageComposer!
+[TPLB001]TriasDev.Templify.Builder.FontFace
+[TPLB001]TriasDev.Templify.Builder.FontFace.<Clone>$() -> TriasDev.Templify.Builder.FontFace!
+[TPLB001]TriasDev.Templify.Builder.FontFace.Equals(TriasDev.Templify.Builder.FontFace? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.FontFace.Family.get -> string!
+[TPLB001]TriasDev.Templify.Builder.FontFace.FontFace(string! family) -> void
+[TPLB001]TriasDev.Templify.Builder.FontFace.IsEmbedded.get -> bool
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.Content.get -> System.ReadOnlyMemory<byte>
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.ContentHash.get -> string!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.Contract.get -> TriasDev.Templify.Builder.DataContract!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.FileExtension.get -> string!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.Format.get -> TriasDev.Templify.Core.TemplateFormat
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.MediaType.get -> string!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.OpenRead() -> System.IO.Stream!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.Stamp.get -> TriasDev.Templify.Builder.TemplateStamp!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.Warnings.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.BuildDiagnostic!>!
+[TPLB001]TriasDev.Templify.Builder.GeneratedTemplate.WriteTo(System.IO.Stream! destination) -> void
+[TPLB001]TriasDev.Templify.Builder.IfChain
+[TPLB001]TriasDev.Templify.Builder.IfChain.Else(System.Action<TriasDev.Templify.Builder.BlockComposer!>! otherwise) -> void
+[TPLB001]TriasDev.Templify.Builder.IfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.IfChain!
+[TPLB001]TriasDev.Templify.Builder.ImageFit
+[TPLB001]TriasDev.Templify.Builder.ImageSource
+[TPLB001]TriasDev.Templify.Builder.ImageSource.NaturalHeight.get -> TriasDev.Templify.Builder.Length
+[TPLB001]TriasDev.Templify.Builder.ImageSource.NaturalWidth.get -> TriasDev.Templify.Builder.Length
+[TPLB001]TriasDev.Templify.Builder.ImageSource.PixelHeight.get -> int
+[TPLB001]TriasDev.Templify.Builder.ImageSource.PixelWidth.get -> int
+[TPLB001]TriasDev.Templify.Builder.InlineComposer
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Expression(TriasDev.Templify.Builder.Condition! condition, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.TextComposer!>! then) -> TriasDev.Templify.Builder.InlineIfChain!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText, TriasDev.Templify.Builder.ImageFit! fit) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Image(TriasDev.Templify.Builder.ImageSource! image, string! altText) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.LineBreak() -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.PageCount() -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.PageCount(TriasDev.Templify.Builder.CharacterStyleKey! style) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.PageNumber() -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.PageNumber(TriasDev.Templify.Builder.CharacterStyleKey! style) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Tab() -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.TabRight() -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Text(TriasDev.Templify.Builder.CharacterStyleKey! style, string! text) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Text(string! text) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.CharacterStyleKey! style, TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.CharacterStyleKey! style, TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineComposer.Value(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.InlineComposer!
+[TPLB001]TriasDev.Templify.Builder.InlineIfChain
+[TPLB001]TriasDev.Templify.Builder.InlineIfChain.Else(System.Action<TriasDev.Templify.Builder.TextComposer!>! otherwise) -> void
+[TPLB001]TriasDev.Templify.Builder.InlineIfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.TextComposer!>! then) -> TriasDev.Templify.Builder.InlineIfChain!
+[TPLB001]TriasDev.Templify.Builder.ITemplateComponent
+[TPLB001]TriasDev.Templify.Builder.ITemplateComponent.Compose(TriasDev.Templify.Builder.BlockComposer! content) -> void
+[TPLB001]TriasDev.Templify.Builder.ITemplateDefinition
+[TPLB001]TriasDev.Templify.Builder.ITemplateDefinition.Compose(TriasDev.Templify.Builder.TemplateComposer! template) -> void
+[TPLB001]TriasDev.Templify.Builder.ITemplateDefinition.Identity.get -> TriasDev.Templify.Builder.TemplateIdentity!
+[TPLB001]TriasDev.Templify.Builder.ITextCatalog
+[TPLB001]TriasDev.Templify.Builder.ITextCatalog.TryGet(string! key, System.Globalization.CultureInfo! language, out string! text) -> bool
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJson
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDocument
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDocument.Assets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, byte[]!>!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDocument.Json.get -> string!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.AllowRawXml.get -> bool
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.AllowRawXml.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Assets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, byte[]!>?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Assets.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Components.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Data.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.TemplateJsonImportOptions() -> void
+[TPLB001]TriasDev.Templify.Builder.Length
+[TPLB001]TriasDev.Templify.Builder.Length.CompareTo(TriasDev.Templify.Builder.Length other) -> int
+[TPLB001]TriasDev.Templify.Builder.Length.Equals(TriasDev.Templify.Builder.Length other) -> bool
+[TPLB001]TriasDev.Templify.Builder.Length.Length() -> void
+[TPLB001]TriasDev.Templify.Builder.Length.Millimeters.get -> double
+[TPLB001]TriasDev.Templify.Builder.Length.Points.get -> double
+[TPLB001]TriasDev.Templify.Builder.ListComposer
+[TPLB001]TriasDev.Templify.Builder.ListComposer.ForEach(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.ForEach<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListIfChain!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.Item(int level, string! text) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.Item(int level, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.Item(int level, TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.Item(string! text) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.Item(System.Action<TriasDev.Templify.Builder.InlineComposer!>! content) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListComposer.Item(TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.ListComposer!
+[TPLB001]TriasDev.Templify.Builder.ListIfChain
+[TPLB001]TriasDev.Templify.Builder.ListIfChain.Else(System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> void
+[TPLB001]TriasDev.Templify.Builder.ListIfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.ListComposer!>! items) -> TriasDev.Templify.Builder.ListIfChain!
+[TPLB001]TriasDev.Templify.Builder.ListStyleComposer
+[TPLB001]TriasDev.Templify.Builder.ListStyleComposer.ItemStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.ListStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ListStyleComposer.Level(int level, string! bullet, TriasDev.Templify.Builder.Length indent, TriasDev.Templify.Builder.Length hanging) -> TriasDev.Templify.Builder.ListStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ListStyleKey
+[TPLB001]TriasDev.Templify.Builder.ListStyleKey.<Clone>$() -> TriasDev.Templify.Builder.ListStyleKey!
+[TPLB001]TriasDev.Templify.Builder.ListStyleKey.Equals(TriasDev.Templify.Builder.ListStyleKey? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.ListStyleKey.Id.get -> string!
+[TPLB001]TriasDev.Templify.Builder.ListStyleKey.ListStyleKey(string! id) -> void
+[TPLB001]TriasDev.Templify.Builder.LoopItem
+[TPLB001]TriasDev.Templify.Builder.LoopItem.Count.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem.Index.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem.IsFirst.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.LoopItem.IsLast.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.LoopItem.Number.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem.Self.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem.this[string! relative].get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Count.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Index.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.IsFirst.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.IsLast.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Item.get -> TriasDev.Templify.Builder.LoopItem!
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Items<TItem>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TItem>!>!>! member) -> TriasDev.Templify.Builder.TemplateCollection<TItem>
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Number.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Path<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! member) -> TriasDev.Templify.Builder.TemplatePath<TProperty>
+[TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Self.get -> TriasDev.Templify.Builder.TemplatePath<T>
+[TPLB001]TriasDev.Templify.Builder.PageComposer
+[TPLB001]TriasDev.Templify.Builder.PageComposer.FirstPage(System.Action<TriasDev.Templify.Builder.FirstPageComposer!>! firstPage) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageComposer.Footer(System.Action<TriasDev.Templify.Builder.BlockComposer!>! footer) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageComposer.Header(System.Action<TriasDev.Templify.Builder.BlockComposer!>! header) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageComposer.HeaderFooterDistance(TriasDev.Templify.Builder.Length header, TriasDev.Templify.Builder.Length footer) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageComposer.Margins(TriasDev.Templify.Builder.Length all) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageComposer.Margins(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageComposer.Size(TriasDev.Templify.Builder.PageSize! size) -> TriasDev.Templify.Builder.PageComposer!
+[TPLB001]TriasDev.Templify.Builder.PageSize
+[TPLB001]TriasDev.Templify.Builder.PageSize.<Clone>$() -> TriasDev.Templify.Builder.PageSize!
+[TPLB001]TriasDev.Templify.Builder.PageSize.Equals(TriasDev.Templify.Builder.PageSize? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.PageSize.Height.get -> TriasDev.Templify.Builder.Length
+[TPLB001]TriasDev.Templify.Builder.PageSize.PageSize(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Length height) -> void
+[TPLB001]TriasDev.Templify.Builder.PageSize.Width.get -> TriasDev.Templify.Builder.Length
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Alignment(TriasDev.Templify.Builder.TextAlignment alignment) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.BasedOn(TriasDev.Templify.Builder.ParagraphStyleKey! parent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Bold(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Color(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.FirstLineIndent(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Font(TriasDev.Templify.Builder.FontFace! font) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.IndentEnd(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.IndentStart(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Italic(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.KeepLinesTogether(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.KeepWithNext(bool value = true) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.LineHeight(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.LineSpacing(double multiple) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.MinimumLineHeight(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Next(TriasDev.Templify.Builder.ParagraphStyleKey! next) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.OutlineLevel(int level) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.Size(TriasDev.Templify.Builder.Length size) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleKey
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleKey.<Clone>$() -> TriasDev.Templify.Builder.ParagraphStyleKey!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleKey.DisplayName.get -> string!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleKey.Equals(TriasDev.Templify.Builder.ParagraphStyleKey? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleKey.Id.get -> string!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleKey.ParagraphStyleKey(string! id, string! displayName) -> void
+[TPLB001]TriasDev.Templify.Builder.RawBlock
+[TPLB001]TriasDev.Templify.Builder.RawBlock.<Clone>$() -> TriasDev.Templify.Builder.RawBlock!
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Docx.get -> System.Func<TriasDev.Templify.Builder.RawContext!, System.Xml.Linq.XElement!>!
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Docx.init -> void
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Equals(TriasDev.Templify.Builder.RawBlock? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Odt.get -> System.Func<TriasDev.Templify.Builder.RawContext!, System.Xml.Linq.XElement!>!
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Odt.init -> void
+[TPLB001]TriasDev.Templify.Builder.RawBlock.RawBlock() -> void
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Uses.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.TemplatePath>!
+[TPLB001]TriasDev.Templify.Builder.RawBlock.Uses.init -> void
+[TPLB001]TriasDev.Templify.Builder.RawContext
+[TPLB001]TriasDev.Templify.Builder.RawContext.Frame.get -> TriasDev.Templify.Builder.Length
+[TPLB001]TriasDev.Templify.Builder.RawContext.Placeholder(TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat? format = null) -> string!
+[TPLB001]TriasDev.Templify.Builder.RowComposer
+[TPLB001]TriasDev.Templify.Builder.RowComposer.AllowSplit() -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.RowComposer.Cell(string! text) -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.RowComposer.Cell(System.Action<TriasDev.Templify.Builder.CellComposer!>! cell) -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.RowComposer.Cell(TriasDev.Templify.Builder.ParagraphStyleKey! style, string! text) -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.RowComposer.Cell(TriasDev.Templify.Builder.ParagraphStyleKey! style, TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.RowComposer.Cell(TriasDev.Templify.Builder.TemplatePath value) -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.RowsComposer
+[TPLB001]TriasDev.Templify.Builder.RowsComposer.ForEachRow(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsComposer!
+[TPLB001]TriasDev.Templify.Builder.RowsComposer.ForEachRow<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsComposer!
+[TPLB001]TriasDev.Templify.Builder.RowsComposer.Row(System.Action<TriasDev.Templify.Builder.RowComposer!>! row) -> TriasDev.Templify.Builder.RowsComposer!
+[TPLB001]TriasDev.Templify.Builder.RowsComposer.RowsIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsIfChain!
+[TPLB001]TriasDev.Templify.Builder.RowsIfChain
+[TPLB001]TriasDev.Templify.Builder.RowsIfChain.Else(System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> void
+[TPLB001]TriasDev.Templify.Builder.RowsIfChain.ElseIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsIfChain!
+[TPLB001]TriasDev.Templify.Builder.StyleSheet
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer.Box(TriasDev.Templify.Builder.BoxStyleKey! key, System.Action<TriasDev.Templify.Builder.BoxStyleComposer!>! style) -> void
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer.Character(TriasDev.Templify.Builder.CharacterStyleKey! key, System.Action<TriasDev.Templify.Builder.CharacterStyleComposer!>! style) -> void
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer.Defaults(System.Action<TriasDev.Templify.Builder.DefaultStyleComposer!>! defaults) -> void
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer.List(TriasDev.Templify.Builder.ListStyleKey! key, System.Action<TriasDev.Templify.Builder.ListStyleComposer!>! style) -> void
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey! key, System.Action<TriasDev.Templify.Builder.ParagraphStyleComposer!>! style) -> void
+[TPLB001]TriasDev.Templify.Builder.StyleSheetComposer.Table(TriasDev.Templify.Builder.TableStyleKey! key, System.Action<TriasDev.Templify.Builder.TableStyleComposer!>! style) -> void
+[TPLB001]TriasDev.Templify.Builder.SwitchComposer
+[TPLB001]TriasDev.Templify.Builder.SwitchComposer.Case(string! value, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.SwitchComposer!
+[TPLB001]TriasDev.Templify.Builder.SwitchComposer.Case(System.Collections.Generic.IEnumerable<string!>! values, System.Action<TriasDev.Templify.Builder.BlockComposer!>! then) -> TriasDev.Templify.Builder.SwitchComposer!
+[TPLB001]TriasDev.Templify.Builder.SwitchComposer.Default(System.Action<TriasDev.Templify.Builder.BlockComposer!>! otherwise) -> TriasDev.Templify.Builder.SwitchComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer
+[TPLB001]TriasDev.Templify.Builder.TableComposer.Columns(System.Action<TriasDev.Templify.Builder.ColumnsComposer!>! columns) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.ForEachRow(TriasDev.Templify.Builder.TemplatePath collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.ForEachRow<T>(TriasDev.Templify.Builder.TemplateCollection<T> collection, string! itemName, System.Action<TriasDev.Templify.Builder.LoopItem<T>!, TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.HeaderRow(System.Action<TriasDev.Templify.Builder.RowComposer!>! row) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.Row(System.Action<TriasDev.Templify.Builder.RowComposer!>! row) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.RowsIf(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.RowsComposer!>! rows) -> TriasDev.Templify.Builder.RowsIfChain!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.Style(TriasDev.Templify.Builder.TableStyleKey! style) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.CellPadding(TriasDev.Templify.Builder.Length vertical, TriasDev.Templify.Builder.Length horizontal) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.ColumnRule(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.HeaderBackground(TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.HeaderRule(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.RowRule(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleKey
+[TPLB001]TriasDev.Templify.Builder.TableStyleKey.<Clone>$() -> TriasDev.Templify.Builder.TableStyleKey!
+[TPLB001]TriasDev.Templify.Builder.TableStyleKey.Equals(TriasDev.Templify.Builder.TableStyleKey? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TableStyleKey.Id.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TableStyleKey.TableStyleKey(string! id) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateBuilder
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildException
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildException.Errors.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.BuildDiagnostic!>!
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildException.TemplateBuildException(System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.BuildDiagnostic!>! errors) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.<Clone>$() -> TriasDev.Templify.Builder.TemplateBuildOptions!
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Equals(TriasDev.Templify.Builder.TemplateBuildOptions? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Format.get -> TriasDev.Templify.Core.TemplateFormat
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Format.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Language.get -> System.Globalization.CultureInfo!
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Language.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.TemplateBuildOptions() -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Texts.get -> TriasDev.Templify.Builder.ITextCatalog!
+[TPLB001]TriasDev.Templify.Builder.TemplateBuildOptions.Texts.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>.Equals(TriasDev.Templify.Builder.TemplateCollection<TItem> other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>.Exists.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>.IsEmpty.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>.IsNotEmpty.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>.TemplateCollection() -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCollection<TItem>.Untyped.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Content(System.Action<TriasDev.Templify.Builder.BlockComposer!>! content) -> TriasDev.Templify.Builder.TemplateComposer!
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Data.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.DataAs<T>(System.Text.Json.JsonNamingPolicy? naming = null) -> TriasDev.Templify.Builder.TemplatePath<T>
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Page(System.Action<TriasDev.Templify.Builder.PageComposer!>! page) -> TriasDev.Templify.Builder.TemplateComposer!
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Properties(System.Action<TriasDev.Templify.Builder.DocumentPropertiesComposer!>! properties) -> TriasDev.Templify.Builder.TemplateComposer!
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Styles(TriasDev.Templify.Builder.StyleSheet! styles) -> TriasDev.Templify.Builder.TemplateComposer!
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Texts.get -> TriasDev.Templify.Builder.TemplateTexts!
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.<Clone>$() -> TriasDev.Templify.Builder.TemplateIdentity!
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.Deconstruct(out string! Id, out int Version) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.Equals(TriasDev.Templify.Builder.TemplateIdentity? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.Id.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.Id.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.TemplateIdentity(string! Id, int Version) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.Version.get -> int
+[TPLB001]TriasDev.Templify.Builder.TemplateIdentity.Version.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.<Clone>$() -> TriasDev.Templify.Builder.TemplateInspection!
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.Deconstruct(out TriasDev.Templify.Core.TemplateFormat Format, out TriasDev.Templify.Builder.TemplateStamp? Stamp) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.Equals(TriasDev.Templify.Builder.TemplateInspection? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.Format.get -> TriasDev.Templify.Core.TemplateFormat
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.Format.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.Stamp.get -> TriasDev.Templify.Builder.TemplateStamp?
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.Stamp.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateInspection.TemplateInspection(TriasDev.Templify.Core.TemplateFormat Format, TriasDev.Templify.Builder.TemplateStamp? Stamp) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateInspector
+[TPLB001]TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Contains(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.EndsWith(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Eq(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Eq(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Equals(TriasDev.Templify.Builder.TemplatePath other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Exists.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Ge(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Gt(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.In(params string![]! values) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.IsEmpty.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.IsNotEmpty.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Le(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Lt(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.NotEq(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.NotEq(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.StartsWith(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.TemplatePath() -> void
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.this[string! relative].get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Contains(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.EndsWith(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Eq(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Eq(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Equals(TriasDev.Templify.Builder.TemplatePath<T> other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Exists.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Ge(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Gt(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.In(params string![]! values) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.IsEmpty.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.IsNotEmpty.get -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Items<TItem>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TItem>!>!>! member) -> TriasDev.Templify.Builder.TemplateCollection<TItem>
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Le(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Lt(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.NotEq(double value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.NotEq(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Path<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! member) -> TriasDev.Templify.Builder.TemplatePath<TProperty>
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(string! value) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.TemplatePath() -> void
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Untyped.get -> TriasDev.Templify.Builder.TemplatePath
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.<Clone>$() -> TriasDev.Templify.Builder.TemplateStamp!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.BuilderVersion.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.BuilderVersion.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.ContractHash.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.ContractHash.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Deconstruct(out string! TemplateId, out int Version, out string! ContractHash, out string! Language, out string! BuilderVersion, out string! MinimumEngineVersion) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Equals(TriasDev.Templify.Builder.TemplateStamp? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Language.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Language.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.MinimumEngineVersion.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.MinimumEngineVersion.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.TemplateId.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.TemplateId.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.TemplateStamp(string! TemplateId, int Version, string! ContractHash, string! Language, string! BuilderVersion, string! MinimumEngineVersion) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Version.get -> int
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Version.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateStampRemover
+[TPLB001]TriasDev.Templify.Builder.TemplateTexts
+[TPLB001]TriasDev.Templify.Builder.TemplateTexts.Language.get -> System.Globalization.CultureInfo!
+[TPLB001]TriasDev.Templify.Builder.TemplateTexts.this[string! key].get -> string!
+[TPLB001]TriasDev.Templify.Builder.TextAlignment
+[TPLB001]TriasDev.Templify.Builder.TextAlignment.Center = 1 -> TriasDev.Templify.Builder.TextAlignment
+[TPLB001]TriasDev.Templify.Builder.TextAlignment.End = 2 -> TriasDev.Templify.Builder.TextAlignment
+[TPLB001]TriasDev.Templify.Builder.TextAlignment.Justify = 3 -> TriasDev.Templify.Builder.TextAlignment
+[TPLB001]TriasDev.Templify.Builder.TextAlignment.Start = 0 -> TriasDev.Templify.Builder.TextAlignment
+[TPLB001]TriasDev.Templify.Builder.TextCatalog
+[TPLB001]TriasDev.Templify.Builder.TextComposer
+[TPLB001]TriasDev.Templify.Builder.TextComposer.If(TriasDev.Templify.Builder.Condition! condition, System.Action<TriasDev.Templify.Builder.TextComposer!>! then) -> TriasDev.Templify.Builder.InlineIfChain!
+[TPLB001]TriasDev.Templify.Builder.TextComposer.Text(TriasDev.Templify.Builder.CharacterStyleKey! style, string! text) -> TriasDev.Templify.Builder.TextComposer!
+[TPLB001]TriasDev.Templify.Builder.TextComposer.Text(string! text) -> TriasDev.Templify.Builder.TextComposer!
+[TPLB001]TriasDev.Templify.Builder.TextComposer.Value(TriasDev.Templify.Builder.CharacterStyleKey! style, TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.TextComposer!
+[TPLB001]TriasDev.Templify.Builder.TextComposer.Value(TriasDev.Templify.Builder.TemplatePath path, TriasDev.Templify.Builder.ValueFormat! format) -> TriasDev.Templify.Builder.TextComposer!
+[TPLB001]TriasDev.Templify.Builder.TextComposer.Value(TriasDev.Templify.Builder.TemplatePath path) -> TriasDev.Templify.Builder.TextComposer!
+[TPLB001]TriasDev.Templify.Builder.Units
+[TPLB001]TriasDev.Templify.Builder.ValueFormat
+[TPLB001]TriasDev.Templify.Builder.ValueFormat.Specifier.get -> string!
+[TPLB001]TriasDev.Templify.Builder.DefaultStyleComposer.ParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.DefaultStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.RowComposer.ParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.RowComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.HeaderParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.ParagraphStyle(TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Export(TriasDev.Templify.Builder.ITemplateDefinition! definition, TriasDev.Templify.Builder.TemplateBuildOptions! options, TriasDev.Templify.Builder.Json.TemplateJsonExportOptions! export) -> TriasDev.Templify.Builder.Json.TemplateJsonDocument!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Components.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Indented.get -> bool
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.Indented.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.TemplateJsonExportOptions() -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.TextLanguages.get -> System.Collections.Generic.IReadOnlyList<System.Globalization.CultureInfo!>?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonExportOptions.TextLanguages.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateDataAttribute
+[TPLB001]TriasDev.Templify.Builder.TemplateDataAttribute.TemplateDataAttribute(System.Type! type) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateDataAttribute.Type.get -> System.Type!
+[TPLB001]TriasDev.Templify.Builder.GeneratedDataPathsAttribute
+[TPLB001]TriasDev.Templify.Builder.GeneratedDataPathsAttribute.GeneratedDataPathsAttribute(System.Type! type, bool loopItem) -> void
+[TPLB001]TriasDev.Templify.Builder.GeneratedDataPathsAttribute.LoopItem.get -> bool
+[TPLB001]TriasDev.Templify.Builder.GeneratedDataPathsAttribute.Type.get -> System.Type!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.ValueFormats.get -> System.Collections.Generic.IReadOnlyCollection<string!>?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.ValueFormats.init -> void
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Section(string! name, System.Action<TriasDev.Templify.Builder.BlockComposer!>! content) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.ImageSource.Name.get -> string?
+[TPLB001]TriasDev.Templify.Builder.ImageSource.WithName(string! name) -> TriasDev.Templify.Builder.ImageSource!
+[TPLB001]static TriasDev.Templify.Builder.Color.Token(string! name, TriasDev.Templify.Builder.Color value) -> TriasDev.Templify.Builder.Color
+[TPLB001]static TriasDev.Templify.Builder.FontFace.Token(string! name, TriasDev.Templify.Builder.FontFace! face) -> TriasDev.Templify.Builder.FontFace!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Shared<T>() -> T!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Texts.get -> TriasDev.Templify.Builder.TemplateTexts!
+[TPLB001]TriasDev.Templify.Builder.Color.TokenName.get -> string?
+[TPLB001]TriasDev.Templify.Builder.FontFace.TokenName.get -> string?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Shared.get -> System.Collections.Generic.IReadOnlyList<object!>?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Shared.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Theme.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.Theme.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateComposer.Share<T>(T! value) -> TriasDev.Templify.Builder.TemplateComposer!
+[TPLB001]TriasDev.Templify.Builder.DataCatalog.ToJson() -> string!
+[TPLB001]TriasDev.Templify.Builder.ComponentVersionAttribute.ComponentVersionAttribute(int version) -> void
+[TPLB001]TriasDev.Templify.Builder.ComponentVersionAttribute.Version.get -> int
+[TPLB001]TriasDev.Templify.Builder.ComponentVersionAttribute
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Components.get -> System.Collections.Generic.IReadOnlyDictionary<string!, int>!
+[TPLB001]TriasDev.Templify.Builder.TemplateStamp.Components.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.<Clone>$() -> TriasDev.Templify.Builder.TemplateCheckOptions!
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Components.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog!
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Data.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Equals(TriasDev.Templify.Builder.TemplateCheckOptions? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Expected.get -> TriasDev.Templify.Builder.TemplateIdentity?
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.Expected.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.TemplateCheckOptions() -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.<Clone>$() -> TriasDev.Templify.Builder.TemplateCheckProblem!
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Code.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Code.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.DataPath.get -> string?
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.DataPath.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Deconstruct(out string! Code, out TriasDev.Templify.Builder.TemplateCheckSeverity Severity, out string! Message) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Equals(TriasDev.Templify.Builder.TemplateCheckProblem? other) -> bool
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Location.get -> string?
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Location.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Message.get -> string!
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Message.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Severity.get -> TriasDev.Templify.Builder.TemplateCheckSeverity
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.Severity.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckProblem.TemplateCheckProblem(string! Code, TriasDev.Templify.Builder.TemplateCheckSeverity Severity, string! Message) -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckResult
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckResult.Format.get -> TriasDev.Templify.Core.TemplateFormat
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckResult.Problems.get -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.TemplateCheckProblem!>!
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckResult.Stamp.get -> TriasDev.Templify.Builder.TemplateStamp?
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckResult.Status.get -> TriasDev.Templify.Builder.TemplateCheckStatus
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckSeverity
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckSeverity.Error = 1 -> TriasDev.Templify.Builder.TemplateCheckSeverity
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckSeverity.Warning = 0 -> TriasDev.Templify.Builder.TemplateCheckSeverity
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckStatus
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckStatus.Broken = 2 -> TriasDev.Templify.Builder.TemplateCheckStatus
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckStatus.Ok = 0 -> TriasDev.Templify.Builder.TemplateCheckStatus
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckStatus.Warning = 1 -> TriasDev.Templify.Builder.TemplateCheckStatus
+[TPLB001]override TriasDev.Templify.Builder.TemplateCheckOptions.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateCheckOptions.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateCheckOptions.ToString() -> string!
+[TPLB001]override TriasDev.Templify.Builder.TemplateCheckProblem.Equals(object? obj) -> bool
+[TPLB001]override TriasDev.Templify.Builder.TemplateCheckProblem.GetHashCode() -> int
+[TPLB001]override TriasDev.Templify.Builder.TemplateCheckProblem.ToString() -> string!
+[TPLB001]static TriasDev.Templify.Builder.TemplateCheckOptions.operator !=(TriasDev.Templify.Builder.TemplateCheckOptions? left, TriasDev.Templify.Builder.TemplateCheckOptions? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateCheckOptions.operator ==(TriasDev.Templify.Builder.TemplateCheckOptions? left, TriasDev.Templify.Builder.TemplateCheckOptions? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateCheckProblem.operator !=(TriasDev.Templify.Builder.TemplateCheckProblem? left, TriasDev.Templify.Builder.TemplateCheckProblem? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateCheckProblem.operator ==(TriasDev.Templify.Builder.TemplateCheckProblem? left, TriasDev.Templify.Builder.TemplateCheckProblem? right) -> bool
+[TPLB001]static TriasDev.Templify.Builder.TemplateInspector.Check(System.IO.Stream! template, TriasDev.Templify.Builder.TemplateCheckOptions! options) -> TriasDev.Templify.Builder.TemplateCheckResult!
+[TPLB001]static TriasDev.Templify.Builder.TemplateInspector.CheckDefinition(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null, TriasDev.Templify.Builder.TemplateIdentity? expected = null) -> TriasDev.Templify.Builder.TemplateCheckResult!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, TriasDev.Templify.Builder.TemplatePath value, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, string! text, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphOptions
+[TPLB001]TriasDev.Templify.Builder.ParagraphOptions.KeepLinesTogether(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
+[TPLB001]TriasDev.Templify.Builder.ParagraphOptions.KeepWithNext(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
+[TPLB001]TriasDev.Templify.Builder.ParagraphOptions.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
+[TPLB001]TriasDev.Templify.Builder.ParagraphOptions.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Spacer(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.Rule(TriasDev.Templify.Builder.Length thickness, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length spaceAbove, TriasDev.Templify.Builder.Length spaceBelow, TriasDev.Templify.Builder.Length width) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.ParagraphStyleComposer.BorderBottom(TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color, TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.BoxStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CellComposer.Padding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.CellComposer!
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.CellPadding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.CellComposer.Border(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CellComposer!
+[TPLB001]TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.Sides.All = TriasDev.Templify.Builder.Sides.Top | TriasDev.Templify.Builder.Sides.Right | TriasDev.Templify.Builder.Sides.Bottom | TriasDev.Templify.Builder.Sides.Left -> TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.Sides.Bottom = 4 -> TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.Sides.Left = 8 -> TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.Sides.None = 0 -> TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.Sides.Right = 2 -> TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.Sides.Top = 1 -> TriasDev.Templify.Builder.Sides
+[TPLB001]TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.Indent(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TableComposer.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.TableComposer!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Contains(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.EndsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Eq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Ge(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Gt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Le(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Contains(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.EndsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Eq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Ge(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Gt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Le(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+[TPLB001]TriasDev.Templify.Builder.BlockComposer.TableOfContents(int maxLevel, System.Action<TriasDev.Templify.Builder.TableOfContentsComposer!>! entries) -> TriasDev.Templify.Builder.BlockComposer!
+[TPLB001]TriasDev.Templify.Builder.TableOfContentsComposer
+[TPLB001]TriasDev.Templify.Builder.TableOfContentsComposer.Level(int level, TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableOfContentsComposer!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Components.get -> TriasDev.Templify.Builder.ComponentCatalog?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Components.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.get -> TriasDev.Templify.Builder.DataCatalog?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.TemplateJsonDescribeOptions() -> void
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Describe(TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions? options = null) -> string!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Schema(TriasDev.Templify.Builder.ComponentCatalog? components = null) -> string!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Read(string! json, string! pointer) -> string!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePatchResult
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePatchResult.Applied.get -> bool
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePatchResult.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePatchResult.Json.get -> string!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Patch(string! json, string! patch, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null) -> TriasDev.Templify.Builder.Json.TemplatePatchResult!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePreview
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePreview.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePreview.Document.get -> byte[]?
+[TPLB001]TriasDev.Templify.Builder.Json.TemplatePreview.Text.get -> string?
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Preview(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions! build, string? data = null) -> TriasDev.Templify.Builder.Json.TemplatePreview!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonNode
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonNode.Depth.get -> int
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonNode.Kind.get -> string!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonNode.Label.get -> string!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonNode.Pointer.get -> string!
+[TPLB001]override TriasDev.Templify.Builder.Json.TemplateJsonNode.ToString() -> string!
+[TPLB001]static TriasDev.Templify.Builder.Json.TemplateJson.Outline(string! json) -> System.Collections.Generic.IReadOnlyList<TriasDev.Templify.Builder.Json.TemplateJsonNode!>!
