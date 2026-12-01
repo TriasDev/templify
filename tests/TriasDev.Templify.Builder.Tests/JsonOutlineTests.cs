@@ -19,13 +19,13 @@ public sealed class JsonOutlineTests
     {
         IReadOnlyList<TemplateJsonNode> outline = TemplateJson.Outline(Sample());
 
-        Assert.Contains(new TemplateJsonNode("/content/0", "paragraph", "DocTitle: [[title]]", 0), outline);
-        Assert.Contains(new TemplateJsonNode("/content/3", "section", "customer", 0), outline);
-        Assert.Contains(new TemplateJsonNode("/content/3/blocks/0", "paragraph", "SectionHeading: [[customer]]", 1), outline);
-        Assert.Contains(new TemplateJsonNode("/content/3/blocks/2", "if", "order.customer.contact is not empty", 1), outline);
-        Assert.Contains(new TemplateJsonNode("/content/3/blocks/3", "component", "address", 1), outline);
+        Assert.Contains(outline, n => n.Pointer == "/content/0" && n.Kind == "paragraph" && n.Label == "DocTitle: [[title]]" && n.Depth == 0);
+        Assert.Contains(outline, n => n.Pointer == "/content/3" && n.Kind == "section" && n.Label == "customer" && n.Depth == 0);
+        Assert.Contains(outline, n => n.Pointer == "/content/3/blocks/0" && n.Kind == "paragraph" && n.Label == "SectionHeading: [[customer]]" && n.Depth == 1);
+        Assert.Contains(outline, n => n.Pointer == "/content/3/blocks/2" && n.Kind == "if" && n.Label == "order.customer.contact is not empty" && n.Depth == 1);
+        Assert.Contains(outline, n => n.Pointer == "/content/3/blocks/3" && n.Kind == "component" && n.Label == "address" && n.Depth == 1);
         Assert.Contains(outline, n => n.Pointer == "/content/4/blocks/1" && n.Kind == "table");
-        Assert.Contains(new TemplateJsonNode("/content/4/blocks/1/table/1", "forEachRow", "order.lines as line", 2), outline);
+        Assert.Contains(outline, n => n.Pointer == "/content/4/blocks/1/table/1" && n.Kind == "forEachRow" && n.Label == "order.lines as line" && n.Depth == 2);
         Assert.Contains(outline, n => n.Pointer == "/content/5/blocks/0/elseIf/0" && n.Kind == "elseIf" && n.Label == "order.status in (\"overdue\", \"reminded\")");
         Assert.Contains(outline, n => n.Pointer == "/content/5/blocks/0/else/0" && n.Kind == "paragraph");
         Assert.Contains(outline, n => n.Pointer == "/page/footer/0" && n.Kind == "paragraph");

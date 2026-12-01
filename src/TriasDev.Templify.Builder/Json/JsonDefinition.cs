@@ -311,9 +311,11 @@ internal sealed class JsonComposition
                     Fail(at + "/size", $"'{size.GetString()}' is not a page size (A4, A5, Letter, Legal, or {{ \"width\", \"height\" }}).");
                 }
             }
-            else if (Keys(size, at + "/size", "width", "height")
-                && Length(size, "width", at + "/size") is { } width && Length(size, "height", at + "/size") is { } height)
+            else if (Keys(size, at + "/size", "width", "height"))
             {
+                // Both are needed: a size with one of them was ignored before #274.
+                Length width = Length(size, "width", at + "/size") ?? throw Missing(at + "/size", "width");
+                Length height = Length(size, "height", at + "/size") ?? throw Missing(at + "/size", "height");
                 p.Size(new PageSize(width, height));
             }
         }

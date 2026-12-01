@@ -444,7 +444,7 @@ internal static class JsonVocabulary
         [
             K("docx", ValueKind.Text, "The WordprocessingML paragraph or table.", required: true),
             K("odt", ValueKind.Text, "The ODF paragraph, heading, list or table.", required: true),
-            K("uses", ValueKind.List, "The data paths the XML reads.", required: true),
+            K("uses", ValueKind.List, "The data paths the XML reads; none when left out."),
         ],
         "The value of raw.",
         """{ "docx": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/>", "odt": "<text:p xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\"/>", "uses": [] }"""),
@@ -553,7 +553,7 @@ internal static class JsonVocabulary
         new Construct("image", "inline", "image",
         [
             K("image", ValueKind.Name, "An entry of assets.", required: true),
-            K("alt", ValueKind.Text, "Text describing the image."),
+            K("alt", ValueKind.Text, "Text describing the image.", required: true),
             K("width", ValueKind.Length, "Width; the height follows from the proportions when left out."),
             K("height", ValueKind.Length, "Height."),
         ],
@@ -581,7 +581,7 @@ internal static class JsonVocabulary
         new Construct("rawCondition", "value", null,
         [
             K("raw", ValueKind.Text, "The condition text, any Templify condition.", required: true),
-            K("uses", ValueKind.List, "The data paths it reads.", required: true),
+            K("uses", ValueKind.List, "The data paths it reads; none when left out."),
         ],
         "A condition written as Templify text where the string form cannot say it.",
         """{ "raw": "Count > 0 and IsActive", "uses": [ "Count", "IsActive" ] }"""),

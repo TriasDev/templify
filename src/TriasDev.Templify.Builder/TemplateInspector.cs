@@ -119,6 +119,11 @@ public static class TemplateInspector
             problems.AddRange(exception.Errors.Select(AsProblem));
             return new TemplateCheckResult(TemplateFormat.Unknown, null, problems);
         }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
+        {
+            problems.Add(AsProblem(exception));
+            return new TemplateCheckResult(TemplateFormat.Unknown, null, problems);
+        }
 
         if (build is not null)
         {
@@ -130,6 +135,10 @@ public static class TemplateInspector
             {
                 problems.AddRange(exception.Errors.Select(AsProblem));
             }
+            catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
+            {
+                problems.Add(AsProblem(exception));
+            }
         }
 
         if (expected is not null && definition.Identity is { } identity)
@@ -139,6 +148,13 @@ public static class TemplateInspector
 
         return new TemplateCheckResult(TemplateFormat.Unknown, null, problems);
     }
+
+    /// <summary>
+    /// An exception the reader or the build lets through for input it cannot take (an XML-invalid character in a text,
+    /// a lone surrogate), as a problem: checks report, they do not throw.
+    /// </summary>
+    internal static TemplateCheckProblem AsProblem(Exception exception) =>
+        new TemplateCheckProblem(DiagnosticCodes.InvalidJsonValue, TemplateCheckSeverity.Error, exception.Message);
 
     internal static TemplateCheckProblem AsProblem(BuildDiagnostic error) =>
         new TemplateCheckProblem(error.Code, TemplateCheckSeverity.Error, error.Message) { Location = error.Location, DataPath = error.DataPath };

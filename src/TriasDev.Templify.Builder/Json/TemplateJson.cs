@@ -275,6 +275,10 @@ public static class TemplateJson
         {
             return Failed(exception.Errors.Select(TemplateInspector.AsProblem));
         }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
+        {
+            return Failed([TemplateInspector.AsProblem(exception)]);
+        }
 
         TriasDev.Templify.Core.TemplateProcessor processor = new TriasDev.Templify.Core.TemplateProcessor(
             new TriasDev.Templify.Core.PlaceholderReplacementOptions { Culture = build.Language });
@@ -287,7 +291,7 @@ public static class TemplateJson
                 ? processor.ProcessTemplate(input, output, template.Contract.CreateWitness())
                 : processor.ProcessTemplate(input, output, data);
         }
-        catch (System.Text.Json.JsonException exception)
+        catch (Exception exception) when (exception is System.Text.Json.JsonException or ArgumentException)
         {
             return Failed([new TemplateCheckProblem(CheckCodes.WrongKind, TemplateCheckSeverity.Error, "The data is not JSON: " + exception.Message)]);
         }
@@ -297,12 +301,16 @@ public static class TemplateJson
             return Failed([new TemplateCheckProblem(CheckCodes.WrongKind, TemplateCheckSeverity.Error, result.ErrorMessage ?? "Filling failed.")]);
         }
 
-        List<TemplateCheckProblem> warnings = result.MissingVariables
-            .Distinct(StringComparer.Ordinal)
-            .Select(path => new TemplateCheckProblem(CheckCodes.UnknownPath, TemplateCheckSeverity.Warning, $"The data has no value for '{path}'; the placeholder stays.") { DataPath = path })
+        // The fill's warnings (a loop over missing data, a failed expression) and every value the data lacks.
+        List<TemplateCheckProblem> warnings = result.Warnings
+            .Select(w => new TemplateCheckProblem(w.VariableName is null ? CheckCodes.WrongKind : CheckCodes.UnknownPath, TemplateCheckSeverity.Warning, w.Message) { DataPath = w.VariableName })
             .ToList();
+        warnings.AddRange(result.MissingVariables
+            .Distinct(StringComparer.Ordinal)
+            .Where(path => !warnings.Any(w => w.DataPath == path))
+            .Select(path => new TemplateCheckProblem(CheckCodes.UnknownPath, TemplateCheckSeverity.Warning, $"The data has no value for '{path}'; the placeholder stays.") { DataPath = path }));
         byte[] filled = output.ToArray();
-        return new TemplatePreview(new TemplateCheckResult(template.Format, null, warnings), filled, string.Join("\n", ParagraphTexts(filled, template.Format)));
+        return new TemplatePreview(new TemplateCheckResult(template.Format, null, warnings), filled, PreviewText.Of(filled, template.Format));
     }
 
     private static readonly System.Text.Json.JsonSerializerOptions _indented = new System.Text.Json.JsonSerializerOptions

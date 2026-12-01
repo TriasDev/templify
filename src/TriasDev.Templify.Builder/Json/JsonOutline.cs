@@ -13,7 +13,11 @@ internal static class JsonOutline
 
     public static List<TemplateJsonNode> Build(string json)
     {
-        JsonNode root = Parse(json);
+        if (Parse(json) is not JsonObject root)
+        {
+            throw new ArgumentException("A definition is a JSON object.", nameof(json));
+        }
+
         List<TemplateJsonNode> nodes = new List<TemplateJsonNode>();
         if (root["page"] is JsonObject page)
         {
@@ -107,8 +111,8 @@ internal static class JsonOutline
             for (int i = 0; i < branches.Count; i++)
             {
                 string branchAt = at + "/elseIf/" + i.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                nodes.Add(new TemplateJsonNode(branchAt, "elseIf", Condition(branches[i]?["if"]), depth + 1));
-                children(nodes, branches[i]?["then"], branchAt + "/then", depth + 2);
+                nodes.Add(new TemplateJsonNode(branchAt, "elseIf", Condition((branches[i] as JsonObject)?["if"]), depth + 1));
+                children(nodes, (branches[i] as JsonObject)?["then"], branchAt + "/then", depth + 2);
             }
         }
 
@@ -196,25 +200,25 @@ internal static class JsonOutline
 
     private static string BlockLabel(string kind, JsonObject o) => kind switch
     {
-        "paragraph" => Short((o["style"] is { } style ? (string?)style + ": " : string.Empty) + Text(o["paragraph"])),
-        "section" => (string?)o["section"] ?? string.Empty,
+        "paragraph" => Short((Str(o["style"]) is { } style ? style + ": " : string.Empty) + Text(o["paragraph"])),
+        "section" => Str(o["section"]) ?? string.Empty,
         "if" => Condition(o["if"]),
         "forEach" => Loop(o, "forEach"),
-        "component" => (string?)o["component"] ?? string.Empty,
-        "list" or "box" => (string?)o["style"] ?? string.Empty,
-        "table" => ((string?)o["style"] is { } tableStyle ? tableStyle + ", " : string.Empty) + ((o["columns"] as JsonArray)?.Count ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture) + " columns",
-        "rule" => (string?)o["rule"]?["line"] ?? string.Empty,
-        "spacer" => (string?)o["spacer"] ?? string.Empty,
-        "toc" => "up to level " + ((int?)o["toc"]?["maxLevel"] ?? 3).ToString(System.Globalization.CultureInfo.InvariantCulture),
+        "component" => Str(o["component"]) ?? string.Empty,
+        "list" or "box" => Str(o["style"]) ?? string.Empty,
+        "table" => (Str(o["style"]) is { } tableStyle ? tableStyle + ", " : string.Empty) + ((o["columns"] as JsonArray)?.Count ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture) + " columns",
+        "rule" => Str((o["rule"] as JsonObject)?["line"]) ?? string.Empty,
+        "spacer" => Str(o["spacer"]) ?? string.Empty,
+        "toc" => "up to level " + ((o["toc"] as JsonObject)?["maxLevel"] is JsonValue level && level.TryGetValue(out int maxLevel) ? maxLevel : 3).ToString(System.Globalization.CultureInfo.InvariantCulture),
         _ => string.Empty,
     };
 
-    private static string Loop(JsonObject o, string key) => (string?)o[key] + " as " + (string?)o["as"];
+    private static string Loop(JsonObject o, string key) => Str(o[key]) + " as " + Str(o["as"]);
 
     private static string Condition(JsonNode? condition) => condition switch
     {
         JsonValue value when value.TryGetValue(out string? text) => text,
-        JsonObject raw => (string?)raw["raw"] ?? string.Empty,
+        JsonObject raw => Str(raw["raw"]) ?? string.Empty,
         _ => string.Empty,
     };
 
@@ -225,12 +229,15 @@ internal static class JsonOutline
         JsonArray items => string.Concat(items.Select(i => i switch
         {
             JsonValue v when v.TryGetValue(out string? t) => t,
-            JsonObject o when o["text"] is { } t => (string?)t,
+            JsonObject o when o["text"] is { } t => Str(t),
             JsonObject o when o["paragraph"] is { } p => Text(p),
             _ => string.Empty,
         })),
         _ => string.Empty,
     };
+
+    /// <summary>A string value, or null for anything else: the outline reads any JSON without checking it.</summary>
+    private static string? Str(JsonNode? node) => node is JsonValue value && value.TryGetValue(out string? text) ? text : null;
 
     private static string Short(string text)
     {
