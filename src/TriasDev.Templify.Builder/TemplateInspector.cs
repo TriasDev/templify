@@ -140,7 +140,7 @@ public static class TemplateInspector
         return new TemplateCheckResult(TemplateFormat.Unknown, null, problems);
     }
 
-    private static TemplateCheckProblem AsProblem(BuildDiagnostic error) =>
+    internal static TemplateCheckProblem AsProblem(BuildDiagnostic error) =>
         new TemplateCheckProblem(error.Code, TemplateCheckSeverity.Error, error.Message) { Location = error.Location, DataPath = error.DataPath };
 
     private static void JudgeIdentity(string id, int version, TemplateIdentity expected, List<TemplateCheckProblem> problems)

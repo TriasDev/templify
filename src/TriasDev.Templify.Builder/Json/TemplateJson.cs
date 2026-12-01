@@ -153,10 +153,12 @@ public static class TemplateJson
         return "the texts are the same, so something else differs — for example a column width or another value the definition computes per language, which the JSON holds only once.";
     }
 
-    private static List<string> ParagraphTexts(GeneratedTemplate template)
+    private static List<string> ParagraphTexts(GeneratedTemplate template) => ParagraphTexts(template.Content.ToArray(), template.Format);
+
+    private static List<string> ParagraphTexts(byte[] package, TriasDev.Templify.Core.TemplateFormat format)
     {
-        using System.IO.Compression.ZipArchive zip = new System.IO.Compression.ZipArchive(template.OpenRead());
-        string part = template.Format == TriasDev.Templify.Core.TemplateFormat.Docx ? "word/document.xml" : "content.xml";
+        using System.IO.Compression.ZipArchive zip = new System.IO.Compression.ZipArchive(new MemoryStream(package));
+        string part = format == TriasDev.Templify.Core.TemplateFormat.Docx ? "word/document.xml" : "content.xml";
         using Stream stream = zip.GetEntry(part)!.Open();
         System.Xml.Linq.XDocument document = System.Xml.Linq.XDocument.Load(stream);
         return document.Descendants()
@@ -244,6 +246,63 @@ public static class TemplateJson
 
         string text = patched is null ? "null" : patched.ToJsonString(Indented);
         return new TemplatePatchResult(true, text, TemplateInspector.CheckDefinition(text, import, build));
+    }
+
+    /// <summary>
+    /// Builds a definition and fills it, so an agent (or the person it works for) sees the result: the filled
+    /// document and its text. Problems never throw: an import or build error, a fill failure or bad data JSON gives no
+    /// document and a Broken check; values the data lacks are warnings.
+    /// </summary>
+    /// <param name="json">The definition.</param>
+    /// <param name="import">The import options (assets, components, …); a data catalogue is not needed.</param>
+    /// <param name="build">The format, language and texts to build with.</param>
+    /// <param name="data">The data as JSON; null to fill with the contract's witness (every value present).</param>
+    /// <returns>The preview.</returns>
+    public static TemplatePreview Preview(string json, TemplateJsonImportOptions import, TemplateBuildOptions build, string? data = null)
+    {
+        ArgumentNullException.ThrowIfNull(json);
+        ArgumentNullException.ThrowIfNull(import);
+        ArgumentNullException.ThrowIfNull(build);
+        static TemplatePreview Failed(IEnumerable<TemplateCheckProblem> problems) =>
+            new TemplatePreview(new TemplateCheckResult(TriasDev.Templify.Core.TemplateFormat.Unknown, null, problems.ToList()), null, null);
+
+        GeneratedTemplate template;
+        try
+        {
+            template = TemplateBuilder.Build(Import(json, import), build);
+        }
+        catch (TemplateBuildException exception)
+        {
+            return Failed(exception.Errors.Select(TemplateInspector.AsProblem));
+        }
+
+        TriasDev.Templify.Core.TemplateProcessor processor = new TriasDev.Templify.Core.TemplateProcessor(
+            new TriasDev.Templify.Core.PlaceholderReplacementOptions { Culture = build.Language });
+        using Stream input = template.OpenRead();
+        using MemoryStream output = new MemoryStream();
+        TriasDev.Templify.Core.ProcessingResult result;
+        try
+        {
+            result = data is null
+                ? processor.ProcessTemplate(input, output, template.Contract.CreateWitness())
+                : processor.ProcessTemplate(input, output, data);
+        }
+        catch (System.Text.Json.JsonException exception)
+        {
+            return Failed([new TemplateCheckProblem(CheckCodes.WrongKind, TemplateCheckSeverity.Error, "The data is not JSON: " + exception.Message)]);
+        }
+
+        if (!result.IsSuccess)
+        {
+            return Failed([new TemplateCheckProblem(CheckCodes.WrongKind, TemplateCheckSeverity.Error, result.ErrorMessage ?? "Filling failed.")]);
+        }
+
+        List<TemplateCheckProblem> warnings = result.MissingVariables
+            .Distinct(StringComparer.Ordinal)
+            .Select(path => new TemplateCheckProblem(CheckCodes.UnknownPath, TemplateCheckSeverity.Warning, $"The data has no value for '{path}'; the placeholder stays.") { DataPath = path })
+            .ToList();
+        byte[] filled = output.ToArray();
+        return new TemplatePreview(new TemplateCheckResult(template.Format, null, warnings), filled, string.Join("\n", ParagraphTexts(filled, template.Format)));
     }
 
     private static readonly System.Text.Json.JsonSerializerOptions Indented = new System.Text.Json.JsonSerializerOptions

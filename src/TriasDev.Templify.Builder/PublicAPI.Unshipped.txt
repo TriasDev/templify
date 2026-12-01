@@ -820,3 +820,8 @@ TriasDev.Templify.Builder.Json.TemplatePatchResult.Applied.get -> bool
 TriasDev.Templify.Builder.Json.TemplatePatchResult.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
 TriasDev.Templify.Builder.Json.TemplatePatchResult.Json.get -> string!
 static TriasDev.Templify.Builder.Json.TemplateJson.Patch(string! json, string! patch, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null) -> TriasDev.Templify.Builder.Json.TemplatePatchResult!
+TriasDev.Templify.Builder.Json.TemplatePreview
+TriasDev.Templify.Builder.Json.TemplatePreview.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
+TriasDev.Templify.Builder.Json.TemplatePreview.Document.get -> byte[]?
+TriasDev.Templify.Builder.Json.TemplatePreview.Text.get -> string?
+static TriasDev.Templify.Builder.Json.TemplateJson.Preview(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions! build, string? data = null) -> TriasDev.Templify.Builder.Json.TemplatePreview!
