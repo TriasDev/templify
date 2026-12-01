@@ -20,117 +20,42 @@ internal static class Spacers
     public static bool After(Block current, Block? next, Func<RawXmlBlock, bool> rawIsParagraph) =>
         (current is TableBlock || (current is RawXmlBlock raw && !rawIsParagraph(raw))) && next is MarkerBlock;
 
-    /// <summary>At the end of a cell whose content may not end with a paragraph of its own once the markers are gone.</summary>
-    public static bool AtCellEnd(IReadOnlyList<Block> blocks, Func<RawXmlBlock, bool> rawIsParagraph) => blocks.Count > 0 && !EndsWithParagraph(blocks, rawIsParagraph);
+    /// <summary>
+    /// At the end of a cell that could otherwise end with a table or be empty once Templify removed markers and branches.
+    /// A table that a marker follows already has a spacer after it (<see cref="After"/>), so the cell can end with a
+    /// table only when one is written last; a second spacer would stack on the first (#296 F13).
+    /// </summary>
+    public static bool AtCellEnd(IReadOnlyList<Block> blocks, Func<RawXmlBlock, bool> rawIsParagraph) =>
+        blocks.Count > 0 && (BlockFlattener.Flatten(blocks).LastOrDefault() is { } last && IsTable(last, rawIsParagraph) || MayBeEmpty(blocks));
 
     /// <summary>
-    /// At the end of the body, a header or a footer that ends with a marker and may end with a table once it is gone (an
-    /// empty part is fine; a table at the end is not).
+    /// Whether filling may remove everything: every block is a loop (it may be empty), a conditional that may keep
+    /// nothing, or a component or list made of such blocks.
     /// </summary>
-    public static bool AtPartEnd(IReadOnlyList<Block> blocks, Func<RawXmlBlock, bool> rawIsParagraph) =>
-        BlockFlattener.Flatten(blocks).LastOrDefault() is MarkerBlock && MayEndWithTable(blocks, rawIsParagraph);
-
-    /// <summary>Whether a table (or a raw table) can be the last element once Templify removed markers and branches.</summary>
-    public static bool MayEndWithTable(IReadOnlyList<Block> blocks, Func<RawXmlBlock, bool> rawIsParagraph)
+    public static bool MayBeEmpty(IReadOnlyList<Block> blocks) => blocks.All(block => block switch
     {
-        for (int i = blocks.Count - 1; i >= 0; i--)
-        {
-            switch (blocks[i])
-            {
-                case Block block when IsParagraph(block, rawIsParagraph):
-                    return false;
-                case ComponentBlock component:
-                    return MayEndWithTable(blocks.Take(i).Concat(component.Body).ToList(), rawIsParagraph);
-                case ListBlock list:
-                    return MayEndWithTable(blocks.Take(i).Concat(list.Items).ToList(), rawIsParagraph);
-                case ConditionalBlock conditional:
-                    List<List<Block>> branches = conditional.Branches.Select(b => b.Body).Append(conditional.Else ?? []).ToList();
-                    if (branches.Any(b => MayEndWithTable(b, rawIsParagraph)))
-                    {
-                        return true;
-                    }
-
-                    if (conditional.Else is not null && branches.All(b => EndsWithParagraph(b, rawIsParagraph)))
-                    {
-                        return false;
-                    }
-
-                    continue;
-                case LoopBlock loop:
-                    if (MayEndWithTable(loop.Body, rawIsParagraph))
-                    {
-                        return true;
-                    }
-
-                    continue;
-                default:
-                    return true;
-            }
-        }
-
-        return false;
-    }
-
-    /// <summary>Blocks written as one paragraph; whether a raw block is one, only its writer knows (it renders it once).</summary>
-    private static bool IsParagraph(Block block, Func<RawXmlBlock, bool> rawIsParagraph) => block switch
-    {
-        ParagraphBlock or RuleBlock or SpacerBlock or TocBlock or PageBreakBlock => true,
-        RawXmlBlock raw => rawIsParagraph(raw),
+        LoopBlock => true,
+        ConditionalBlock conditional => conditional.Else is not { } otherwise
+            || MayBeEmpty(otherwise)
+            || conditional.Branches.Any(b => MayBeEmpty(b.Body)),
+        ComponentBlock component => MayBeEmpty(component.Body),
+        ListBlock list => MayBeEmpty(list.Items),
         _ => false,
-    };
+    });
+
+    /// <summary>A table, or a raw block that is one (only its writer knows: it renders it once).</summary>
+    private static bool IsTable(Block block, Func<RawXmlBlock, bool> rawIsParagraph) =>
+        block is TableBlock || (block is RawXmlBlock raw && !rawIsParagraph(raw));
 
     /// <summary>Without a writer a raw block may be a table: the conservative answer (used to decide on the style).</summary>
     private static bool MayBeTable(RawXmlBlock raw) => false;
-
-    /// <summary>
-    /// Whether the blocks end with a paragraph whatever Templify keeps: a conditional with an else whose branches all end
-    /// with one does; a loop (it may be empty) or a conditional without an else leaves the blocks before it last.
-    /// </summary>
-    public static bool EndsWithParagraph(IReadOnlyList<Block> blocks, Func<RawXmlBlock, bool> rawIsParagraph)
-    {
-        for (int i = blocks.Count - 1; i >= 0; i--)
-        {
-            switch (blocks[i])
-            {
-                case Block block when IsParagraph(block, rawIsParagraph):
-                    return true;
-                case ComponentBlock component:
-                    return EndsWithParagraph(blocks.Take(i).Concat(component.Body).ToList(), rawIsParagraph);
-                case ListBlock list:
-                    return EndsWithParagraph(blocks.Take(i).Concat(list.Items).ToList(), rawIsParagraph);
-                case ConditionalBlock conditional:
-                    if (!conditional.Branches.All(b => EndsWithParagraph(b.Body, rawIsParagraph)) || (conditional.Else is { } otherwise && !EndsWithParagraph(otherwise, rawIsParagraph)))
-                    {
-                        return false;
-                    }
-
-                    if (conditional.Else is not null)
-                    {
-                        return true;
-                    }
-
-                    continue;
-                case LoopBlock loop:
-                    if (!EndsWithParagraph(loop.Body, rawIsParagraph))
-                    {
-                        return false;
-                    }
-
-                    continue;
-                default:
-                    return false;
-            }
-        }
-
-        return false;
-    }
 
     /// <summary>Whether any spacer is written for these parts: the style sheet then needs the spacer style.</summary>
     public static bool Used(IEnumerable<IReadOnlyList<Block>> parts)
     {
         foreach (IReadOnlyList<Block> part in parts)
         {
-            if (AtPartEnd(part, MayBeTable) || Touches(part))
+            if (Touches(part))
             {
                 return true;
             }

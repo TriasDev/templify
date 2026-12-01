@@ -647,16 +647,13 @@ internal static class DocxWriter
             return elements;
         }
 
-        /// <summary>Writes the blocks of the body, a header or a footer; a part ending with a marker gets a spacer.</summary>
+        /// <summary>
+        /// Writes the blocks of the body, a header or a footer. A part needs no spacer of its own at the end: a table
+        /// that a marker follows already has one after it.
+        /// </summary>
         public List<OpenXmlElement> WritePartBlocks(IReadOnlyList<Block> blocks, Length frame)
         {
-            List<OpenXmlElement> elements = WriteBlocks(blocks, frame);
-            if (Spacers.AtPartEnd(blocks, raw => RawIsParagraph(raw, frame)))
-            {
-                elements.Add(WriteParagraph(Spacers.Paragraph, frame));
-            }
-
-            return elements;
+            return WriteBlocks(blocks, frame);
         }
 
         /// <summary>Writes the blocks of a table cell; it ends with a paragraph also once Templify removed the markers.</summary>

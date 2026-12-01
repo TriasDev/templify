@@ -127,16 +127,13 @@ internal static class OdtWriter
             return elements;
         }
 
-        /// <summary>Writes the blocks of the body, a header or a footer; a part ending with a marker gets a spacer.</summary>
+        /// <summary>
+        /// Writes the blocks of the body, a header or a footer. A part needs no spacer of its own at the end: a table
+        /// that a marker follows already has one after it.
+        /// </summary>
         public List<XElement> WritePartBlocks(IReadOnlyList<Block> blocks, Length frame)
         {
-            List<XElement> elements = WriteBlocks(blocks, frame);
-            if (Spacers.AtPartEnd(blocks, raw => RawIsParagraph(raw, frame)))
-            {
-                elements.Add(WriteParagraph(Spacers.Paragraph, frame));
-            }
-
-            return elements;
+            return WriteBlocks(blocks, frame);
         }
 
         private XElement WriteBlock(Block block, Length frame) => block switch
