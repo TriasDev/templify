@@ -72,8 +72,8 @@ new TemplateProcessor().ProcessTemplate(template.OpenRead(), output, json);
 TemplateCheckResult check = TemplateInspector.Check(upload, new TemplateCheckOptions { Data = DataCatalog.From<InvoiceData>() });
 ```
 
-The output is deterministic: the same definition and options produce the same bytes, so
-`GeneratedTemplate.ContentHash` can serve as a cache key.
+The output is deterministic: the same definition and options produce the same bytes on the same runtime and operating
+system family, so `GeneratedTemplate.ContentHash` can serve as a cache key. Requires TriasDev.Templify 1.11.0 or later.
 
 The [documentation page](https://triasdev.github.io/templify/for-developers/template-builder/) explains the
 concepts, the support matrix and the known limits. The sample

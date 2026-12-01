@@ -10,9 +10,12 @@ the template is allowed to read.
     [Preview status](#preview-status).
 
 ```bash
-dotnet add package TriasDev.Templify.Builder --prerelease
-dotnet add package TriasDev.Templify.Builder.Testing --prerelease   # in your test project
+dotnet add package TriasDev.Templify.Builder
+dotnet add package TriasDev.Templify.Builder.Testing   # in your test project
 ```
+
+The packages are not on nuget.org yet: until the first preview release, reference the projects from source. The builder
+needs TriasDev.Templify 1.11.0 or later.
 
 The complete example on this page is the sample `samples/TriasDev.Templify.Builder.Sample`. It builds an order
 confirmation in German and English, as DOCX and ODT, verifies it, fills it and writes the files:
@@ -74,7 +77,8 @@ GeneratedTemplate template = TemplateBuilder.Build(
 
 `GeneratedTemplate` holds the file (`Content`, `OpenRead()`, `WriteTo`), the `FileExtension` and `MediaType` for a
 download, the data `Contract`, the identity `Stamp` and build `Warnings`. Building is deterministic. The same
-definition and options give the same bytes, so `ContentHash` can serve as a cache key.
+definition and options give the same bytes on the same runtime and operating system family, so `ContentHash` can serve
+as a cache key.
 
 `Compose` does not see the format: one definition produces both. Mistakes in a definition (an undefined style, a
 loop variable used outside its loop, a missing text) fail the build with a `TemplateBuildException`. It lists every
