@@ -126,5 +126,5 @@ checks package validity and the byte-identical JSON round trip for every test de
 **Files:** `docs/for-developers/template-builder.md` (vocabulary: paragraph options, spacer, rule width, style bottom border, padding/border per side, table indent and space before; JSON keys; support matrix; "named styles" rule now with the four layout options), `docs/superpowers/specs/2026-11-25-template-builder-design.md` 2.3 (one amendment line pointing to this design), `src/TriasDev.Templify.Builder/README.md` if it lists the vocabulary, the sample (`samples/…` order confirmation) uses at least `KeepWithNext` and a per-side cell border so `SampleTests` cover them.
 
 - [ ] **Step 1:** update docs and sample; regenerate sample expectations if `SampleTests` compare outputs.
-- [ ] **Step 2:** `$S/check.sh /Users/vaceslavustinov/Documents/work/triasdev/templify-fmt-296` → `ALL CHECKS PASSED`.
+- [ ] **Step 2:** `$S/check.sh <worktree>` → `ALL CHECKS PASSED`.
 - [ ] **Step 3: commit** `docs(builder): formatting options (#296)`.
