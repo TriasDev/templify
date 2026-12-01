@@ -105,14 +105,14 @@ internal sealed partial class LoopScope(string itemName, TemplatePath collection
         if (collection.Scope is null && string.Equals(collection.ToString().Split('.', '[')[0], itemName, StringComparison.Ordinal))
         {
             throw new ArgumentException(
-                $"The loop variable '{itemName}' hides the data path '{collection}' it loops over; choose another name.",
+                $"The loop variable '{itemName}' hides the data path '{collection.Text}' it loops over; choose another name.",
                 nameof(itemName));
         }
 
         if (collection.ToString().Contains('[', StringComparison.Ordinal))
         {
             throw new ArgumentException(
-                $"Templify cannot loop over '{collection}': a loop's collection path has no list index (its loop marker takes letters, digits, '_' and '.' only).",
+                $"Templify cannot loop over '{collection.Text}': a loop's collection path has no list index (its loop marker takes letters, digits, '_' and '.' only).",
                 nameof(collection));
         }
 
@@ -160,7 +160,7 @@ internal sealed partial class LoopScope(string itemName, TemplatePath collection
         {
             context.Error(
                 DiagnosticCodes.LoopVariableOutOfScope,
-                $"'{path}' uses the loop variable '{owner.ItemName}' outside its loop (foreach {owner.ItemName} in {owner.Collection}).");
+                $"'{path.Text}' uses the loop variable '{owner.ItemName}' outside its loop (foreach {owner.ItemName} in {owner.Collection.Text}).");
             return;
         }
 
@@ -168,7 +168,7 @@ internal sealed partial class LoopScope(string itemName, TemplatePath collection
         {
             context.Error(
                 DiagnosticCodes.OuterLoopMetadata,
-                $"'{path}' of the loop over '{path.Scope!.Collection}' is used inside a nested loop; Templify's loop metadata always refers to the innermost loop.");
+                $"'{path.Text}' of the loop over '{path.Scope!.Collection.Text}' is used inside a nested loop; Templify's loop metadata always refers to the innermost loop.");
             return;
         }
 
@@ -180,7 +180,7 @@ internal sealed partial class LoopScope(string itemName, TemplatePath collection
             {
                 context.Error(
                     DiagnosticCodes.RootPathHidden,
-                    $"'{path}' starts at the data's root, but inside the loop over '{hiding.Collection}' the name '{first}' is the loop variable. Rename the loop variable.");
+                    $"'{path.Text}' starts at the data's root, but inside the loop over '{hiding.Collection.Text}' the name '{first}' is the loop variable. Rename the loop variable.");
             }
         }
     }

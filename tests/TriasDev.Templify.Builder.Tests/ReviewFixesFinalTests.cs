@@ -136,3 +136,47 @@ public sealed class OdtTableEdgeTests
 
     private static string OdtText(System.Xml.Linq.XElement element) => string.Concat(element.Descendants().Where(e => e.Name.LocalName == "p").Select(e => e.Value));
 }
+
+/// <summary>A path interpolated into literal text is reported, not printed as its name (API review I2).</summary>
+public sealed class InterpolatedPathTests
+{
+    [Fact]
+    public void InterpolatedPath_InLiteralText_IsTB1002()
+    {
+        TestDefinition definition = new TestDefinition(t =>
+        {
+            TemplatePath number = t.Data["report"]["number"];
+            t.Content(c => c.Paragraph($"Report {number}"));
+        });
+
+        TemplateBuildException exception = Assert.Throws<TemplateBuildException>(
+            () => TemplateBuilder.Build(definition, BuilderHarness.Options(Core.TemplateFormat.Docx)));
+
+        BuildDiagnostic error = Assert.Single(exception.Errors);
+        Assert.Equal("TB1002", error.Code);
+        Assert.Contains("Report {{report.number}}", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void InterpolatedTypedPath_InLiteralText_IsTB1002()
+    {
+        TestDefinition definition = new TestDefinition(t =>
+        {
+            TemplatePath<string> number = t.DataAs<TypedPathTests.OrderData>().Path(o => o.Order.Number);
+            t.Content(c => c.Paragraph(x => x.Text($"Order {number}")));
+        });
+
+        TemplateBuildException exception = Assert.Throws<TemplateBuildException>(
+            () => TemplateBuilder.Build(definition, BuilderHarness.Options(Core.TemplateFormat.Docx)));
+
+        Assert.Equal("TB1002", Assert.Single(exception.Errors).Code);
+    }
+
+    [Fact]
+    public void PathToString_IsStillTheDottedPath()
+    {
+        TemplatePath number = TemplatePath.Root("report")["number"];
+
+        Assert.Equal("report.number", number.ToString());
+    }
+}

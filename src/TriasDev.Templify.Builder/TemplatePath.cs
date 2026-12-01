@@ -15,7 +15,7 @@ namespace TriasDev.Templify.Builder;
 /// Templify's placeholder grammar requires, optionally with one list index from 0 to 999: <c>items[0].name</c>. An invalid segment throws <see cref="ArgumentException"/> where the path is
 /// written, so the stack trace points at the line in the definition.
 /// </remarks>
-public readonly partial struct TemplatePath : IEquatable<TemplatePath>
+public readonly partial struct TemplatePath : IEquatable<TemplatePath>, IFormattable
 {
     private readonly string? _value;
 
@@ -230,6 +230,15 @@ public readonly partial struct TemplatePath : IEquatable<TemplatePath>
     /// <summary>Returns the path as Templify writes it, for example <c>customer.address.city</c>.</summary>
     /// <returns>The dotted path; empty for the root.</returns>
     public override string ToString() => _value ?? string.Empty;
+
+    /// <summary>Gets the dotted path, for messages built by interpolation (where the path itself formats as its placeholder).</summary>
+    internal string Text => ToString();
+
+    /// <summary>
+    /// A path in an interpolated string (<c>$"Report {path}"</c>) is written as its placeholder, <c>{{report.number}}</c>,
+    /// so the literal-text check (TB1002) reports it instead of the document printing the path's name.
+    /// </summary>
+    string IFormattable.ToString(string? format, IFormatProvider? formatProvider) => "{{" + ToString() + "}}";
 
     /// <inheritdoc />
     public bool Equals(TemplatePath other) => string.Equals(_value, other._value, StringComparison.Ordinal);

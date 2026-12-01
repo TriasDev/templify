@@ -229,7 +229,7 @@ public sealed class InlineComposer
             {
                 context.Error(
                     DiagnosticCodes.LiteralOpenBraces,
-                    $"Literal text contains '{{{{', which Templify reads as the start of a placeholder: \"{value}\". Write values with Value(path), not as text.");
+                    $"Literal text contains '{{{{', which Templify reads as the start of a placeholder: \"{value}\". Write values with Value(path), not as text (a path interpolated into a string, $\"…{{path}}\", is written this way too).");
             }
         }
     }

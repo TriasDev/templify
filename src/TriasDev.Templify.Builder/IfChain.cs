@@ -143,14 +143,14 @@ public sealed class SwitchComposer
         {
             _context.Error(
                 DiagnosticCodes.SwitchWithoutDefault,
-                $"The switch on '{value}' has no Default. Add one, so values without a case do not print nothing.");
+                $"The switch on '{value.Text}' has no Default. Add one, so values without a case do not print nothing.");
         }
 
         foreach (IGrouping<string, string> duplicate in _cases.SelectMany(c => c.Values).GroupBy(v => v, StringComparer.Ordinal).Where(g => g.Count() > 1))
         {
             _context.Error(
                 DiagnosticCodes.DuplicateSwitchCase,
-                $"The switch on '{value}' has more than one case for \"{duplicate.Key}\"; only the first would ever apply.");
+                $"The switch on '{value.Text}' has more than one case for \"{duplicate.Key}\"; only the first would ever apply.");
         }
 
         if (_cases.Count == 0)

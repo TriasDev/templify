@@ -59,7 +59,7 @@ public sealed class RawContext
         {
             throw new TemplateBuildException([new BuildDiagnostic(
                 DiagnosticCodes.UndeclaredRawPath,
-                $"The raw block reads '{path}', which is not declared in its Uses; the data contract would miss it.")]);
+                $"The raw block reads '{path.Text}', which is not declared in its Uses; the data contract would miss it.")]);
         }
 
         return TemplateSyntax.Placeholder(path, format);

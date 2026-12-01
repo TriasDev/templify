@@ -12,7 +12,7 @@ namespace TriasDev.Templify.Builder;
 /// <see cref="TemplatePath"/> and <see cref="Condition"/> wherever those are expected.
 /// </summary>
 /// <typeparam name="T">The type of the value at this path.</typeparam>
-public readonly struct TemplatePath<T> : IEquatable<TemplatePath<T>>
+public readonly struct TemplatePath<T> : IEquatable<TemplatePath<T>>, IFormattable
 {
     private readonly JsonNamingPolicy? _naming;
 
@@ -164,6 +164,9 @@ public readonly struct TemplatePath<T> : IEquatable<TemplatePath<T>>
     /// <summary>Returns the path as Templify writes it.</summary>
     /// <returns>The dotted path.</returns>
     public override string ToString() => Untyped.ToString();
+
+    /// <summary>In an interpolated string the path is its placeholder, so the literal-text check (TB1002) reports it.</summary>
+    string IFormattable.ToString(string? format, IFormatProvider? formatProvider) => ((IFormattable)Untyped).ToString(format, formatProvider);
 }
 
 /// <summary>A collection in the data, typed by its items, for <c>ForEach</c>.</summary>
