@@ -528,6 +528,10 @@ else
 }
 ```
 
+Export the definitions a host stores with `TemplateJsonExportOptions.TextLanguages`, so their `[[key]]` texts are in
+the JSON and an agent can read and change them; without, the texts come from the host's catalogue and the agent only
+sees the keys.
+
 A patch that cannot be applied (malformed, a missing path, a failed `test` operation, a `move` into its own child)
 changes nothing and reports TB9207 at the operation (`/1` is the second). The description and the schema are generated
 from one vocabulary that a test compares with the reader, so they always describe what the import accepts.
