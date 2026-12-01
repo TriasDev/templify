@@ -82,6 +82,35 @@ public sealed class ReviewFixes294Tests
 
     [Theory]
     [MemberData(nameof(Formats))]
+    public void RemovedNestedFieldInACondition_IsFound_Since299(TemplateFormat format)
+    {
+        // Until core #299 the engine's validation checked only the first segment of a loop item's path, and the trial
+        // fill does not report condition variables: this was a documented limit of the check.
+        GeneratedTemplate copy = Build((order, c) => c.ForEach(order["lines"], "line", (line, b) => b.If(line["product"]["removed"], x => x.Paragraph("x"))), format);
+
+        TemplateCheckResult result = Check(copy);
+
+        Assert.Contains(result.Problems, p => p.DataPath == "line.product.removed");
+        Assert.NotEqual(TemplateCheckStatus.Ok, result.Status);
+    }
+
+    [Theory]
+    [MemberData(nameof(Formats))]
+    public void RemovedNestedFieldInAnUntakenBranch_IsFound_Since299(TemplateFormat format)
+    {
+        // The witness's values are the text "x", so the branch is not taken in the trial fill; validation checks it.
+        GeneratedTemplate copy = Build(
+            (order, c) => c.If(order["number"].Eq("never"), b => b.ForEach(order["lines"], "line", (line, x) => x.Paragraph(line["product"]["removed"]))),
+            format);
+
+        TemplateCheckResult result = Check(copy);
+
+        Assert.Equal(TemplateCheckStatus.Broken, result.Status);
+        Assert.Contains("line.product.removed", Unknown(result));
+    }
+
+    [Theory]
+    [MemberData(nameof(Formats))]
     public void C1_ExistingNestedFieldOfALoopItem_IsOk(TemplateFormat format)
     {
         GeneratedTemplate copy = Build(
