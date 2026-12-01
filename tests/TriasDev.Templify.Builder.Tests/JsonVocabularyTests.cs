@@ -69,26 +69,66 @@ public sealed class JsonVocabularyTests
         JsonNode Wrap(string json) => JsonNode.Parse(json.Replace("@", value.ToJsonString(), StringComparison.Ordinal))!;
         switch (construct.Name)
         {
-            case "properties": root["properties"] = value; break;
-            case "theme": root["theme"] = value; break;
-            case "font": styles["defaults"] = Wrap("""{ "font": @ }"""); break;
-            case "styles": root["styles"] = value; break;
-            case "defaults": styles["defaults"] = value; break;
-            case "paragraphStyle": styles["paragraph"]!["Placed"] = value; break;
-            case "characterStyle": styles["character"]!["Placed"] = value; break;
-            case "tableStyle": styles["table"]!["Placed"] = value; break;
-            case "boxStyle": styles["box"]!["Placed"] = value; break;
-            case "listStyle": styles["list"]!["Placed"] = value; break;
-            case "listLevel": styles["list"]!["Placed"] = Wrap("""{ "levels": [ @ ] }"""); break;
-            case "edges": styles["table"]!["Placed"] = Wrap("""{ "outerBorder": @ }"""); break;
-            case "page": root["page"] = value; break;
-            case "pageSize": root["page"] = Wrap("""{ "size": @ }"""); break;
-            case "firstPage": root["page"] = Wrap("""{ "firstPage": @ }"""); break;
-            case "branch": content.Add(Wrap("""{ "if": "flag", "then": [ "x" ], "elseIf": [ @ ] }""")); break;
-            case "ruleLine": content.Add(Wrap("""{ "rule": @ }""")); break;
-            case "tocOptions": content.Add(Wrap("""{ "toc": @ }""")); break;
-            case "rawXml": content.Add(Wrap("""{ "raw": @ }""")); break;
-            case "rawCondition": content.Add(Wrap("""{ "if": @, "then": [ "x" ] }""")); break;
+            case "properties":
+                root["properties"] = value;
+                break;
+            case "theme":
+                root["theme"] = value;
+                break;
+            case "font":
+                styles["defaults"] = Wrap("""{ "font": @ }""");
+                break;
+            case "styles":
+                root["styles"] = value;
+                break;
+            case "defaults":
+                styles["defaults"] = value;
+                break;
+            case "paragraphStyle":
+                styles["paragraph"]!["Placed"] = value;
+                break;
+            case "characterStyle":
+                styles["character"]!["Placed"] = value;
+                break;
+            case "tableStyle":
+                styles["table"]!["Placed"] = value;
+                break;
+            case "boxStyle":
+                styles["box"]!["Placed"] = value;
+                break;
+            case "listStyle":
+                styles["list"]!["Placed"] = value;
+                break;
+            case "listLevel":
+                styles["list"]!["Placed"] = Wrap("""{ "levels": [ @ ] }""");
+                break;
+            case "edges":
+                styles["table"]!["Placed"] = Wrap("""{ "outerBorder": @ }""");
+                break;
+            case "page":
+                root["page"] = value;
+                break;
+            case "pageSize":
+                root["page"] = Wrap("""{ "size": @ }""");
+                break;
+            case "firstPage":
+                root["page"] = Wrap("""{ "firstPage": @ }""");
+                break;
+            case "branch":
+                content.Add(Wrap("""{ "if": "flag", "then": [ "x" ], "elseIf": [ @ ] }"""));
+                break;
+            case "ruleLine":
+                content.Add(Wrap("""{ "rule": @ }"""));
+                break;
+            case "tocOptions":
+                content.Add(Wrap("""{ "toc": @ }"""));
+                break;
+            case "rawXml":
+                content.Add(Wrap("""{ "raw": @ }"""));
+                break;
+            case "rawCondition":
+                content.Add(Wrap("""{ "if": @, "then": [ "x" ] }"""));
+                break;
             default:
                 content.Add(construct.Group switch
                 {
