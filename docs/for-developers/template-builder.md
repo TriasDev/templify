@@ -604,11 +604,10 @@ Known behaviour of the applications:
 - **Condition variables are read from a message.** The check of stored templates reads the variable of a missing-condition-variable
   warning from its message text until the engine exposes it
   ([#275](https://github.com/TriasDev/templify/issues/275)).
-- **What the check of stored templates cannot see.** The engine's validation checks every branch, but inside a loop
-  only the first segment of an item's path; the trial fill checks whole paths, but only in the branches data of the
-  catalogue's shape takes (its values are the text `x`, so `{{#if order.status = "paid"}}` is false). So a removed
-  field deeper than the item itself (`{{line.product.name}}`) is found in values of taken branches, not in conditions
-  and not in untaken branches, and a loop over a value is found only in a taken branch.
+- **What the check of stored templates cannot see.** The engine's validation checks every branch and, since Templify
+  #299, the whole path of a loop item (`{{line.product.name}}`), in values and conditions. Only a loop over a value
+  instead of a collection is found by the trial fill alone, so only in the branches data of the catalogue's shape takes
+  (its values are the text `x`, so `{{#if order.status = "paid"}}` is false).
 - **No location for unknown value paths.** `Check` names the path of a TB9301 problem but not its place in the
   document; the engine does not report locations of missing variables yet.
 - **Implicit names inside loops.** Inside a loop the engine also resolves names on the current item, so a root path
