@@ -496,6 +496,42 @@ A host replaces values on import (`TemplateJsonImportOptions.Theme`, for example
 customer's JSON keeps working when the brand changes. A colour token takes a colour (anything else is TB9200); a token the
 definition does not have is not used, and the build warns (TB9205), so one palette can serve many definitions.
 
+### Agent API
+
+A host lets an agent (its own chat, or a customer's agent through the host's MCP server) change a customer's
+definition. Templify provides the functions behind such tools; storage, authentication, chat, the MCP server and PDF
+conversion stay with the host.
+
+| Host tool | Function | What it gives |
+|---|---|---|
+| describe | `TemplateJson.Describe(new TemplateJsonDescribeOptions { Components = …, Data = … })` | every JSON construct with where it is written, its keys and an example; the value forms; the host's components with their parameters; the data paths |
+| schema | `TemplateJson.Schema(components)` | JSON Schema (draft 2020-12) of the format, for editors and agents that validate on their side |
+| outline | `TemplateJson.Outline(json)` | every block, row, cell, list item and elseIf branch with its JSON pointer, kind, a short label and depth |
+| read | `TemplateJson.Read(json, "/content/3/blocks/1")` | one part by JSON pointer |
+| patch | `TemplateJson.Patch(json, patch, importOptions, buildOptions)` | applies a JSON Patch (RFC 6902) all or nothing and checks the result like `TemplateInspector.CheckDefinition`; save `Json` when `Check.Status` is Ok |
+| preview | `TemplateJson.Preview(json, importOptions, buildOptions, dataJson)` | the filled DOCX/ODT and its text; convert the document to PDF on the host |
+
+```csharp
+TemplatePatchResult result = TemplateJson.Patch(stored, patchFromAgent, new TemplateJsonImportOptions
+{
+    Data = DataCatalog.From<OrderData>(),
+    Components = components,
+    Assets = assets,
+}, buildOptions);
+if (result.Applied && result.Check.Status == TemplateCheckStatus.Ok)
+{
+    Save(customer, result.Json);
+}
+else
+{
+    return result.Check.Problems;   // codes, messages and JSON pointers for the agent's next attempt
+}
+```
+
+A patch that cannot be applied (malformed, a missing path, a failed `test` operation, a `move` into its own child)
+changes nothing and reports TB9207 at the operation (`/1` is the second). The description and the schema are generated
+from one vocabulary that a test compares with the reader, so they always describe what the import accepts.
+
 ## Testing your definitions
 
 The builder generates templates at runtime, so a definition is verified in your CI. Use the test kit
