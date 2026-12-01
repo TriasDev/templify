@@ -539,8 +539,9 @@ Known behaviour of the applications:
   Stirling-PDF) build it from DOCX and ODT; a plain `soffice --convert-to pdf` does not. The build reports warning
   TB9001. Entry styles (`toc.Level(level, style)`) become Word's "toc 1" … "toc 9" in DOCX, based on the chosen style
   (LibreOffice reads them as "Contents N"), and the entry templates' styles in ODT; both lay out alike. DOCX has one entry
-  style per level for the whole document, so two tables of contents must agree (TB8003); an entry style must not be a
-  heading (TB8002).
+  style per level for the whole document: two tables of contents must agree (TB8003), a table of contents that sets
+  none uses the others' in both formats, and a user style must not take the id `TOCn` or the name "toc n" of a styled
+  level (TB2001, TB2002). An entry style must not be a heading (TB8002).
 - **Word's built-in style names.** LibreOffice maps a DOCX style named like a Word built-in (`Body Text`,
   `Heading 1`) to its own style when it opens the file. Choose your own display names ("Body Copy").
 - **Embedded fonts.** LibreOffice uses embedded fonts from DOCX and ODT, also when converting to PDF. Word uses
