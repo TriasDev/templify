@@ -147,7 +147,10 @@ c.Switch(order["status"], s =>
 
 A path alone tests truthiness. `!`, `&` and `|` combine conditions. Comparisons are `Eq`, `NotEq`, `Gt`, `Ge`, `Lt`,
 `Le`, `In`, `Contains`, `StartsWith` and `EndsWith`, and the existence tests are `Exists`, `IsEmpty` and
-`IsNotEmpty`. Inside a paragraph, `x.If(…)` writes an inline conditional, and `x.Expression(condition, format)` an
+`IsNotEmpty`. The comparisons and the three text operators also take another path, so two values from the data
+compare directly: `entry["ownerId"].Eq(owner["id"])` is written `entry.ownerId = owner.id`, and both paths go into the
+data contract. Templify reads an operand that does not resolve as its own text, so the contract is what keeps such a
+comparison meaningful. Inside a paragraph, `x.If(…)` writes an inline conditional, and `x.Expression(condition, format)` an
 inline expression such as `{{(order.isExpress and order.total > 1000):yesno}}`.
 
 ### Loops
@@ -420,7 +423,9 @@ the text as Templify placeholders, and conditions are strings in Templify's cond
 | Component | `{"component": "address", "params": {"address": "order.customer.address"}}`; a component without parameters is `{"component": "terms"}` |
 
 Every conditional has `then`, `elseIf` (a list of `{"if": …, "then": …}`) and `else`, in blocks, rows, list items and
-inline. A loop is `{"forEach": "order.checks", "as": "check", "body": […]}` (rows: `"rows"`, list items: `"items"`). There
+inline. In a condition, a literal is quoted (`status = "paid"`); a path on the right of an operator has a dot or an
+index (`entry.ownerId = owner.id`) or is loop metadata (`@index`), and a top-level value is written in brackets (`total > [limit]`). A plain word there
+(`status = paid`) is an error, since it is almost always a missing quote. A loop is `{"forEach": "order.checks", "as": "check", "body": […]}` (rows: `"rows"`, list items: `"items"`). There
 is no `{{#if}}` inside strings. An expression whose condition is raw has no text form and is written as
 `{"expression": {"raw": …, "uses": […]}, "format": …}`.
 
