@@ -934,13 +934,24 @@ internal static class DocxWriter
             Paragraph paragraph = new Paragraph();
             bool rightTab = block.Inlines.OfType<RightTabInline>().Any();
             ParagraphStyleKey? paragraphStyle = block.Style ?? (block.List is { } listItem ? model.Styles.Find(listItem.Style)?.ItemStyle : null);
-            if (paragraphStyle != null || rightTab || block.List != null)
+            ParagraphOverrides? options = block.Options;
+            if (paragraphStyle != null || rightTab || block.List != null || options != null)
             {
-                // CT_PPrBase order: pStyle, …, numPr, …, tabs.
+                // CT_PPrBase order: pStyle, keepNext, keepLines, …, numPr, …, tabs, …, spacing.
                 ParagraphProperties properties = new ParagraphProperties();
                 if (paragraphStyle is { } style)
                 {
                     properties.Append(new ParagraphStyleId { Val = style.Id });
+                }
+
+                if (options?.KeepWithNext is { } keepNext)
+                {
+                    properties.Append(new KeepNext { Val = keepNext ? null : false });
+                }
+
+                if (options?.KeepLinesTogether is { } keepLines)
+                {
+                    properties.Append(new KeepLines { Val = keepLines ? null : false });
                 }
 
                 if (block.List is { } item && numbering.TryGetValue(item.Style, out int numId))
@@ -952,6 +963,23 @@ internal static class DocxWriter
                 {
                     // Word measures tab stops from the text frame's start, whatever the indent.
                     properties.Append(new Tabs(new TabStop { Val = TabStopValues.Right, Position = frame.Twips }));
+                }
+
+                if (options is { SpaceBefore: not null } or { SpaceAfter: not null })
+                {
+                    // Only the attributes set: Word takes the others from the style.
+                    SpacingBetweenLines spacing = new SpacingBetweenLines();
+                    if (options.SpaceBefore is { } before)
+                    {
+                        spacing.Before = before.Twips.ToString(CultureInfo.InvariantCulture);
+                    }
+
+                    if (options.SpaceAfter is { } after)
+                    {
+                        spacing.After = after.Twips.ToString(CultureInfo.InvariantCulture);
+                    }
+
+                    properties.Append(spacing);
                 }
 
                 paragraph.Append(properties);

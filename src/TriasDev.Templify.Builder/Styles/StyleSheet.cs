@@ -148,18 +148,26 @@ public sealed class StyleSheet
     internal CharacterStyleDefinition? Find(CharacterStyleKey key) => CharacterStyles.FirstOrDefault(s => s.Key == key);
 
     /// <summary>The start indent of a paragraph style, through its <c>BasedOn</c> chain; zero when none is set.</summary>
-    internal Length IndentStartOf(ParagraphStyleKey? key)
+    internal Length IndentStartOf(ParagraphStyleKey? key) => Inherited(key, p => p.IndentStart) ?? Length.Zero;
+
+    /// <summary>The space before of a paragraph style, through its <c>BasedOn</c> chain; zero when none is set.</summary>
+    internal Length SpaceBeforeOf(ParagraphStyleKey? key) => Inherited(key, p => p.SpaceBefore) ?? Length.Zero;
+
+    /// <summary>The space after of a paragraph style, through its <c>BasedOn</c> chain; zero when none is set.</summary>
+    internal Length SpaceAfterOf(ParagraphStyleKey? key) => Inherited(key, p => p.SpaceAfter) ?? Length.Zero;
+
+    private Length? Inherited(ParagraphStyleKey? key, Func<ParagraphProperties, Length?> property)
     {
         HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
         for (ParagraphStyleDefinition? style = key is null ? null : Find(key); style != null && seen.Add(style.Key.Id); style = style.BasedOn is { } b ? Find(b) : null)
         {
-            if (style.Paragraph.IndentStart is { } indent)
+            if (property(style.Paragraph) is { } value)
             {
-                return indent;
+                return value;
             }
         }
 
-        return Length.Zero;
+        return null;
     }
 
     /// <summary>

@@ -741,3 +741,11 @@ static TriasDev.Templify.Builder.TemplateCheckProblem.operator !=(TriasDev.Templ
 static TriasDev.Templify.Builder.TemplateCheckProblem.operator ==(TriasDev.Templify.Builder.TemplateCheckProblem? left, TriasDev.Templify.Builder.TemplateCheckProblem? right) -> bool
 static TriasDev.Templify.Builder.TemplateInspector.Check(System.IO.Stream! template, TriasDev.Templify.Builder.TemplateCheckOptions! options) -> TriasDev.Templify.Builder.TemplateCheckResult!
 static TriasDev.Templify.Builder.TemplateInspector.CheckDefinition(string! json, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null, TriasDev.Templify.Builder.TemplateIdentity? expected = null) -> TriasDev.Templify.Builder.TemplateCheckResult!
+TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, System.Action<TriasDev.Templify.Builder.InlineComposer!>! content, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
+TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, TriasDev.Templify.Builder.TemplatePath value, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
+TriasDev.Templify.Builder.BlockComposer.Paragraph(TriasDev.Templify.Builder.ParagraphStyleKey? style, string! text, System.Action<TriasDev.Templify.Builder.ParagraphOptions!>! options) -> TriasDev.Templify.Builder.BlockComposer!
+TriasDev.Templify.Builder.ParagraphOptions
+TriasDev.Templify.Builder.ParagraphOptions.KeepLinesTogether(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
+TriasDev.Templify.Builder.ParagraphOptions.KeepWithNext(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
+TriasDev.Templify.Builder.ParagraphOptions.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
+TriasDev.Templify.Builder.ParagraphOptions.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!

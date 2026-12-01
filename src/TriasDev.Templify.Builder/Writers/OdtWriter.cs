@@ -95,7 +95,7 @@ internal static class OdtWriter
     {
         private int _images;
 
-        private readonly Dictionary<(string Parent, int Position), string> _tabStyles = new Dictionary<(string, int), string>();
+        private readonly Dictionary<string, string> _paragraphStyles = new Dictionary<string, string>(StringComparer.Ordinal);
         private bool _pageBreakStyle;
 
         public List<XElement> AutomaticStyles { get; } = new List<XElement>();
@@ -185,30 +185,55 @@ internal static class OdtWriter
         }
 
         /// <summary>
-        /// An automatic paragraph style with a right tab stop at the end of the frame. ODF measures tab stops from
-        /// the paragraph's indent, so the style's start indent is subtracted.
+        /// An automatic paragraph style on top of a named one: a right tab stop at the end of the frame and the
+        /// paragraph's own options. ODF measures tab stops from the paragraph's indent, so the style's start indent is
+        /// subtracted. LibreOffice reads the top and bottom margin as one item, so when either is set both are written,
+        /// the other resolved through the style chain. Equal combinations share one style.
         /// </summary>
-        private string RightTabStyle(ParagraphStyleKey? parent, Length frame)
+        private string AutomaticParagraphStyle(ParagraphStyleKey? parent, Length? rightTabFrame, ParagraphOverrides? options)
         {
             string parentName = parent?.Id ?? StandardStyleName;
-            int position = (frame - model.Styles.IndentStartOf(parent)).Millipoints;
-            if (!_tabStyles.TryGetValue((parentName, position), out string? name))
+            XElement properties = new XElement(_style + "paragraph-properties");
+            if (options is { SpaceBefore: not null } or { SpaceAfter: not null })
             {
-                name = prefix + "Tab" + (_tabStyles.Count + 1).ToString(CultureInfo.InvariantCulture);
-                _tabStyles[(parentName, position)] = name;
+                properties.Add(
+                    new XAttribute(_fo + "margin-top", (options.SpaceBefore ?? model.Styles.SpaceBeforeOf(parent)).ToString()),
+                    new XAttribute(_fo + "margin-bottom", (options.SpaceAfter ?? model.Styles.SpaceAfterOf(parent)).ToString()));
+            }
+
+            if (options?.KeepLinesTogether is { } keepLines)
+            {
+                properties.Add(new XAttribute(_fo + "keep-together", keepLines ? "always" : "auto"));
+            }
+
+            if (options?.KeepWithNext is { } keepNext)
+            {
+                properties.Add(new XAttribute(_fo + "keep-with-next", keepNext ? "always" : "auto"));
+            }
+
+            if (rightTabFrame is { } frame)
+            {
+                properties.Add(new XElement(
+                    _style + "tab-stops",
+                    new XElement(
+                        _style + "tab-stop",
+                        new XAttribute(_style + "position", (frame - model.Styles.IndentStartOf(parent)).ToString()),
+                        new XAttribute(_style + "type", "right"))));
+            }
+
+            string signature = parentName + "|" + properties.ToString(SaveOptions.DisableFormatting);
+            if (!_paragraphStyles.TryGetValue(signature, out string? name))
+            {
+                // Tab-only styles keep their earlier names (Tab1, Tab2, …), so templates without options are unchanged.
+                string kind = prefix + (options is null ? "Tab" : "Para");
+                name = kind + (_paragraphStyles.Values.Count(v => v.StartsWith(kind, StringComparison.Ordinal)) + 1).ToString(CultureInfo.InvariantCulture);
+                _paragraphStyles[signature] = name;
                 AutomaticStyles.Add(new XElement(
                     _style + "style",
                     new XAttribute(_style + "name", name),
                     new XAttribute(_style + "family", "paragraph"),
                     new XAttribute(_style + "parent-style-name", parentName),
-                    new XElement(
-                        _style + "paragraph-properties",
-                        new XElement(
-                            _style + "tab-stops",
-                            new XElement(
-                                _style + "tab-stop",
-                                new XAttribute(_style + "position", (frame - model.Styles.IndentStartOf(parent)).ToString()),
-                                new XAttribute(_style + "type", "right"))))));
+                    properties));
             }
 
             return name;
@@ -653,7 +678,10 @@ internal static class OdtWriter
         {
             ParagraphStyleKey? paragraphStyle = block.Style ?? (block.List is { } listItem ? model.Styles.Find(listItem.Style)?.ItemStyle : null);
             int? outlineLevel = paragraphStyle is { } key ? model.Styles.OutlineLevelOf(key) : null;
-            string styleName = block.Inlines.OfType<RightTabInline>().Any() ? RightTabStyle(paragraphStyle, frame) : paragraphStyle?.Id ?? StandardStyleName;
+            bool rightTab = block.Inlines.OfType<RightTabInline>().Any();
+            string styleName = rightTab || block.Options != null
+                ? AutomaticParagraphStyle(paragraphStyle, rightTab ? frame : null, block.Options)
+                : paragraphStyle?.Id ?? StandardStyleName;
             XAttribute styleAttribute = new XAttribute(_text + "style-name", styleName);
             XElement paragraph = outlineLevel is int level
                 ? new XElement(_text + "h", styleAttribute, new XAttribute(_text + "outline-level", level))

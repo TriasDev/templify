@@ -534,6 +534,14 @@ internal sealed class ModelJsonWriter
                 StringIf("style", Equals(paragraph.Style, _inherited) ? null : paragraph.Style?.Id);
                 _json.WritePropertyName("paragraph");
                 InlineContent(paragraph.Inlines);
+                if (paragraph.Options is { } options)
+                {
+                    LengthIf("spaceBefore", options.SpaceBefore);
+                    LengthIf("spaceAfter", options.SpaceAfter);
+                    BoolIf("keepWithNext", options.KeepWithNext);
+                    BoolIf("keepLinesTogether", options.KeepLinesTogether);
+                }
+
                 _json.WriteEndObject();
                 break;
 
@@ -661,7 +669,7 @@ internal sealed class ModelJsonWriter
     private bool IsPlainParagraph(ParagraphBlock paragraph, out string? text)
     {
         text = null;
-        return paragraph.List is null && Equals(paragraph.Style, _inherited) && IsSingleString(paragraph.Inlines, out text);
+        return paragraph.List is null && paragraph.Options is null && Equals(paragraph.Style, _inherited) && IsSingleString(paragraph.Inlines, out text);
     }
 
     private void Inheriting(ParagraphStyleKey? inherited, Action write)
@@ -868,7 +876,7 @@ internal sealed class ModelJsonWriter
     {
         bool hasOptions = cell.Span != 1 || cell.Background != null || cell.VerticalAlignment != null;
         string? text = null;
-        ParagraphBlock? single = cell.Content is [ParagraphBlock { List: null } only] && IsSingleString(only.Inlines, out text) ? only : null;
+        ParagraphBlock? single = cell.Content is [ParagraphBlock { List: null, Options: null } only] && IsSingleString(only.Inlines, out text) ? only : null;
         bool ownStyle = single is not null && !Equals(single.Style, _inherited) && single.Style is not null;
         if (!hasOptions && single is not null && !ownStyle)
         {

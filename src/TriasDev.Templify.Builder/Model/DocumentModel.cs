@@ -48,7 +48,14 @@ internal abstract record Block;
 /// <param name="Inlines">The paragraph content, in order.</param>
 /// <param name="Style">The paragraph style; null for the format's default paragraph style (or the list's item style).</param>
 /// <param name="List">For a list item: its list style and level.</param>
-internal sealed record ParagraphBlock(IReadOnlyList<Inline> Inlines, ParagraphStyleKey? Style = null, ListItemInfo? List = null) : Block;
+/// <param name="Options">The paragraph's own layout options on top of its style; null for none.</param>
+internal sealed record ParagraphBlock(IReadOnlyList<Inline> Inlines, ParagraphStyleKey? Style = null, ListItemInfo? List = null, ParagraphOverrides? Options = null) : Block;
+
+/// <summary>Layout options set on one paragraph (<see cref="ParagraphOptions"/>); null members are the style's.</summary>
+internal sealed record ParagraphOverrides(Length? SpaceBefore, Length? SpaceAfter, bool? KeepWithNext, bool? KeepLinesTogether)
+{
+    public bool IsEmpty => SpaceBefore is null && SpaceAfter is null && KeepWithNext is null && KeepLinesTogether is null;
+}
 
 /// <summary>A paragraph's place in a bullet list.</summary>
 internal sealed record ListItemInfo(ListStyleKey Style, int Level);

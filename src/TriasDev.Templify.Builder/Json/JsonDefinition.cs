@@ -399,8 +399,8 @@ internal sealed class JsonComposition
 
         if (block.TryGetProperty("paragraph", out JsonElement paragraph))
         {
-            Keys(block, at, "style", "paragraph");
-            Paragraph(c, String(block, "style", at), paragraph, at + "/paragraph");
+            Keys(block, at, "style", "paragraph", "spaceBefore", "spaceAfter", "keepWithNext", "keepLinesTogether");
+            Paragraph(c, String(block, "style", at), paragraph, at + "/paragraph", LayoutOptions(block, at));
         }
         else if (block.TryGetProperty("pageBreak", out _))
         {
@@ -500,8 +500,29 @@ internal sealed class JsonComposition
         }
     }
 
+    /// <summary>The layout options next to a paragraph's content; null when none is given.</summary>
+    private Action<ParagraphOptions>? LayoutOptions(JsonElement block, string at)
+    {
+        Length? spaceBefore = Length(block, "spaceBefore", at);
+        Length? spaceAfter = Length(block, "spaceAfter", at);
+        bool? keepWithNext = Bool(block, "keepWithNext", at);
+        bool? keepLinesTogether = Bool(block, "keepLinesTogether", at);
+        if (spaceBefore is null && spaceAfter is null && keepWithNext is null && keepLinesTogether is null)
+        {
+            return null;
+        }
+
+        return p =>
+        {
+            Apply(spaceBefore, v => p.SpaceBefore(v));
+            Apply(spaceAfter, v => p.SpaceAfter(v));
+            Apply(keepWithNext, v => p.KeepWithNext(v));
+            Apply(keepLinesTogether, v => p.KeepLinesTogether(v));
+        };
+    }
+
     /// <summary>A paragraph: its content is a string (text with placeholders) or a list of inlines.</summary>
-    private void Paragraph(BlockComposer c, string? styleId, JsonElement content, string at)
+    private void Paragraph(BlockComposer c, string? styleId, JsonElement content, string at, Action<ParagraphOptions>? options = null)
     {
         if (content.ValueKind is not (JsonValueKind.String or JsonValueKind.Array))
         {
@@ -509,6 +530,20 @@ internal sealed class JsonComposition
         }
 
         ParagraphStyleKey? style = styleId is { } id ? ParagraphStyle(id) : null;
+        if (options is not null)
+        {
+            if (IsPlainText(content))
+            {
+                c.Paragraph(style, content.GetString()!, options);
+            }
+            else
+            {
+                c.Paragraph(style, x => Inlines(x, content, at), options);
+            }
+
+            return;
+        }
+
         if (IsPlainText(content))
         {
             if (style is null)

@@ -77,6 +77,42 @@ public class BlockComposer
         return this;
     }
 
+    /// <summary>Adds a paragraph with literal text and its own layout options.</summary>
+    /// <param name="style">The paragraph style, or null for the inherited one.</param>
+    /// <param name="text">The text. Tabs and line breaks become the format's tab and line break.</param>
+    /// <param name="options">The layout options: space before and after, keep with next, keep lines together.</param>
+    /// <returns>This composer.</returns>
+    public BlockComposer Paragraph(ParagraphStyleKey? style, string text, Action<ParagraphOptions> options)
+    {
+        ParagraphOverrides? overrides = ParagraphOptions.Compose(options);
+        AddText(style, text, overrides);
+        return this;
+    }
+
+    /// <summary>Adds a paragraph that holds one value from the data, with its own layout options.</summary>
+    /// <param name="style">The paragraph style, or null for the inherited one.</param>
+    /// <param name="value">The data path of the value.</param>
+    /// <param name="options">The layout options: space before and after, keep with next, keep lines together.</param>
+    /// <returns>This composer.</returns>
+    public BlockComposer Paragraph(ParagraphStyleKey? style, TemplatePath value, Action<ParagraphOptions> options)
+    {
+        ParagraphOverrides? overrides = ParagraphOptions.Compose(options);
+        AddValue(style, value, overrides);
+        return this;
+    }
+
+    /// <summary>Adds a paragraph with mixed content and its own layout options.</summary>
+    /// <param name="style">The paragraph style, or null for the inherited one.</param>
+    /// <param name="content">Describes the paragraph's content.</param>
+    /// <param name="options">The layout options: space before and after, keep with next, keep lines together.</param>
+    /// <returns>This composer.</returns>
+    public BlockComposer Paragraph(ParagraphStyleKey? style, Action<InlineComposer> content, Action<ParagraphOptions> options)
+    {
+        ParagraphOverrides? overrides = ParagraphOptions.Compose(options);
+        AddComposed(style, content, overrides);
+        return this;
+    }
+
     /// <summary>Adds a paragraph holding one image at its natural size.</summary>
     /// <param name="image">The image.</param>
     /// <param name="altText">The text that describes the image; required.</param>
@@ -384,30 +420,30 @@ public class BlockComposer
 
     internal void Close() => _isOpen = false;
 
-    private BlockComposer AddText(ParagraphStyleKey? style, string text)
+    private BlockComposer AddText(ParagraphStyleKey? style, string text, ParagraphOverrides? options = null)
     {
         ArgumentNullException.ThrowIfNull(text);
         EnsureOpen();
         List<Inline> inlines = InlineComposer.TextInlines(text, null);
         InlineComposer.CheckLiteralText(_context, inlines);
-        _blocks.Add(new ParagraphBlock(inlines, style));
+        _blocks.Add(new ParagraphBlock(inlines, style, Options: options));
         return this;
     }
 
-    private BlockComposer AddValue(ParagraphStyleKey? style, TemplatePath value)
+    private BlockComposer AddValue(ParagraphStyleKey? style, TemplatePath value, ParagraphOverrides? options = null)
     {
         EnsureOpen();
-        _blocks.Add(new ParagraphBlock(new Inline[] { InlineComposer.CreateValue(_context, _scope, value) }, style));
+        _blocks.Add(new ParagraphBlock(new Inline[] { InlineComposer.CreateValue(_context, _scope, value) }, style, Options: options));
         return this;
     }
 
-    private BlockComposer AddComposed(ParagraphStyleKey? style, Action<InlineComposer> content)
+    private BlockComposer AddComposed(ParagraphStyleKey? style, Action<InlineComposer> content, ParagraphOverrides? options = null)
     {
         ArgumentNullException.ThrowIfNull(content);
         EnsureOpen();
         InlineComposer composer = new InlineComposer(_context, _scope);
         content(composer);
-        _blocks.Add(new ParagraphBlock(composer.Close(), style));
+        _blocks.Add(new ParagraphBlock(composer.Close(), style, Options: options));
         return this;
     }
 
