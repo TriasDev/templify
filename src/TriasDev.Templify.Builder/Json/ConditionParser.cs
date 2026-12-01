@@ -14,7 +14,8 @@ namespace TriasDev.Templify.Builder.Json;
 /// Grammar (loosest first): <c>or</c>, <c>and</c>, <c>not</c>, then a path with an optional comparison
 /// (<c>= != &gt; &gt;= &lt; &lt;=</c>, <c>in (…)</c>, <c>contains</c>, <c>startswith</c>, <c>endswith</c>) or postfix
 /// (<c>exists</c>, <c>is empty</c>, <c>is not empty</c>), or a parenthesised condition. Literals are double-quoted
-/// strings (<c>\"</c> and <c>\\</c> escapes) or invariant numbers; a bare word is never a literal.
+/// strings (<c>\"</c> and <c>\\</c> escapes) or invariant numbers; a bare word is never a literal: after a comparison or
+/// string operator a word with a dot or an index, or an escaped word (<c>[limit]</c>), is a path (<c>a.id = b.id</c>, #297).
 /// </remarks>
 internal static class ConditionParser
 {
@@ -245,13 +246,13 @@ internal static class ConditionParser
                     return In(path);
                 case "contains":
                     _position++;
-                    return path.Contains(StringLiteral(next.Text));
+                    return OtherPath() is { } containsPath ? path.Contains(containsPath) : path.Contains(StringLiteral(next.Text));
                 case "startswith":
                     _position++;
-                    return path.StartsWith(StringLiteral(next.Text));
+                    return OtherPath() is { } prefixPath ? path.StartsWith(prefixPath) : path.StartsWith(StringLiteral(next.Text));
                 case "endswith":
                     _position++;
-                    return path.EndsWith(StringLiteral(next.Text));
+                    return OtherPath() is { } suffixPath ? path.EndsWith(suffixPath) : path.EndsWith(StringLiteral(next.Text));
                 case "exists":
                     _position++;
                     return path.Exists;
@@ -273,6 +274,19 @@ internal static class ConditionParser
 
         private Condition Comparison(TemplatePath path, Token op)
         {
+            if (OtherPath() is { } other)
+            {
+                return op.Text switch
+                {
+                    "=" => path.Eq(other),
+                    "!=" => path.NotEq(other),
+                    ">" => path.Gt(other),
+                    ">=" => path.Ge(other),
+                    "<" => path.Lt(other),
+                    _ => path.Le(other),
+                };
+            }
+
             Token literal = Literal();
             if (literal.Kind == Kind.String)
             {
@@ -294,6 +308,22 @@ internal static class ConditionParser
                 "<" => path.Lt(number),
                 _ => path.Le(number),
             };
+        }
+
+        /// <summary>
+        /// A path as the right operand (#297): a word with a dot or an index (<c>owner.id</c>, <c>items[0]</c>), loop
+        /// metadata (<c>@index</c>) or an escaped word (<c>[limit]</c>). A plain word stays an error: it is most likely a literal without quotes.
+        /// </summary>
+        private TemplatePath? OtherPath()
+        {
+            if (Current is not { Kind: Kind.Word } token
+                || !(token.Text.Contains('.', StringComparison.Ordinal) || token.Text.Contains('[', StringComparison.Ordinal) || token.Text.StartsWith('@')))
+            {
+                return null;
+            }
+
+            _position++;
+            return Resolve(token);
         }
 
         private Condition In(TemplatePath path)
@@ -323,7 +353,7 @@ internal static class ConditionParser
             Token token = Current ?? throw Error("a value is missing", length);
             if (token.Kind == Kind.Word)
             {
-                throw Error($"'{token.Text}' is not a value: quote the literal (\"{token.Text}\")", token.Column);
+                throw Error($"'{token.Text}' is not a value: quote the literal (\"{token.Text}\"), or write [{token.Text}] to compare with that top-level value", token.Column);
             }
 
             if (token.Kind is not (Kind.String or Kind.Number))

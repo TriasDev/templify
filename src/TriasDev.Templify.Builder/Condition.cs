@@ -123,6 +123,16 @@ internal static class ConditionText
         text.Append(_keywords.Contains(value) ? "[" + value + "]" : value);
     }
 
+    /// <summary>
+    /// A path as the right operand of a comparison. A one-segment path is written in brackets (<c>[limit]</c>, the
+    /// engine's identifier escape): a bare word there reads as a forgotten quote in the JSON form, which rejects it.
+    /// </summary>
+    public static void OtherPath(StringBuilder text, TemplatePath path)
+    {
+        string value = path.ToString();
+        text.Append(value.All(c => char.IsLetterOrDigit(c) || c == '_') ? "[" + value + "]" : value);
+    }
+
     public static string CheckPath(TemplatePath path, string parameterName)
     {
         string value = path.ToString();
@@ -184,6 +194,24 @@ internal sealed class ComparisonCondition(TemplatePath path, string op, string l
     {
         ConditionText.Path(text, path);
         text.Append(' ').Append(op).Append(' ').Append(literal);
+    }
+}
+
+/// <summary>
+/// A path compared with another path: <c>a.id = b.id</c>. Templify reads an operand that does not resolve as its text, so
+/// the data contract (which lists both paths) is what keeps the comparison meaningful.
+/// </summary>
+internal sealed class PathComparisonCondition(TemplatePath path, string op, TemplatePath other) : Condition
+{
+    internal override int Precedence => 4;
+
+    internal override IEnumerable<TemplatePath> Paths => [path, other];
+
+    internal override void Write(StringBuilder text)
+    {
+        ConditionText.Path(text, path);
+        text.Append(' ').Append(op).Append(' ');
+        ConditionText.OtherPath(text, other);
     }
 }
 

@@ -85,6 +85,33 @@ public readonly struct TemplatePath<T> : IEquatable<TemplatePath<T>>
     /// <summary>The value ends with a string.</summary>
     public Condition EndsWith(string value) => Untyped.EndsWith(value);
 
+    /// <summary>The value equals another value: <c>a = b</c> (numeric when both are numbers, else ordinal text).</summary>
+    public Condition Eq(TemplatePath other) => Untyped.Eq(other);
+
+    /// <summary>The value differs from another value: <c>a != b</c>.</summary>
+    public Condition NotEq(TemplatePath other) => Untyped.NotEq(other);
+
+    /// <summary>The value is greater than another value: <c>a &gt; b</c>.</summary>
+    public Condition Gt(TemplatePath other) => Untyped.Gt(other);
+
+    /// <summary>The value is at least another value: <c>a &gt;= b</c>.</summary>
+    public Condition Ge(TemplatePath other) => Untyped.Ge(other);
+
+    /// <summary>The value is less than another value: <c>a &lt; b</c>.</summary>
+    public Condition Lt(TemplatePath other) => Untyped.Lt(other);
+
+    /// <summary>The value is at most another value: <c>a &lt;= b</c>.</summary>
+    public Condition Le(TemplatePath other) => Untyped.Le(other);
+
+    /// <summary>The value contains another value, or the collection contains it: <c>a contains b</c>.</summary>
+    public Condition Contains(TemplatePath other) => Untyped.Contains(other);
+
+    /// <summary>The value starts with another value: <c>a startswith b</c>.</summary>
+    public Condition StartsWith(TemplatePath other) => Untyped.StartsWith(other);
+
+    /// <summary>The value ends with another value: <c>a endswith b</c>.</summary>
+    public Condition EndsWith(TemplatePath other) => Untyped.EndsWith(other);
+
     /// <summary>Gets the condition that the value exists.</summary>
     public Condition Exists => Untyped.Exists;
 

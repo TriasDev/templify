@@ -766,3 +766,21 @@ TriasDev.Templify.Builder.Sides.Top = 1 -> TriasDev.Templify.Builder.Sides
 TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!
 TriasDev.Templify.Builder.TableComposer.Indent(TriasDev.Templify.Builder.Length indent) -> TriasDev.Templify.Builder.TableComposer!
 TriasDev.Templify.Builder.TableComposer.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.TableComposer!
+TriasDev.Templify.Builder.TemplatePath.Contains(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.EndsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.Eq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.Ge(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.Gt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.Le(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.Contains(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.EndsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.Eq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.Ge(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.Gt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.Le(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!

@@ -158,6 +158,51 @@ public readonly partial struct TemplatePath : IEquatable<TemplatePath>
     /// <returns>The condition.</returns>
     public Condition EndsWith(string value) => Compare("endswith", ConditionText.String(value, nameof(value)));
 
+    /// <summary>The value equals another value: <c>a = b</c> (numeric when both are numbers, else ordinal text). Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition Eq(TemplatePath other) => ComparePath("=", other);
+
+    /// <summary>The value differs from another value: <c>a != b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition NotEq(TemplatePath other) => ComparePath("!=", other);
+
+    /// <summary>The value is greater than another value: <c>a &gt; b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition Gt(TemplatePath other) => ComparePath(">", other);
+
+    /// <summary>The value is at least another value: <c>a &gt;= b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition Ge(TemplatePath other) => ComparePath(">=", other);
+
+    /// <summary>The value is less than another value: <c>a &lt; b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition Lt(TemplatePath other) => ComparePath("<", other);
+
+    /// <summary>The value is at most another value: <c>a &lt;= b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition Le(TemplatePath other) => ComparePath("<=", other);
+
+    /// <summary>The value contains another value, or the collection contains it: <c>a contains b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition Contains(TemplatePath other) => ComparePath("contains", other);
+
+    /// <summary>The value starts with another value: <c>a startswith b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition StartsWith(TemplatePath other) => ComparePath("startswith", other);
+
+    /// <summary>The value ends with another value: <c>a endswith b</c>. Both paths go into the data contract.</summary>
+    /// <param name="other">The path of the other value.</param>
+    /// <returns>The condition.</returns>
+    public Condition EndsWith(TemplatePath other) => ComparePath("endswith", other);
+
     /// <summary>
     /// The value is truthy: not null, not <c>false</c>, not an empty or blank text, not zero, not an empty
     /// collection (<c>{{#if path}}</c>).
@@ -208,6 +253,8 @@ public readonly partial struct TemplatePath : IEquatable<TemplatePath>
     public static bool operator !=(TemplatePath left, TemplatePath right) => !left.Equals(right);
 
     private Condition Compare(string op, string literal) => new ComparisonCondition(ForCondition(), op, literal);
+
+    private Condition ComparePath(string op, TemplatePath other) => new PathComparisonCondition(ForCondition(), op, other.ForCondition());
 
     private TemplatePath ForCondition()
     {
