@@ -66,11 +66,18 @@ public sealed class BoxStyleComposer
     /// <param name="vertical">Top and bottom.</param>
     /// <param name="horizontal">Left and right.</param>
     /// <returns>This composer.</returns>
-    public BoxStyleComposer Padding(Length vertical, Length horizontal)
+    public BoxStyleComposer Padding(Length vertical, Length horizontal) => Padding(vertical, horizontal, vertical, horizontal);
+
+    /// <summary>Sets the padding between the border and the content, per side.</summary>
+    /// <param name="top">The top padding.</param>
+    /// <param name="right">The right padding.</param>
+    /// <param name="bottom">The bottom padding.</param>
+    /// <param name="left">The left padding.</param>
+    /// <returns>This composer.</returns>
+    public BoxStyleComposer Padding(Length top, Length right, Length bottom, Length left)
     {
         _owner.EnsureOpen();
-        _style.PaddingVertical = StyleRanges.NotNegative(vertical, nameof(vertical));
-        _style.PaddingHorizontal = StyleRanges.NotNegative(horizontal, nameof(horizontal));
+        _style.Padding = StyleRanges.Insets(top, right, bottom, left);
         return this;
     }
 

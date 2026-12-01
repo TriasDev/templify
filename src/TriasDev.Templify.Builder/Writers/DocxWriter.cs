@@ -766,8 +766,7 @@ internal static class DocxWriter
         {
             TableStyleDefinition? style = model.Styles.Resolve(table);
             Length[] widths = TableLayout.Resolve(table.Columns, frame);
-            Length paddingH = style?.PaddingHorizontal ?? TableStyleDefinition.DefaultPaddingHorizontal;
-            Length paddingV = style?.PaddingVertical ?? Length.Zero;
+            Insets padding = style?.Padding ?? TableStyleDefinition.DefaultPadding;
 
             // CT_TblPr order: tblW, tblBorders, tblLayout, tblCellMar, tblLook.
             TableProperties properties = new TableProperties(
@@ -785,15 +784,15 @@ internal static class DocxWriter
 
             properties.Append(new DocumentFormat.OpenXml.Wordprocessing.TableLayout { Type = TableLayoutValues.Fixed });
             properties.Append(new TableCellMarginDefault(
-                new TopMargin { Width = paddingV.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
-                new TableCellLeftMargin { Width = (short)paddingH.Twips, Type = TableWidthValues.Dxa },
-                new BottomMargin { Width = paddingV.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
-                new TableCellRightMargin { Width = (short)paddingH.Twips, Type = TableWidthValues.Dxa }));
+                new TopMargin { Width = padding.Top.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
+                new TableCellLeftMargin { Width = (short)padding.Left.Twips, Type = TableWidthValues.Dxa },
+                new BottomMargin { Width = padding.Bottom.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
+                new TableCellRightMargin { Width = (short)padding.Right.Twips, Type = TableWidthValues.Dxa }));
 
             Table result = new Table(properties, new TableGrid(widths.Select(w => new GridColumn { Width = w.Twips.ToString(CultureInfo.InvariantCulture) })));
             foreach (TableRowItem item in table.Rows)
             {
-                result.Append(WriteRowItem(item, widths, style, paddingH));
+                result.Append(WriteRowItem(item, widths, style));
             }
 
             List<OpenXmlElement> elements = [result];
@@ -812,17 +811,17 @@ internal static class DocxWriter
             return elements;
         }
 
-        private IEnumerable<OpenXmlElement> WriteRowItem(TableRowItem item, Length[] widths, TableStyleDefinition? style, Length paddingH)
+        private IEnumerable<OpenXmlElement> WriteRowItem(TableRowItem item, Length[] widths, TableStyleDefinition? style)
         {
             switch (item)
             {
                 case TableRowModel row:
-                    yield return WriteRow(row, widths, style, paddingH);
+                    yield return WriteRow(row, widths, style);
                     break;
 
                 case TableRowLoop loop:
                     yield return MarkerRow(TemplateSyntax.ForEach(loop.ItemName, loop.Collection), widths);
-                    foreach (OpenXmlElement row in loop.Rows.SelectMany(r => WriteRowItem(r, widths, style, paddingH)))
+                    foreach (OpenXmlElement row in loop.Rows.SelectMany(r => WriteRowItem(r, widths, style)))
                     {
                         yield return row;
                     }
@@ -835,7 +834,7 @@ internal static class DocxWriter
                     {
                         (Condition condition, List<TableRowItem> rows) = conditional.Branches[i];
                         yield return MarkerRow(i == 0 ? TemplateSyntax.If(condition) : TemplateSyntax.ElseIf(condition), widths);
-                        foreach (OpenXmlElement row in rows.SelectMany(r => WriteRowItem(r, widths, style, paddingH)))
+                        foreach (OpenXmlElement row in rows.SelectMany(r => WriteRowItem(r, widths, style)))
                         {
                             yield return row;
                         }
@@ -844,7 +843,7 @@ internal static class DocxWriter
                     if (conditional.Else is { } otherwise)
                     {
                         yield return MarkerRow(TemplateSyntax.Else, widths);
-                        foreach (OpenXmlElement row in otherwise.SelectMany(r => WriteRowItem(r, widths, style, paddingH)))
+                        foreach (OpenXmlElement row in otherwise.SelectMany(r => WriteRowItem(r, widths, style)))
                         {
                             yield return row;
                         }
@@ -871,7 +870,7 @@ internal static class DocxWriter
             return new TableRow(new TableCell(properties, MarkerParagraph(marker)));
         }
 
-        private TableRow WriteRow(TableRowModel row, Length[] widths, TableStyleDefinition? style, Length paddingH)
+        private TableRow WriteRow(TableRowModel row, Length[] widths, TableStyleDefinition? style)
         {
             TableRow result = new TableRow();
             TableRowProperties properties = new TableRowProperties();
@@ -895,7 +894,7 @@ internal static class DocxWriter
             {
                 // The cell width is the sum of its grid columns as written (each rounded once), so tcW and tblGrid agree.
                 int twips = widths.Skip(column).Take(cell.Span).Sum(w => w.Twips);
-                result.Append(WriteCell(cell, row.IsHeader, twips, TableLayout.CellFrame(widths, column, cell.Span, paddingH), style));
+                result.Append(WriteCell(cell, row.IsHeader, twips, TableLayout.CellFrame(widths, column, cell.Span, TableLayout.PaddingOf(cell, style)), style));
                 column += cell.Span;
             }
 
@@ -921,6 +920,16 @@ internal static class DocxWriter
             if (background is { } fill)
             {
                 properties.Append(new Shading { Val = ShadingPatternValues.Clear, Color = "auto", Fill = fill.Hex });
+            }
+
+            if (cell.Padding is { } own)
+            {
+                // CT_TcPr: tcMar after shd, before vAlign.
+                properties.Append(new TableCellMargin(
+                    new TopMargin { Width = own.Top.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
+                    new LeftMargin { Width = own.Left.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
+                    new BottomMargin { Width = own.Bottom.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa },
+                    new RightMargin { Width = own.Right.Twips.ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa }));
             }
 
             if (cell.VerticalAlignment is { } alignment)

@@ -92,7 +92,9 @@ public sealed class JsonValuesTests
         Assert.Equal(text, JsonValues.Box(top.Pt(), right.Pt(), bottom.Pt(), left.Pt()));
         Assert.True(JsonValues.TryBox(text, out (Length Top, Length Right, Length Bottom, Length Left) box));
         Assert.Equal((top.Pt(), right.Pt(), bottom.Pt(), left.Pt()), box);
-        Assert.False(JsonValues.TryBox("1pt 2pt 3pt", out _));
+        Assert.True(JsonValues.TryBox("1pt 2pt 3pt", out (Length Top, Length Right, Length Bottom, Length Left) three));
+        Assert.Equal((1.Pt(), 2.Pt(), 3.Pt(), 2.Pt()), three);
+        Assert.False(JsonValues.TryBox("1pt 2pt 3pt 4pt 5pt", out _));
     }
 
     [Fact]

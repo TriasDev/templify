@@ -511,6 +511,9 @@ internal static class StyleRanges
             ? throw new ArgumentOutOfRangeException(parameterName, width, "A line is more than 0 and at most 6 pt wide.")
             : new BorderLine(width, color);
 
+    public static Insets Insets(Length top, Length right, Length bottom, Length left) => new Insets(
+        NotNegative(top, nameof(top)), NotNegative(right, nameof(right)), NotNegative(bottom, nameof(bottom)), NotNegative(left, nameof(left)));
+
     public static Length Positive(Length value, string parameterName)
     {
         if (value <= Length.Zero)

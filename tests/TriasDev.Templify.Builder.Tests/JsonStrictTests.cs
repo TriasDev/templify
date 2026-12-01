@@ -55,11 +55,12 @@ public sealed class JsonStrictTests
     }
 
     [Fact]
-    public void PaddingWithFourDifferentValues_IsAnError()
+    public void PaddingWithFiveValues_IsAnError()
     {
+        // Since #296 one to four values (CSS order) are padding per side; five are not padding.
         BuildDiagnostic error = Assert.Single(Assert.Throws<TemplateBuildException>(() => TemplateJson.Import(Definition(
             """[ "x" ]""",
-            """ "styles": { "box": { "Panel": { "padding": "1pt 2pt 30pt 40pt" } } },"""))).Errors);
+            """ "styles": { "box": { "Panel": { "padding": "1pt 2pt 30pt 40pt 5pt" } } },"""))).Errors);
 
         Assert.Equal("TB9200", error.Code);
         Assert.Equal("/styles/box/Panel/padding", error.Location);

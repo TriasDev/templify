@@ -125,11 +125,18 @@ public sealed class TableStyleComposer
     /// <param name="vertical">Top and bottom.</param>
     /// <param name="horizontal">Left and right.</param>
     /// <returns>This composer.</returns>
-    public TableStyleComposer CellPadding(Length vertical, Length horizontal)
+    public TableStyleComposer CellPadding(Length vertical, Length horizontal) => CellPadding(vertical, horizontal, vertical, horizontal);
+
+    /// <summary>Sets the space between a cell's edges and its content, per side.</summary>
+    /// <param name="top">The top padding.</param>
+    /// <param name="right">The right padding.</param>
+    /// <param name="bottom">The bottom padding.</param>
+    /// <param name="left">The left padding.</param>
+    /// <returns>This composer.</returns>
+    public TableStyleComposer CellPadding(Length top, Length right, Length bottom, Length left)
     {
         _owner.EnsureOpen();
-        _style.PaddingVertical = StyleRanges.NotNegative(vertical, nameof(vertical));
-        _style.PaddingHorizontal = StyleRanges.NotNegative(horizontal, nameof(horizontal));
+        _style.Padding = StyleRanges.Insets(top, right, bottom, left);
         return this;
     }
 
@@ -594,6 +601,18 @@ public sealed class CellComposer : BlockComposer
         return this;
     }
 
+    /// <summary>Sets the cell's own padding, replacing the table style's for this cell.</summary>
+    /// <param name="top">The top padding.</param>
+    /// <param name="right">The right padding.</param>
+    /// <param name="bottom">The bottom padding.</param>
+    /// <param name="left">The left padding.</param>
+    /// <returns>This composer.</returns>
+    public CellComposer Padding(Length top, Length right, Length bottom, Length left)
+    {
+        _cell.Padding = StyleRanges.Insets(top, right, bottom, left);
+        return this;
+    }
+
     /// <summary>Sets the cell's background.</summary>
     /// <param name="color">The colour.</param>
     /// <returns>This composer.</returns>
@@ -650,8 +669,8 @@ internal static class TableLayout
         return widths;
     }
 
-    /// <summary>The width a cell's content has: its columns minus the horizontal padding.</summary>
-    public static Length CellFrame(Length[] widths, int firstColumn, int span, Length horizontalPadding)
+    /// <summary>The width a cell's content has: its columns minus its left and right padding.</summary>
+    public static Length CellFrame(Length[] widths, int firstColumn, int span, Insets padding)
     {
         Length width = Length.Zero;
         for (int i = firstColumn; i < Math.Min(firstColumn + span, widths.Length); i++)
@@ -659,8 +678,11 @@ internal static class TableLayout
             width += widths[i];
         }
 
-        return width - horizontalPadding - horizontalPadding;
+        return width - padding.Left - padding.Right;
     }
+
+    /// <summary>The padding of a cell: its own, else its table style's, else Word's default.</summary>
+    public static Insets PaddingOf(TableCellModel cell, TableStyleDefinition? style) => cell.Padding ?? style?.Padding ?? TableStyleDefinition.DefaultPadding;
 
     /// <summary>Reports tables whose columns do not fit, whose rows have the wrong number of cells, or whose style is undefined.</summary>
     public static void Check(IEnumerable<Block> blocks, Length frame, StyleSheet styles, BuildContext context)
@@ -712,7 +734,7 @@ internal static class TableLayout
         }
 
         Length[] widths = Resolve(table.Columns, frame);
-        Length padding = styles.Resolve(table)?.PaddingHorizontal ?? TableStyleDefinition.DefaultPaddingHorizontal;
+        TableStyleDefinition? tableStyle = styles.Resolve(table);
         foreach (TableRowModel row in table.AllRows())
         {
             int cells = row.Cells.Sum(c => c.Span);
@@ -727,7 +749,16 @@ internal static class TableLayout
             int column = 0;
             foreach (TableCellModel cell in row.Cells)
             {
-                Check(cell.Content, CellFrame(widths, column, cell.Span, padding), styles, context);
+                Length cellFrame = CellFrame(widths, column, cell.Span, PaddingOf(cell, tableStyle));
+                if (cellFrame <= Length.Zero)
+                {
+                    context.At(table);
+                    context.Error(DiagnosticCodes.TableTooWide, $"A cell's left and right padding take all of its {cellFrame + PaddingOf(cell, tableStyle).Left + PaddingOf(cell, tableStyle).Right} width.");
+                }
+                else
+                {
+                    Check(cell.Content, cellFrame, styles, context);
+                }
 
                 column += cell.Span;
             }

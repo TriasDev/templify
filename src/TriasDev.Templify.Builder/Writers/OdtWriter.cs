@@ -246,7 +246,6 @@ internal static class OdtWriter
         {
             TableStyleDefinition? style = model.Styles.Resolve(table);
             Length[] widths = TableLayout.Resolve(table.Columns, frame);
-            Length paddingH = style?.PaddingHorizontal ?? TableStyleDefinition.DefaultPaddingHorizontal;
             string name = prefix + "Table" + (++_tables).ToString(CultureInfo.InvariantCulture);
 
             XElement tableProperties = new XElement(
@@ -282,7 +281,7 @@ internal static class OdtWriter
             XElement? headerRows = null;
             foreach (TableRowItem item in table.Rows)
             {
-                foreach (XElement row in WriteRowItem(item, rows, widths, style, paddingH))
+                foreach (XElement row in WriteRowItem(item, rows, widths, style))
                 {
                     if (item is TableRowModel { IsHeader: true })
                     {
@@ -303,17 +302,17 @@ internal static class OdtWriter
             return result;
         }
 
-        private IEnumerable<XElement> WriteRowItem(TableRowItem item, List<TableRowModel> rows, Length[] widths, TableStyleDefinition? style, Length paddingH)
+        private IEnumerable<XElement> WriteRowItem(TableRowItem item, List<TableRowModel> rows, Length[] widths, TableStyleDefinition? style)
         {
             switch (item)
             {
                 case TableRowModel row:
-                    yield return WriteRow(row, rows, widths, style, paddingH);
+                    yield return WriteRow(row, rows, widths, style);
                     break;
 
                 case TableRowLoop loop:
                     yield return MarkerRow(TemplateSyntax.ForEach(loop.ItemName, loop.Collection), widths.Length);
-                    foreach (XElement row in loop.Rows.SelectMany(r => WriteRowItem(r, rows, widths, style, paddingH)))
+                    foreach (XElement row in loop.Rows.SelectMany(r => WriteRowItem(r, rows, widths, style)))
                     {
                         yield return row;
                     }
@@ -326,7 +325,7 @@ internal static class OdtWriter
                     {
                         (Condition condition, List<TableRowItem> branchRows) = conditional.Branches[i];
                         yield return MarkerRow(i == 0 ? TemplateSyntax.If(condition) : TemplateSyntax.ElseIf(condition), widths.Length);
-                        foreach (XElement row in branchRows.SelectMany(r => WriteRowItem(r, rows, widths, style, paddingH)))
+                        foreach (XElement row in branchRows.SelectMany(r => WriteRowItem(r, rows, widths, style)))
                         {
                             yield return row;
                         }
@@ -335,7 +334,7 @@ internal static class OdtWriter
                     if (conditional.Else is { } otherwise)
                     {
                         yield return MarkerRow(TemplateSyntax.Else, widths.Length);
-                        foreach (XElement row in otherwise.SelectMany(r => WriteRowItem(r, rows, widths, style, paddingH)))
+                        foreach (XElement row in otherwise.SelectMany(r => WriteRowItem(r, rows, widths, style)))
                         {
                             yield return row;
                         }
@@ -354,7 +353,7 @@ internal static class OdtWriter
         {
             XElement cell = new XElement(
                 _table + "table-cell",
-                new XAttribute(_table + "style-name", CellStyle(null, null, null, null, null, null, Length.Zero, Length.Zero)),
+                new XAttribute(_table + "style-name", CellStyle(null, null, null, null, null, null, Insets.Of(Length.Zero, Length.Zero))),
                 new XAttribute(_office + "value-type", "string"),
                 WriteMarker(new MarkerBlock(marker)));
             if (columns > 1)
@@ -371,7 +370,7 @@ internal static class OdtWriter
             return row;
         }
 
-        private XElement WriteRow(TableRowModel row, List<TableRowModel> rows, Length[] widths, TableStyleDefinition? style, Length paddingH)
+        private XElement WriteRow(TableRowModel row, List<TableRowModel> rows, Length[] widths, TableStyleDefinition? style)
         {
             XElement result = new XElement(_table + "table-row");
             if (!row.AllowSplit)
@@ -397,14 +396,14 @@ internal static class OdtWriter
 
                 XElement element = new XElement(
                     _table + "table-cell",
-                    new XAttribute(_table + "style-name", CellStyle(top, bottom, left, right, background, cell.VerticalAlignment, style?.PaddingVertical ?? Length.Zero, paddingH)),
+                    new XAttribute(_table + "style-name", CellStyle(top, bottom, left, right, background, cell.VerticalAlignment, TableLayout.PaddingOf(cell, style))),
                     new XAttribute(_office + "value-type", "string"));
                 if (cell.Span > 1)
                 {
                     element.Add(new XAttribute(_table + "number-columns-spanned", cell.Span));
                 }
 
-                Length cellFrame = TableLayout.CellFrame(widths, column, cell.Span, paddingH);
+                Length cellFrame = TableLayout.CellFrame(widths, column, cell.Span, TableLayout.PaddingOf(cell, style));
                 List<XElement> content = WriteBlocks(cell.Content, cellFrame);
                 if (Spacers.AtCellEnd(cell.Content, raw => RawIsParagraph(raw, cellFrame)))
                 {
@@ -537,14 +536,14 @@ internal static class OdtWriter
         }
 
         /// <summary>A cell style for a set of borders, background, alignment and padding; equal cells share one.</summary>
-        private string CellStyle(BorderLine? top, BorderLine? bottom, BorderLine? left, BorderLine? right, Color? background, CellVerticalAlignment? alignment, Length paddingV, Length paddingH)
+        private string CellStyle(BorderLine? top, BorderLine? bottom, BorderLine? left, BorderLine? right, Color? background, CellVerticalAlignment? alignment, Insets padding)
         {
             XElement properties = new XElement(
                 _style + "table-cell-properties",
-                new XAttribute(_fo + "padding-top", paddingV.ToString()),
-                new XAttribute(_fo + "padding-bottom", paddingV.ToString()),
-                new XAttribute(_fo + "padding-left", paddingH.ToString()),
-                new XAttribute(_fo + "padding-right", paddingH.ToString()),
+                new XAttribute(_fo + "padding-top", padding.Top.ToString()),
+                new XAttribute(_fo + "padding-bottom", padding.Bottom.ToString()),
+                new XAttribute(_fo + "padding-left", padding.Left.ToString()),
+                new XAttribute(_fo + "padding-right", padding.Right.ToString()),
                 new XAttribute(_fo + "border-top", Border(top)),
                 new XAttribute(_fo + "border-bottom", Border(bottom)),
                 new XAttribute(_fo + "border-left", Border(left)),

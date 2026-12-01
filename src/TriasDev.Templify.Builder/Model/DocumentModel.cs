@@ -94,6 +94,12 @@ internal sealed record ConditionalBlock : Block
 /// <summary>A paragraph-level loop: <c>{{#foreach item in collection}}</c> … <c>{{/foreach}}</c>.</summary>
 internal sealed record LoopBlock(TemplatePath Collection, string ItemName, List<Block> Body) : Block;
 
+/// <summary>Space on the four sides of a cell's content.</summary>
+internal sealed record Insets(Length Top, Length Right, Length Bottom, Length Left)
+{
+    public static Insets Of(Length vertical, Length horizontal) => new Insets(vertical, horizontal, vertical, horizontal);
+}
+
 /// <summary>A line: width and colour.</summary>
 internal sealed record BorderLine(Length Width, Color Color);
 
@@ -183,6 +189,9 @@ internal sealed class TableCellModel
     public Color? Background { get; set; }
 
     public CellVerticalAlignment? VerticalAlignment { get; set; }
+
+    /// <summary>Gets or sets the cell's own padding, replacing the table style's; null for the style's.</summary>
+    public Insets? Padding { get; set; }
 }
 
 /// <summary>A box style as defined in a <see cref="StyleSheet"/>.</summary>
@@ -194,9 +203,7 @@ internal sealed class BoxStyleDefinition(BoxStyleKey key)
 
     public Color? Background { get; set; }
 
-    public Length PaddingVertical { get; set; } = 6.Pt();
-
-    public Length PaddingHorizontal { get; set; } = 6.Pt();
+    public Insets Padding { get; set; } = Insets.Of(6.Pt(), 6.Pt());
 
     public Length? SpaceAfter { get; set; }
 
@@ -205,8 +212,7 @@ internal sealed class BoxStyleDefinition(BoxStyleKey key)
     {
         Outer = Border,
         BodyBackground = Background,
-        PaddingVertical = PaddingVertical,
-        PaddingHorizontal = PaddingHorizontal,
+        Padding = Padding,
     };
 }
 
@@ -244,9 +250,10 @@ internal sealed class TableStyleDefinition(TableStyleKey key)
     /// <summary>Gets or sets the background of body cells without their own (boxes).</summary>
     public Color? BodyBackground { get; set; }
 
-    public Length PaddingVertical { get; set; } = Length.Zero;
+    /// <summary>Gets the padding a table without a style has: Word's default cell margins.</summary>
+    public static Insets DefaultPadding { get; } = Insets.Of(Length.Zero, DefaultPaddingHorizontal);
 
-    public Length PaddingHorizontal { get; set; } = DefaultPaddingHorizontal;
+    public Insets Padding { get; set; } = DefaultPadding;
 
     /// <summary>Gets or sets the paragraph style of body-row paragraphs without their own.</summary>
     public ParagraphStyleKey? ParagraphStyle { get; set; }

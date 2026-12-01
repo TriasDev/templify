@@ -322,9 +322,13 @@ internal sealed class ModelJsonWriter
             BorderIf("columnRule", style.ColumnRule);
             BorderIf("headerRule", style.HeaderRule);
             ColorIf("headerBackground", style.HeaderBackground);
-            if (style.PaddingVertical != Length.Zero || style.PaddingHorizontal != TableStyleDefinition.DefaultPaddingHorizontal)
+            if (style.Padding != TableStyleDefinition.DefaultPadding)
             {
-                _json.WriteString("cellPadding", JsonValues.Length(style.PaddingVertical) + " " + JsonValues.Length(style.PaddingHorizontal));
+                // Two values (vertical horizontal) as before when the sides pair up; four otherwise.
+                Insets p = style.Padding;
+                _json.WriteString("cellPadding", p.Top == p.Bottom && p.Left == p.Right
+                    ? JsonValues.Length(p.Top) + " " + JsonValues.Length(p.Right)
+                    : JsonValues.Box(p.Top, p.Right, p.Bottom, p.Left));
             }
 
             StringIf("paragraphStyle", style.ParagraphStyle?.Id);
@@ -337,9 +341,9 @@ internal sealed class ModelJsonWriter
             _json.WriteStartObject(style.Key.Id);
             BorderIf("border", style.Border);
             ColorIf("background", style.Background);
-            if (style.PaddingVertical != 6.Pt() || style.PaddingHorizontal != 6.Pt())
+            if (style.Padding != Insets.Of(6.Pt(), 6.Pt()))
             {
-                _json.WriteString("padding", JsonValues.Box(style.PaddingVertical, style.PaddingHorizontal, style.PaddingVertical, style.PaddingHorizontal));
+                _json.WriteString("padding", JsonValues.Box(style.Padding.Top, style.Padding.Right, style.Padding.Bottom, style.Padding.Left));
             }
 
             LengthIf("spaceAfter", style.SpaceAfter);
@@ -885,7 +889,7 @@ internal sealed class ModelJsonWriter
     /// <summary>A cell: a string (one plain paragraph), a list of blocks, or an object when it has options.</summary>
     private void Cell(TableCellModel cell)
     {
-        bool hasOptions = cell.Span != 1 || cell.Background != null || cell.VerticalAlignment != null;
+        bool hasOptions = cell.Span != 1 || cell.Background != null || cell.VerticalAlignment != null || cell.Padding != null;
         string? text = null;
         ParagraphBlock? single = cell.Content is [ParagraphBlock { List: null, Options: null } only] && IsSingleString(only.Inlines, out text) ? only : null;
         bool ownStyle = single is not null && !Equals(single.Style, _inherited) && single.Style is not null;
@@ -906,6 +910,11 @@ internal sealed class ModelJsonWriter
         if (cell.VerticalAlignment is { } alignment)
         {
             _json.WriteString("verticalAlign", Enum(alignment));
+        }
+
+        if (cell.Padding is { } padding)
+        {
+            _json.WriteString("padding", JsonValues.Box(padding.Top, padding.Right, padding.Bottom, padding.Left));
         }
 
         if (single is not null)

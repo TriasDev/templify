@@ -123,7 +123,7 @@ internal static partial class JsonValues
             : string.Join(" ", Length(top), Length(right), Length(bottom), Length(left));
     }
 
-    /// <summary>Reads one, two or four lengths.</summary>
+    /// <summary>Reads one, two, three or four lengths (CSS order: top, right, bottom, left).</summary>
     public static bool TryBox(string? text, out (Length Top, Length Right, Length Bottom, Length Left) box)
     {
         box = default;
@@ -144,6 +144,9 @@ internal static partial class JsonValues
                 return true;
             case 2:
                 box = (values[0], values[1], values[0], values[1]);
+                return true;
+            case 3:
+                box = (values[0], values[1], values[2], values[1]);
                 return true;
             case 4:
                 box = (values[0], values[1], values[2], values[3]);

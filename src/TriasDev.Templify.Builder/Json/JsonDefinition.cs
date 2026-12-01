@@ -230,7 +230,7 @@ internal sealed class JsonComposition
                     Apply(Color(e, "headerBackground", at), v => t.HeaderBackground(v));
                     if (Padding(e, "cellPadding", at) is { } padding)
                     {
-                        t.CellPadding(padding.Top, padding.Right);
+                        t.CellPadding(padding.Top, padding.Right, padding.Bottom, padding.Left);
                     }
 
                     Apply(String(e, "paragraphStyle", at), v => t.ParagraphStyle(ParagraphStyle(v)));
@@ -252,7 +252,7 @@ internal sealed class JsonComposition
                     Apply(Color(e, "background", at), v => b.Background(v));
                     if (Padding(e, "padding", at) is { } padding)
                     {
-                        b.Padding(padding.Top, padding.Right);
+                        b.Padding(padding.Top, padding.Right, padding.Bottom, padding.Left);
                     }
 
                     Apply(Length(e, "spaceAfter", at), v => b.SpaceAfter(v));
@@ -851,7 +851,7 @@ internal sealed class JsonComposition
                     throw new JsonImportException(cellAt, "A cell is a string (one paragraph) or an object: { \"content\": [ blocks ] }, { \"style\": \"…\", \"content\": \"…\" }, with span, background and verticalAlign as options.");
                 }
 
-                Keys(cell, cellAt, "span", "background", "verticalAlign", "style", "content");
+                Keys(cell, cellAt, "span", "background", "verticalAlign", "padding", "style", "content");
                 JsonElement content = Required(cell, "content", cellAt);
                 string? style = String(cell, "style", cellAt);
                 if (style is not null && content.ValueKind != JsonValueKind.String)
@@ -864,6 +864,10 @@ internal sealed class JsonComposition
                     Apply(Int(cell, "span", cellAt), v => c.ColumnSpan(v));
                     Apply(Color(cell, "background", cellAt), v => c.Background(v));
                     Apply(String(cell, "verticalAlign", cellAt), v => c.VerticalAlignment(Enum<CellVerticalAlignment>(v, cellAt + "/verticalAlign")));
+                    if (Padding(cell, "padding", cellAt) is { } padding)
+                    {
+                        c.Padding(padding.Top, padding.Right, padding.Bottom, padding.Left);
+                    }
                     CellBlocks(c, content, cellAt + "/content", style);
                 });
             });
@@ -1609,20 +1613,10 @@ internal sealed class JsonComposition
     }
 
     private (Length Top, Length Right, Length Bottom, Length Left)? Box(JsonElement owner, string name, string at) =>
-        Value(owner, name, at, "one, two or four lengths", (string text, out (Length, Length, Length, Length) value) => JsonValues.TryBox(text, out value));
+        Value(owner, name, at, "one to four lengths", (string text, out (Length, Length, Length, Length) value) => JsonValues.TryBox(text, out value));
 
-    /// <summary>Padding as the model holds it: one value, or vertical and horizontal; four different values are not dropped silently.</summary>
-    private (Length Top, Length Right, Length Bottom, Length Left)? Padding(JsonElement owner, string name, string at)
-    {
-        (Length Top, Length Right, Length Bottom, Length Left)? box = Box(owner, name, at);
-        if (box is { } value && (value.Top != value.Bottom || value.Right != value.Left))
-        {
-            Fail(at + "/" + Escape(name), $"'{name}' takes one value or two (vertical horizontal), for example \"6pt 8pt\"; different top/bottom or left/right padding is not supported.");
-            return null;
-        }
-
-        return box;
-    }
+    /// <summary>Padding: one to four lengths in CSS order.</summary>
+    private (Length Top, Length Right, Length Bottom, Length Left)? Padding(JsonElement owner, string name, string at) => Box(owner, name, at);
 
     private Model.BorderLine? Border(JsonElement owner, string name, string at)
     {
