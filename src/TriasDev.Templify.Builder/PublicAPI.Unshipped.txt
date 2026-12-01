@@ -794,3 +794,4 @@ TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.get -> TriasDev.
 TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.Data.init -> void
 TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions.TemplateJsonDescribeOptions() -> void
 static TriasDev.Templify.Builder.Json.TemplateJson.Describe(TriasDev.Templify.Builder.Json.TemplateJsonDescribeOptions? options = null) -> string!
+static TriasDev.Templify.Builder.Json.TemplateJson.Schema(TriasDev.Templify.Builder.ComponentCatalog? components = null) -> string!

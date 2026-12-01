@@ -66,6 +66,12 @@ internal enum ValueKind
     /// <summary>A list of blocks.</summary>
     Blocks,
 
+    /// <summary>A list of blocks, or <c>"none"</c>.</summary>
+    BlocksOrNone,
+
+    /// <summary>A string (one paragraph), or a list of blocks.</summary>
+    BlocksOrText,
+
     /// <summary>A string, or a list of inlines.</summary>
     Inlines,
 
@@ -301,8 +307,8 @@ internal static class JsonVocabulary
 
         new Construct("firstPage", "page", null,
         [
-            K("header", ValueKind.Blocks, "Header of the first page; \"none\" for none."),
-            K("footer", ValueKind.Blocks, "Footer of the first page; \"none\" for none."),
+            K("header", ValueKind.BlocksOrNone, "Header of the first page; \"none\" for none."),
+            K("footer", ValueKind.BlocksOrNone, "Footer of the first page; \"none\" for none."),
         ],
         "The first page's header and footer.",
         """{ "header": "none" }"""),
@@ -503,7 +509,7 @@ internal static class JsonVocabulary
 
         new Construct("cell", "cell", "content",
         [
-            K("content", ValueKind.Blocks, "A string (one paragraph) or a list of blocks.", required: true),
+            K("content", ValueKind.BlocksOrText, "A string (one paragraph) or a list of blocks.", required: true),
             K("style", ValueKind.StyleId, "Paragraph style when content is one string."),
             K("span", ValueKind.Integer, "Columns spanned."),
             K("background", ValueKind.Color, "Background."),

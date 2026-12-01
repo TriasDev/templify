@@ -175,6 +175,15 @@ public static class TemplateJson
     public static string Describe(TemplateJsonDescribeOptions? options = null) => TemplateJsonDescribe.Write(options ?? new TemplateJsonDescribeOptions());
 
     /// <summary>
+    /// The JSON Schema (draft 2020-12) of the definition format, for editors and agents that validate on their side.
+    /// With components, a component reference must name a registered component and give its parameters. The import
+    /// stays the authority: it also checks conditions, paths, styles and data.
+    /// </summary>
+    /// <param name="components">The host's registered components; null to accept any component name.</param>
+    /// <returns>The schema as indented JSON.</returns>
+    public static string Schema(ComponentCatalog? components = null) => JsonSchemaWriter.Write(components);
+
+    /// <summary>
     /// Imports a JSON definition. The result builds with <see cref="TemplateBuilder.Build"/> like a C# definition;
     /// problems are reported as build errors with the JSON pointer in <see cref="BuildDiagnostic.Location"/>.
     /// </summary>

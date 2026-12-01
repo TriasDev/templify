@@ -127,7 +127,11 @@ public sealed partial class ComponentCatalog
 
         /// <summary>The parameters as JSON names and value types, for the description an agent reads.</summary>
         public IEnumerable<(string Name, string Type)> DescribeParameters() =>
-            parameters.Select(p => (JsonNamingPolicy.CamelCase.ConvertName(p.Parameter.Name!), TypeName(p.Parameter.ParameterType)));
+            ParameterTypes().Select(p => (p.Name, TypeName(p.Type)));
+
+        /// <summary>The parameters as JSON names and CLR types, for the JSON Schema.</summary>
+        public IEnumerable<(string Name, Type Type)> ParameterTypes() =>
+            parameters.Select(p => (JsonNamingPolicy.CamelCase.ConvertName(p.Parameter.Name!), p.Parameter.ParameterType));
 
         private static string TypeName(Type type)
         {
