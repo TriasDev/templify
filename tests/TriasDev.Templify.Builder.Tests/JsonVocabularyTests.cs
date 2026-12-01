@@ -190,6 +190,16 @@ public sealed class JsonVocabularyTests
     }
 
     [Fact]
+    public void Describe_StartsWithAnIndexOfConstructsByGroup()
+    {
+        using JsonDocument description = JsonDocument.Parse(TemplateJson.Describe());
+        JsonElement index = description.RootElement.GetProperty("index");
+        Assert.Contains("table", index.GetProperty("block").EnumerateArray().Select(e => e.GetString()));
+        Assert.Contains("forEachRow", index.GetProperty("row").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal(JsonVocabulary.All.Count, index.EnumerateObject().Sum(g => g.Value.GetArrayLength()));
+    }
+
+    [Fact]
     public void Describe_ListsRegisteredComponents()
     {
         using JsonDocument description = JsonDocument.Parse(TemplateJson.Describe(new TemplateJsonDescribeOptions { Components = SampleRunner.Components }));

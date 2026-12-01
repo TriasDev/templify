@@ -16,6 +16,20 @@ internal static class TemplateJsonDescribe
             json.WriteStartObject();
             json.WriteNumber("formatVersion", ModelJsonWriter.FormatVersion);
             json.WriteString("about", "A Templify template definition: JSON that builds a DOCX and an ODT template. Blocks are paragraphs, tables, lists, boxes, conditionals and loops; text holds {{data.path}} values and [[key]] texts. Each construct below lists where it is written (in), the key that identifies it (key) and its keys.");
+            // An index first: the construct names by where they are written, to find the right one quickly.
+            json.WriteStartObject("index");
+            foreach (IGrouping<string, Construct> group in JsonVocabulary.All.GroupBy(c => c.Group))
+            {
+                json.WriteStartArray(group.Key);
+                foreach (Construct construct in group)
+                {
+                    json.WriteStringValue(construct.Name);
+                }
+
+                json.WriteEndArray();
+            }
+
+            json.WriteEndObject();
             json.WriteStartObject("values");
             foreach ((string name, string description) in JsonVocabulary.Values)
             {

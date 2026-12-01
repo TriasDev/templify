@@ -173,7 +173,10 @@ internal static class JsonOutline
             else
             {
                 JsonArray cells = o["row"] as JsonArray ?? [];
-                string label = Short(string.Join(" | ", cells.Select(c => c is JsonObject co ? Text(co["content"]) : Text(c))));
+                // The columns it covers first (spans count), so adding a column shows which rows still need a cell.
+                int columns = cells.Sum(c => c is JsonObject co && co["span"] is JsonValue span && span.TryGetValue(out int n) ? n : 1);
+                string label = columns.ToString(System.Globalization.CultureInfo.InvariantCulture) + " columns: "
+                    + Short(string.Join(" | ", cells.Select(c => c is JsonObject co ? Text(co["content"]) : Text(c))));
                 nodes.Add(new TemplateJsonNode(rowAt, o["header"]?.GetValueKind() == JsonValueKind.True ? "headerRow" : "row", label, depth));
                 for (int c = 0; c < cells.Count; c++)
                 {

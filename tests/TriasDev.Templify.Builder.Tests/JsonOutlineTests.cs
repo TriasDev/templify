@@ -36,6 +36,15 @@ public sealed class JsonOutlineTests
     }
 
     [Fact]
+    public void Outline_RowLabelStartsWithTheColumnsItCovers()
+    {
+        // The agent trial: adding a column means every row must cover one more; spans count.
+        IReadOnlyList<TemplateJsonNode> rows = TemplateJson.Outline(Sample()).Where(n => n.Kind is "row" or "headerRow").ToList();
+        Assert.NotEmpty(rows);
+        Assert.All(rows.Where(r => r.Pointer.StartsWith("/content/4/blocks/1/", StringComparison.Ordinal)), r => Assert.StartsWith("4 columns: ", r.Label, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Outline_LongTextIsShortened()
     {
         string json = """{ "templifyDefinition": 1, "identity": { "id": "x", "version": 1 }, "content": [ "This paragraph is much longer than forty characters, so it is cut." ] }""";
