@@ -244,7 +244,7 @@ public static class TemplateJson
             return new TemplatePatchResult(false, json, new TemplateCheckResult(TriasDev.Templify.Core.TemplateFormat.Unknown, null, [problem]));
         }
 
-        string text = patched is null ? "null" : patched.ToJsonString(Indented);
+        string text = patched is null ? "null" : patched.ToJsonString(_indented);
         return new TemplatePatchResult(true, text, TemplateInspector.CheckDefinition(text, import, build));
     }
 
@@ -305,7 +305,7 @@ public static class TemplateJson
         return new TemplatePreview(new TemplateCheckResult(template.Format, null, warnings), filled, string.Join("\n", ParagraphTexts(filled, template.Format)));
     }
 
-    private static readonly System.Text.Json.JsonSerializerOptions Indented = new System.Text.Json.JsonSerializerOptions
+    private static readonly System.Text.Json.JsonSerializerOptions _indented = new System.Text.Json.JsonSerializerOptions
     {
         WriteIndented = true,
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
