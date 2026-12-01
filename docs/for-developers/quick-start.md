@@ -241,7 +241,9 @@ Console.WriteLine(string.Join(", ", validation.MissingVariables));
 
 Each missing variable or loop collection is reported as an error of type `MissingVariable` (so `IsValid` is
 `false` for that data) and listed in `MissingVariables`; call `ValidateTemplate(template)` without data to check
-the syntax only. `validation.Warnings` reports loops over empty collections (`EmptyLoopCollection`, controlled by
+the syntax only. Inside a loop, the whole path of an item (`{{line.product.name}}`) is checked against the loop's
+items: it counts as present when at least one item has it (a `null` on the way counts too), otherwise the outer
+scopes and the data are tried, as processing does. `validation.Warnings` reports loops over empty collections (`EmptyLoopCollection`, controlled by
 `WarnOnEmptyLoopCollections`), condition keywords used as variable names (`ReservedWordAsVariable`) and conditions
 that test a variable missing from the data on its own (`MissingConditionVariable`, see below). Warnings never make
 `IsValid` false.

@@ -765,7 +765,9 @@ internal sealed class OdtTemplateValidator
         {
             foreach (LoopScope scope in _loopStack)
             {
-                if (placeholder == scope.IterationVariableName || GetPathRelativeToScope(placeholder, scope) != null)
+                // The whole path must resolve on an item (#299); otherwise the outer scopes are tried, as in processing.
+                if (placeholder == scope.IterationVariableName
+                    || (GetPathRelativeToScope(placeholder, scope) is { } relativePath && ScopedVariableValidator.ResolvesOnAnItem(relativePath, scope.Items)))
                 {
                     return true;
                 }
