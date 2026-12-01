@@ -74,7 +74,7 @@ internal static class Spacers
     /// <summary>Blocks written as one paragraph; whether a raw block is one, only its writer knows (it renders it once).</summary>
     private static bool IsParagraph(Block block, Func<RawXmlBlock, bool> rawIsParagraph) => block switch
     {
-        ParagraphBlock or RuleBlock or TocBlock or PageBreakBlock => true,
+        ParagraphBlock or RuleBlock or SpacerBlock or TocBlock or PageBreakBlock => true,
         RawXmlBlock raw => rawIsParagraph(raw),
         _ => false,
     };

@@ -216,6 +216,9 @@ internal sealed record RawXmlBlock(RawBlock Raw) : Block;
 /// <summary>A table of contents over the headings up to <paramref name="MaxLevel"/>.</summary>
 internal sealed record TocBlock(int MaxLevel) : Block;
 
+/// <summary>Vertical space: an empty paragraph whose line is exactly <paramref name="Height"/> high.</summary>
+internal sealed record SpacerBlock(Length Height) : Block;
+
 /// <summary>A horizontal rule: an empty paragraph whose top border is the line.</summary>
 internal sealed record RuleBlock(BorderLine Line, Length SpaceBefore, Length SpaceAfter) : Block;
 

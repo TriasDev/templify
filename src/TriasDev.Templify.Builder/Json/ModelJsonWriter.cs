@@ -615,6 +615,12 @@ internal sealed class ModelJsonWriter
                 Table(table);
                 break;
 
+            case SpacerBlock spacer:
+                _json.WriteStartObject();
+                _json.WriteString("spacer", JsonValues.Length(spacer.Height));
+                _json.WriteEndObject();
+                break;
+
             case RuleBlock rule:
                 _json.WriteStartObject();
                 _json.WriteStartObject("rule");

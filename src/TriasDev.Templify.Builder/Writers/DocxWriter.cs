@@ -668,6 +668,7 @@ internal static class DocxWriter
             MarkerBlock marker => [MarkerParagraph(marker.Text)],
             TableBlock table => WriteTable(table, frame),
             RuleBlock rule => [RuleParagraph(rule)],
+            SpacerBlock spacer => [SpacerParagraph(spacer)],
             TocBlock toc => TocParagraphs(toc),
             RawXmlBlock raw => [RawElement(RawXml(raw, frame))],
             _ => throw new NotSupportedException($"Block {block.GetType().Name} is not supported by the DOCX writer."),
@@ -693,6 +694,16 @@ internal static class DocxWriter
             string xml = element.ToString(System.Xml.Linq.SaveOptions.DisableFormatting);
             return element.Name.LocalName == "tbl" ? new Table(xml) : new Paragraph(xml);
         }
+
+        /// <summary>A spacer: an empty unstyled paragraph whose line is exactly the height, without space around it.</summary>
+        private static Paragraph SpacerParagraph(SpacerBlock spacer) => new Paragraph(new ParagraphProperties(
+            new SpacingBetweenLines
+            {
+                Before = "0",
+                After = "0",
+                Line = spacer.Height.Twips.ToString(CultureInfo.InvariantCulture),
+                LineRule = LineSpacingRuleValues.Exact,
+            }));
 
         /// <summary>A rule: an empty 1 pt paragraph whose top border is the line (CT_PPrBase order: pBdr, spacing).</summary>
         private static Paragraph RuleParagraph(RuleBlock rule) => new Paragraph(new ParagraphProperties(

@@ -749,3 +749,4 @@ TriasDev.Templify.Builder.ParagraphOptions.KeepLinesTogether(bool value = true) 
 TriasDev.Templify.Builder.ParagraphOptions.KeepWithNext(bool value = true) -> TriasDev.Templify.Builder.ParagraphOptions!
 TriasDev.Templify.Builder.ParagraphOptions.SpaceAfter(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
 TriasDev.Templify.Builder.ParagraphOptions.SpaceBefore(TriasDev.Templify.Builder.Length space) -> TriasDev.Templify.Builder.ParagraphOptions!
+TriasDev.Templify.Builder.BlockComposer.Spacer(TriasDev.Templify.Builder.Length height) -> TriasDev.Templify.Builder.BlockComposer!

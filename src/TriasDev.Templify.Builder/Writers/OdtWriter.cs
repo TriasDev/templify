@@ -145,6 +145,7 @@ internal static class OdtWriter
             ParagraphBlock paragraph => WriteParagraph(paragraph, frame),
             TableBlock table => WriteTable(table, frame),
             RuleBlock rule => new XElement(_text + "p", new XAttribute(_text + "style-name", RuleStyle(rule))),
+            SpacerBlock spacer => new XElement(_text + "p", new XAttribute(_text + "style-name", SpacerStyle(spacer))),
             TocBlock toc => TableOfContents(toc),
             RawXmlBlock raw => new XElement(RawXml(raw, frame)),
             // An empty paragraph of its own carries the break (break-after: no empty line on the new page), so it
@@ -457,6 +458,31 @@ internal static class OdtWriter
                 source,
                 new XElement(_text + "index-body"));
         }
+
+        /// <summary>An automatic paragraph style for a spacer: no margins and a fixed line height; equal heights share one.</summary>
+        private string SpacerStyle(SpacerBlock spacer)
+        {
+            string height = spacer.Height.ToString();
+            if (!_spacerStyles.TryGetValue(height, out string? name))
+            {
+                name = prefix + "Gap" + (_spacerStyles.Count + 1).ToString(CultureInfo.InvariantCulture);
+                _spacerStyles[height] = name;
+                AutomaticStyles.Add(new XElement(
+                    _style + "style",
+                    new XAttribute(_style + "name", name),
+                    new XAttribute(_style + "family", "paragraph"),
+                    new XAttribute(_style + "parent-style-name", StandardStyleName),
+                    new XElement(
+                        _style + "paragraph-properties",
+                        new XAttribute(_fo + "margin-top", "0pt"),
+                        new XAttribute(_fo + "margin-bottom", "0pt"),
+                        new XAttribute(_fo + "line-height", height))));
+            }
+
+            return name;
+        }
+
+        private readonly Dictionary<string, string> _spacerStyles = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>An automatic paragraph style for a rule: a 1 pt line height and the line as the top border.</summary>
         private string RuleStyle(RuleBlock rule)

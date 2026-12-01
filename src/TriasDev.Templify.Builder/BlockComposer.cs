@@ -301,6 +301,24 @@ public class BlockComposer
         return this;
     }
 
+    /// <summary>
+    /// Adds vertical space of a given height: an empty paragraph whose line is exactly that high, without a style of
+    /// its own (a gap that needs no "gap" style).
+    /// </summary>
+    /// <param name="height">The height; more than 0 and at most 72 pt.</param>
+    /// <returns>This composer.</returns>
+    public BlockComposer Spacer(Length height)
+    {
+        EnsureOpen();
+        if (height <= Length.Zero || height > 72.Pt())
+        {
+            throw new ArgumentOutOfRangeException(nameof(height), height, "A spacer is more than 0 and at most 72 pt high.");
+        }
+
+        _blocks.Add(new SpacerBlock(height));
+        return this;
+    }
+
     /// <summary>Adds a bullet list: items at levels, loops and conditionals over items.</summary>
     /// <param name="style">The list style; the style sheet must define it and every level used.</param>
     /// <param name="items">Describes the items.</param>

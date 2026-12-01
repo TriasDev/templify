@@ -483,6 +483,11 @@ internal sealed class JsonComposition
             Model.BorderLine line = Border(rule, "line", at) ?? throw Missing(at, "line");
             c.Rule(line.Width, line.Color, Length(rule, "spaceAbove", at) ?? Builder.Length.Zero, Length(rule, "spaceBelow", at) ?? Builder.Length.Zero);
         }
+        else if (block.TryGetProperty("spacer", out _))
+        {
+            Keys(block, at, "spacer");
+            c.Spacer(Length(block, "spacer", at) ?? throw Missing(at, "spacer"));
+        }
         else if (block.TryGetProperty("toc", out JsonElement toc))
         {
             Keys(block, at, "toc");
@@ -496,7 +501,7 @@ internal sealed class JsonComposition
         }
         else
         {
-            throw new JsonImportException(at, $"Unknown block {Names(block)}; expected a string (a paragraph), paragraph, pageBreak, if, forEach, component, section, list, box, table, rule, toc or raw.");
+            throw new JsonImportException(at, $"Unknown block {Names(block)}; expected a string (a paragraph), paragraph, pageBreak, if, forEach, component, section, list, box, table, rule, spacer, toc or raw.");
         }
     }
 
