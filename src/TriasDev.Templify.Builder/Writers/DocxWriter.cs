@@ -771,13 +771,13 @@ internal static class DocxWriter
             // CT_TblPr order: tblW, tblBorders, tblLayout, tblCellMar, tblLook.
             TableProperties properties = new TableProperties(
                 new TableWidth { Width = widths.Sum(w => w.Twips).ToString(CultureInfo.InvariantCulture), Type = TableWidthUnitValues.Dxa });
-            if (style != null && (style.Outer != null || style.RowRule != null || style.ColumnRule != null))
+            if (style != null && (!style.Outer.IsEmpty || style.RowRule != null || style.ColumnRule != null))
             {
                 properties.Append(new TableBorders(
-                    Border<TopBorder>(style.Outer),
-                    Border<LeftBorder>(style.Outer),
-                    Border<BottomBorder>(style.Outer),
-                    Border<RightBorder>(style.Outer),
+                    Border<TopBorder>(style.Outer.Top),
+                    Border<LeftBorder>(style.Outer.Left),
+                    Border<BottomBorder>(style.Outer.Bottom),
+                    Border<RightBorder>(style.Outer.Right),
                     Border<InsideHorizontalBorder>(style.RowRule),
                     Border<InsideVerticalBorder>(style.ColumnRule)));
             }
@@ -911,9 +911,34 @@ internal static class DocxWriter
                 properties.Append(new GridSpan { Val = cell.Span });
             }
 
-            if (isHeader && style?.HeaderRule is { } rule)
+            // The cell's own lines replace the table's on their sides; a header cell's bottom is the header rule.
+            Edges lines = cell.Borders ?? Edges.None;
+            BorderLine? bottom = lines.Bottom ?? (isHeader ? style?.HeaderRule : null);
+            if (!lines.IsEmpty || bottom != null)
             {
-                properties.Append(new TableCellBorders(Border<BottomBorder>(rule)));
+                // CT_TcBorders order: top, left, bottom, right.
+                TableCellBorders borders = new TableCellBorders();
+                if (lines.Top is { } top)
+                {
+                    borders.Append(Border<TopBorder>(top));
+                }
+
+                if (lines.Left is { } left)
+                {
+                    borders.Append(Border<LeftBorder>(left));
+                }
+
+                if (bottom is { } line)
+                {
+                    borders.Append(Border<BottomBorder>(line));
+                }
+
+                if (lines.Right is { } right)
+                {
+                    borders.Append(Border<RightBorder>(right));
+                }
+
+                properties.Append(borders);
             }
 
             Color? background = cell.Background ?? (isHeader ? style?.HeaderBackground : style?.BodyBackground);

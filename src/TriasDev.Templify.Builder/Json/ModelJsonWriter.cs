@@ -317,7 +317,7 @@ internal sealed class ModelJsonWriter
         Section("table", sheet.TableStyles, style =>
         {
             _json.WriteStartObject(style.Key.Id);
-            BorderIf("outerBorder", style.Outer);
+            EdgesIf("outerBorder", style.Outer);
             BorderIf("rowRule", style.RowRule);
             BorderIf("columnRule", style.ColumnRule);
             BorderIf("headerRule", style.HeaderRule);
@@ -889,7 +889,7 @@ internal sealed class ModelJsonWriter
     /// <summary>A cell: a string (one plain paragraph), a list of blocks, or an object when it has options.</summary>
     private void Cell(TableCellModel cell)
     {
-        bool hasOptions = cell.Span != 1 || cell.Background != null || cell.VerticalAlignment != null || cell.Padding != null;
+        bool hasOptions = cell.Span != 1 || cell.Background != null || cell.VerticalAlignment != null || cell.Padding != null || cell.Borders != null;
         string? text = null;
         ParagraphBlock? single = cell.Content is [ParagraphBlock { List: null, Options: null } only] && IsSingleString(only.Inlines, out text) ? only : null;
         bool ownStyle = single is not null && !Equals(single.Style, _inherited) && single.Style is not null;
@@ -912,6 +912,7 @@ internal sealed class ModelJsonWriter
             _json.WriteString("verticalAlign", Enum(alignment));
         }
 
+        EdgesIf("border", cell.Borders ?? Edges.None);
         if (cell.Padding is { } padding)
         {
             _json.WriteString("padding", JsonValues.Box(padding.Top, padding.Right, padding.Bottom, padding.Left));
@@ -1247,6 +1248,28 @@ internal sealed class ModelJsonWriter
         {
             _json.WriteString(name, ColorText(color));
         }
+    }
+
+    /// <summary>Lines per side: one line string when all four are equal, else an object with the sides that are set.</summary>
+    private void EdgesIf(string name, Edges edges)
+    {
+        if (edges.IsEmpty)
+        {
+            return;
+        }
+
+        if (edges.Top is { } all && edges.Right == all && edges.Bottom == all && edges.Left == all)
+        {
+            _json.WriteString(name, BorderText(all));
+            return;
+        }
+
+        _json.WriteStartObject(name);
+        BorderIf("top", edges.Top);
+        BorderIf("right", edges.Right);
+        BorderIf("bottom", edges.Bottom);
+        BorderIf("left", edges.Left);
+        _json.WriteEndObject();
     }
 
     private void BorderIf(string name, BorderLine? value)

@@ -514,6 +514,11 @@ internal static class StyleRanges
     public static Insets Insets(Length top, Length right, Length bottom, Length left) => new Insets(
         NotNegative(top, nameof(top)), NotNegative(right, nameof(right)), NotNegative(bottom, nameof(bottom)), NotNegative(left, nameof(left)));
 
+    public static Sides Sides(Sides sides, string parameterName) =>
+        sides == Builder.Sides.None || (sides & ~Builder.Sides.All) != 0
+            ? throw new ArgumentException("Name at least one side: Top, Right, Bottom, Left or All.", parameterName)
+            : sides;
+
     public static Length Positive(Length value, string parameterName)
     {
         if (value <= Length.Zero)

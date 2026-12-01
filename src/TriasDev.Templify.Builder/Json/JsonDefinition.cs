@@ -223,7 +223,11 @@ internal sealed class JsonComposition
                 Keys(e, at, "outerBorder", "rowRule", "columnRule", "headerRule", "headerBackground", "cellPadding", "paragraphStyle", "headerParagraphStyle");
                 s.Table(new TableStyleKey(style.Name), t =>
                 {
-                    Apply(Border(e, "outerBorder", at), v => t.OuterBorder(v.Width, v.Color));
+                    foreach ((Sides sides, Model.BorderLine line) in Edges(e, "outerBorder", at))
+                    {
+                        t.OuterBorder(sides, line.Width, line.Color);
+                    }
+
                     Apply(Border(e, "rowRule", at), v => t.RowRule(v.Width, v.Color));
                     Apply(Border(e, "columnRule", at), v => t.ColumnRule(v.Width, v.Color));
                     Apply(Border(e, "headerRule", at), v => t.HeaderRule(v.Width, v.Color));
@@ -851,7 +855,7 @@ internal sealed class JsonComposition
                     throw new JsonImportException(cellAt, "A cell is a string (one paragraph) or an object: { \"content\": [ blocks ] }, { \"style\": \"…\", \"content\": \"…\" }, with span, background and verticalAlign as options.");
                 }
 
-                Keys(cell, cellAt, "span", "background", "verticalAlign", "padding", "style", "content");
+                Keys(cell, cellAt, "span", "background", "verticalAlign", "border", "padding", "style", "content");
                 JsonElement content = Required(cell, "content", cellAt);
                 string? style = String(cell, "style", cellAt);
                 if (style is not null && content.ValueKind != JsonValueKind.String)
@@ -864,6 +868,11 @@ internal sealed class JsonComposition
                     Apply(Int(cell, "span", cellAt), v => c.ColumnSpan(v));
                     Apply(Color(cell, "background", cellAt), v => c.Background(v));
                     Apply(String(cell, "verticalAlign", cellAt), v => c.VerticalAlignment(Enum<CellVerticalAlignment>(v, cellAt + "/verticalAlign")));
+                    foreach ((Sides sides, Model.BorderLine line) in Edges(cell, "border", cellAt))
+                    {
+                        c.Border(sides, line.Width, line.Color);
+                    }
+
                     if (Padding(cell, "padding", cellAt) is { } padding)
                     {
                         c.Padding(padding.Top, padding.Right, padding.Bottom, padding.Left);
@@ -1617,6 +1626,33 @@ internal sealed class JsonComposition
 
     /// <summary>Padding: one to four lengths in CSS order.</summary>
     private (Length Top, Length Right, Length Bottom, Length Left)? Padding(JsonElement owner, string name, string at) => Box(owner, name, at);
+
+    /// <summary>Lines per side: a line string for all four sides, or an object with the sides that are set.</summary>
+    private List<(Sides Sides, Model.BorderLine Line)> Edges(JsonElement owner, string name, string at)
+    {
+        if (!owner.TryGetProperty(name, out JsonElement value))
+        {
+            return [];
+        }
+
+        if (value.ValueKind != JsonValueKind.Object)
+        {
+            return Border(owner, name, at) is { } all ? [(Sides.All, all)] : [];
+        }
+
+        string edgesAt = at + "/" + Escape(name);
+        Keys(value, edgesAt, "top", "right", "bottom", "left");
+        List<(Sides, Model.BorderLine)> edges = new List<(Sides, Model.BorderLine)>();
+        foreach ((string side, Sides sides) in new[] { ("top", Sides.Top), ("right", Sides.Right), ("bottom", Sides.Bottom), ("left", Sides.Left) })
+        {
+            if (Border(value, side, edgesAt) is { } line)
+            {
+                edges.Add((sides, line));
+            }
+        }
+
+        return edges;
+    }
 
     private Model.BorderLine? Border(JsonElement owner, string name, string at)
     {

@@ -755,3 +755,12 @@ TriasDev.Templify.Builder.ParagraphStyleComposer.BorderBottom(TriasDev.Templify.
 TriasDev.Templify.Builder.BoxStyleComposer.Padding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.BoxStyleComposer!
 TriasDev.Templify.Builder.CellComposer.Padding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.CellComposer!
 TriasDev.Templify.Builder.TableStyleComposer.CellPadding(TriasDev.Templify.Builder.Length top, TriasDev.Templify.Builder.Length right, TriasDev.Templify.Builder.Length bottom, TriasDev.Templify.Builder.Length left) -> TriasDev.Templify.Builder.TableStyleComposer!
+TriasDev.Templify.Builder.CellComposer.Border(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.CellComposer!
+TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.Sides.All = TriasDev.Templify.Builder.Sides.Top | TriasDev.Templify.Builder.Sides.Right | TriasDev.Templify.Builder.Sides.Bottom | TriasDev.Templify.Builder.Sides.Left -> TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.Sides.Bottom = 4 -> TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.Sides.Left = 8 -> TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.Sides.None = 0 -> TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.Sides.Right = 2 -> TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.Sides.Top = 1 -> TriasDev.Templify.Builder.Sides
+TriasDev.Templify.Builder.TableStyleComposer.OuterBorder(TriasDev.Templify.Builder.Sides sides, TriasDev.Templify.Builder.Length width, TriasDev.Templify.Builder.Color color) -> TriasDev.Templify.Builder.TableStyleComposer!

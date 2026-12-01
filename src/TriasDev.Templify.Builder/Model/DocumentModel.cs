@@ -100,6 +100,21 @@ internal sealed record Insets(Length Top, Length Right, Length Bottom, Length Le
     public static Insets Of(Length vertical, Length horizontal) => new Insets(vertical, horizontal, vertical, horizontal);
 }
 
+/// <summary>Lines on the four sides; a null side has no line of its own.</summary>
+internal sealed record Edges(BorderLine? Top, BorderLine? Right, BorderLine? Bottom, BorderLine? Left)
+{
+    public static Edges None { get; } = new Edges(null, null, null, null);
+
+    public bool IsEmpty => Top is null && Right is null && Bottom is null && Left is null;
+
+    /// <summary>These edges with <paramref name="line"/> on the given sides.</summary>
+    public Edges With(Sides sides, BorderLine line) => new Edges(
+        sides.HasFlag(Sides.Top) ? line : Top,
+        sides.HasFlag(Sides.Right) ? line : Right,
+        sides.HasFlag(Sides.Bottom) ? line : Bottom,
+        sides.HasFlag(Sides.Left) ? line : Left);
+}
+
 /// <summary>A line: width and colour.</summary>
 internal sealed record BorderLine(Length Width, Color Color);
 
@@ -190,6 +205,9 @@ internal sealed class TableCellModel
 
     public CellVerticalAlignment? VerticalAlignment { get; set; }
 
+    /// <summary>Gets or sets the cell's own lines, replacing the table style's on those sides; null for none.</summary>
+    public Edges? Borders { get; set; }
+
     /// <summary>Gets or sets the cell's own padding, replacing the table style's; null for the style's.</summary>
     public Insets? Padding { get; set; }
 }
@@ -210,7 +228,7 @@ internal sealed class BoxStyleDefinition(BoxStyleKey key)
     /// <summary>The box as a table style: the border all round, the background on its cell.</summary>
     public TableStyleDefinition AsTableStyle() => new TableStyleDefinition(new TableStyleKey("Box_" + Key.Id))
     {
-        Outer = Border,
+        Outer = new Edges(Border, Border, Border, Border),
         BodyBackground = Background,
         Padding = Padding,
     };
@@ -237,7 +255,8 @@ internal sealed class TableStyleDefinition(TableStyleKey key)
 
     public TableStyleKey Key { get; } = key;
 
-    public BorderLine? Outer { get; set; }
+    /// <summary>Gets or sets the lines around the table, per side.</summary>
+    public Edges Outer { get; set; } = Edges.None;
 
     public BorderLine? RowRule { get; set; }
 

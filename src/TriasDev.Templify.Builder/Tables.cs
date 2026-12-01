@@ -71,10 +71,17 @@ public sealed class TableStyleComposer
     /// <param name="width">The line width.</param>
     /// <param name="color">The colour.</param>
     /// <returns>This composer.</returns>
-    public TableStyleComposer OuterBorder(Length width, Color color)
+    public TableStyleComposer OuterBorder(Length width, Color color) => OuterBorder(Sides.All, width, color);
+
+    /// <summary>Sets the border on some sides of the table, for example only a rule above it.</summary>
+    /// <param name="sides">The sides; not <see cref="Sides.None"/>.</param>
+    /// <param name="width">The line width.</param>
+    /// <param name="color">The colour.</param>
+    /// <returns>This composer.</returns>
+    public TableStyleComposer OuterBorder(Sides sides, Length width, Color color)
     {
         _owner.EnsureOpen();
-        _style.Outer = Line(width, color);
+        _style.Outer = _style.Outer.With(StyleRanges.Sides(sides, nameof(sides)), Line(width, color));
         return this;
     }
 
@@ -598,6 +605,20 @@ public sealed class CellComposer : BlockComposer
         }
 
         _cell.Span = columns;
+        return this;
+    }
+
+    /// <summary>
+    /// Draws a line of the cell's own on some sides, replacing the table style's line there. On an edge shared with a
+    /// neighbour both formats draw the wider line. Repeated calls add sides; the last line for a side wins.
+    /// </summary>
+    /// <param name="sides">The sides; not <see cref="Sides.None"/>.</param>
+    /// <param name="width">The line width; more than 0 and at most 6 pt.</param>
+    /// <param name="color">The colour.</param>
+    /// <returns>This composer.</returns>
+    public CellComposer Border(Sides sides, Length width, Color color)
+    {
+        _cell.Borders = (_cell.Borders ?? Edges.None).With(StyleRanges.Sides(sides, nameof(sides)), StyleRanges.Line(width, color, nameof(width)));
         return this;
     }
 
