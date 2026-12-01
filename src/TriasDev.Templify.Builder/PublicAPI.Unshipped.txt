@@ -784,3 +784,6 @@ TriasDev.Templify.Builder.TemplatePath<T>.Le(TriasDev.Templify.Builder.TemplateP
 TriasDev.Templify.Builder.TemplatePath<T>.Lt(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
 TriasDev.Templify.Builder.TemplatePath<T>.NotEq(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
 TriasDev.Templify.Builder.TemplatePath<T>.StartsWith(TriasDev.Templify.Builder.TemplatePath other) -> TriasDev.Templify.Builder.Condition!
+TriasDev.Templify.Builder.BlockComposer.TableOfContents(int maxLevel, System.Action<TriasDev.Templify.Builder.TableOfContentsComposer!>! entries) -> TriasDev.Templify.Builder.BlockComposer!
+TriasDev.Templify.Builder.TableOfContentsComposer
+TriasDev.Templify.Builder.TableOfContentsComposer.Level(int level, TriasDev.Templify.Builder.ParagraphStyleKey! style) -> TriasDev.Templify.Builder.TableOfContentsComposer!

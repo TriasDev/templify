@@ -648,6 +648,17 @@ internal sealed class ModelJsonWriter
                 _json.WriteStartObject();
                 _json.WriteStartObject("toc");
                 _json.WriteNumber("maxLevel", toc.MaxLevel);
+                if (toc.EntryStyles is { Count: > 0 } entryStyles)
+                {
+                    _json.WriteStartObject("levels");
+                    foreach ((int level, ParagraphStyleKey style) in entryStyles)
+                    {
+                        _json.WriteString(level.ToString(System.Globalization.CultureInfo.InvariantCulture), style.Id);
+                    }
+
+                    _json.WriteEndObject();
+                }
+
                 _json.WriteEndObject();
                 _json.WriteEndObject();
                 break;

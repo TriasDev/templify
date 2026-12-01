@@ -452,7 +452,7 @@ internal static class OdtWriter
                 source.Add(new XElement(
                     _text + "table-of-content-entry-template",
                     new XAttribute(_text + "outline-level", level),
-                    new XAttribute(_text + "style-name", "Contents_20_" + level.ToString(CultureInfo.InvariantCulture)),
+                    new XAttribute(_text + "style-name", toc.EntryStyles?.GetValueOrDefault(level)?.Id ?? "Contents_20_" + level.ToString(CultureInfo.InvariantCulture)),
                     new XElement(_text + "index-entry-link-start"),
                     new XElement(_text + "index-entry-text"),
                     new XElement(_text + "index-entry-tab-stop", new XAttribute(_style + "type", "right"), new XAttribute(_style + "leader-char", ".")),

@@ -153,4 +153,10 @@ internal static class DiagnosticCodes
 
     /// <summary>A list item uses a level its list style does not define.</summary>
     public const string UndefinedListLevel = "TB8001";
+
+    /// <summary>A table of contents' entry style is a heading: it would list its own entries.</summary>
+    public const string TocEntryStyleIsHeading = "TB8002";
+
+    /// <summary>Two tables of contents give one level different entry styles; DOCX has one per level.</summary>
+    public const string ConflictingTocEntryStyles = "TB8003";
 }

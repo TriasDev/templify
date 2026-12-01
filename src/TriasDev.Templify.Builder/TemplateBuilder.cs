@@ -83,6 +83,7 @@ public static class TemplateBuilder
 
         CheckStylesAreDefined(allBlocks, styles, context);
         TableLayout.Check(allBlocks, page.FrameWidth, styles, context);
+        CheckTocEntryStyles(allBlocks, styles, context);
         context.CurrentLocation = null;
 
         if (context.Errors.Count > 0)
@@ -102,6 +103,34 @@ public static class TemplateBuilder
         DataContract contract = DataContract.Collect(allBlocks);
         TemplateStamp stamp = TemplateStamp.For(definition.Identity!, contract, options.Language, ComponentVersions.In(allBlocks));
         return new ComposedTemplate(new DocumentModel(body, options.Language, styles, info, stamp, page), userStyles, contract, context);
+    }
+
+    /// <summary>Entry styles of tables of contents: defined, not headings, one per level across the template.</summary>
+    private static void CheckTocEntryStyles(IReadOnlyList<Block> blocks, StyleSheet styles, BuildContext context)
+    {
+        Dictionary<int, ParagraphStyleKey> used = new Dictionary<int, ParagraphStyleKey>();
+        foreach (TocBlock toc in BlockTree.All(blocks).OfType<TocBlock>())
+        {
+            context.At(toc);
+            foreach ((int level, ParagraphStyleKey style) in toc.EntryStyles ?? new Dictionary<int, ParagraphStyleKey>())
+            {
+                if (styles.Find(style) == null)
+                {
+                    context.Error(DiagnosticCodes.UndefinedStyle, $"A table of contents uses the entry style '{style.Id}' for level {level}, which the template's style sheet does not define.");
+                }
+                else if (styles.OutlineLevelOf(style) is int outline)
+                {
+                    context.Error(DiagnosticCodes.TocEntryStyleIsHeading, $"The entry style '{style.Id}' of level {level} is a heading (outline level {outline}); the table of contents would list its own entries.");
+                }
+
+                if (used.TryGetValue(level, out ParagraphStyleKey? earlier) && earlier != style)
+                {
+                    context.Error(DiagnosticCodes.ConflictingTocEntryStyles, $"Two tables of contents give level {level} the entry styles '{earlier.Id}' and '{style.Id}'; DOCX has one entry style per level.");
+                }
+
+                used.TryAdd(level, style);
+            }
+        }
     }
 
     private static void CheckStylesAreDefined(IReadOnlyList<Block> body, StyleSheet styles, BuildContext context)

@@ -386,6 +386,27 @@ public class BlockComposer
         return this;
     }
 
+    /// <summary>
+    /// Adds a table of contents with styled entries: <c>c.TableOfContents(3, toc =&gt; toc.Level(1, Styles.TocPart))</c>.
+    /// Levels without a style keep the application's own entry style.
+    /// </summary>
+    /// <param name="maxLevel">The deepest outline level listed, 1 to 9.</param>
+    /// <param name="entries">Sets the entry style per level.</param>
+    /// <returns>This composer.</returns>
+    public BlockComposer TableOfContents(int maxLevel, Action<TableOfContentsComposer> entries)
+    {
+        ArgumentNullException.ThrowIfNull(entries);
+        TableOfContents(maxLevel);
+        TableOfContentsComposer composer = new TableOfContentsComposer(maxLevel);
+        entries(composer);
+        if (composer.Levels.Count > 0)
+        {
+            _blocks[^1] = new TocBlock(maxLevel, composer.Levels);
+        }
+
+        return this;
+    }
+
     /// <summary>Adds a reusable component's content.</summary>
     /// <param name="component">The component.</param>
     /// <returns>This composer.</returns>

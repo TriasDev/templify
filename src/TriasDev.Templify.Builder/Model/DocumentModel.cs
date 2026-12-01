@@ -247,7 +247,9 @@ internal sealed class BoxStyleDefinition(BoxStyleKey key)
 internal sealed record RawXmlBlock(RawBlock Raw) : Block;
 
 /// <summary>A table of contents over the headings up to <paramref name="MaxLevel"/>.</summary>
-internal sealed record TocBlock(int MaxLevel) : Block;
+/// <param name="MaxLevel">The deepest outline level listed.</param>
+/// <param name="EntryStyles">The paragraph style of the entries per level; null or missing levels for the application's own.</param>
+internal sealed record TocBlock(int MaxLevel, IReadOnlyDictionary<int, ParagraphStyleKey>? EntryStyles = null) : Block;
 
 /// <summary>Vertical space: an empty paragraph whose line is exactly <paramref name="Height"/> high.</summary>
 internal sealed record SpacerBlock(Length Height) : Block;

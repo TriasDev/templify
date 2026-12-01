@@ -512,8 +512,29 @@ internal sealed class JsonComposition
         else if (block.TryGetProperty("toc", out JsonElement toc))
         {
             Keys(block, at, "toc");
-            Keys(toc, at + "/toc", "maxLevel");
-            c.TableOfContents(Int(toc, "maxLevel", at + "/toc") ?? 3);
+            Keys(toc, at + "/toc", "maxLevel", "levels");
+            int maxLevel = Int(toc, "maxLevel", at + "/toc") ?? 3;
+            if (toc.TryGetProperty("levels", out _))
+            {
+                string levelsAt = at + "/toc/levels";
+                c.TableOfContents(maxLevel, t =>
+                {
+                    foreach (JsonProperty level in Members(toc, "levels"))
+                    {
+                        if (!int.TryParse(level.Name, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int number))
+                        {
+                            throw new JsonImportException(levelsAt + "/" + Escape(level.Name), $"'{level.Name}' is not a level: use \"1\" to \"{maxLevel}\".");
+                        }
+
+                        string style = level.Value.ValueKind == JsonValueKind.String ? level.Value.GetString()! : throw new JsonImportException(levelsAt + "/" + Escape(level.Name), "An entry style is the id of a paragraph style.");
+                        t.Level(number, ParagraphStyle(style));
+                    }
+                });
+            }
+            else
+            {
+                c.TableOfContents(maxLevel);
+            }
         }
         else if (block.TryGetProperty("raw", out JsonElement raw))
         {
