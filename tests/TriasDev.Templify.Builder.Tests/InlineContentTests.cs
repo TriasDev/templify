@@ -283,7 +283,8 @@ public sealed partial class InlineContentTests
             List<XElement> paragraphs = content.Descendants(_text + "p").ToList();
             Assert.Equal(3, paragraphs.Count);
             Assert.Equal("TemplifyPageBreak", paragraphs[1].Attribute(_text + "style-name")!.Value);
-            XElement style = content.Root!.Element(_office + "automatic-styles")!.Elements(_style + "style").Single();
+            // Since #298 the paragraph after the break has an automatic style too (no space before at the page top).
+            XElement style = content.Root!.Element(_office + "automatic-styles")!.Elements(_style + "style").Single(s => s.Attribute(_style + "name")!.Value == "TemplifyPageBreak");
             Assert.Equal("page", style.Element(_style + "paragraph-properties")!.Attribute(_fo + "break-after")!.Value);
         }
 

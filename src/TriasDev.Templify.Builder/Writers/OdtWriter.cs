@@ -115,9 +115,18 @@ internal static class OdtWriter
         {
             List<Block> flattened = BlockFlattener.Flatten(blocks).ToList();
             List<XElement> elements = new List<XElement>();
+            bool afterPageBreak = false;
             for (int i = 0; i < flattened.Count; i++)
             {
-                elements.Add(WriteBlock(flattened[i], frame));
+                elements.Add(WriteBlock(afterPageBreak ? TopOfPage(flattened[i]) : flattened[i], frame));
+
+                // Markers vanish when filling, so the paragraph after them is the one at the top of the page.
+                afterPageBreak = flattened[i] switch
+                {
+                    PageBreakBlock => true,
+                    MarkerBlock => afterPageBreak,
+                    _ => false,
+                };
                 if (Spacers.After(flattened[i], i + 1 < flattened.Count ? flattened[i + 1] : null, raw => RawIsParagraph(raw, frame)))
                 {
                     elements.Add(WriteParagraph(Spacers.Paragraph, frame));
@@ -135,6 +144,14 @@ internal static class OdtWriter
         {
             return WriteBlocks(blocks, frame);
         }
+
+        /// <summary>
+        /// The first paragraph after a page break without space before. LibreOffice does this for DOCX (Word's rule: its
+        /// import writes margin-top 0 on that paragraph) but not for ODT, so the ODT says it itself (#298 F11).
+        /// </summary>
+        private static Block TopOfPage(Block block) => block is ParagraphBlock paragraph
+            ? paragraph with { Options = (paragraph.Options ?? new ParagraphOverrides(null, null, null, null)) with { SpaceBefore = Length.Zero } }
+            : block;
 
         private XElement WriteBlock(Block block, Length frame) => block switch
         {
@@ -781,7 +798,14 @@ internal static class OdtWriter
             }
 
             style.Add(new XAttribute(_style + "class", "text"));
-            AddIfNotEmpty(style, ParagraphProperties(definition.Paragraph));
+            // LibreOffice reads a style's top and bottom margin as one item: a derived style that sets one would lose the
+            // inherited other (#298 F10), so it is restated from the parent chain.
+            Model.ParagraphProperties own = definition.Paragraph;
+            bool restate = definition.BasedOn is not null && (own.SpaceBefore is null) != (own.SpaceAfter is null);
+            AddIfNotEmpty(style, ParagraphProperties(
+                own,
+                own.SpaceBefore ?? (restate ? sheet.SpaceBeforeOf(definition.BasedOn) : null),
+                own.SpaceAfter ?? (restate ? sheet.SpaceAfterOf(definition.BasedOn) : null)));
             AddIfNotEmpty(style, TextProperties(definition.Text));
             styles.Add(style);
         }
@@ -979,15 +1003,15 @@ internal static class OdtWriter
         return properties;
     }
 
-    private static XElement ParagraphProperties(Model.ParagraphProperties paragraph)
+    private static XElement ParagraphProperties(Model.ParagraphProperties paragraph, Length? spaceBefore, Length? spaceAfter)
     {
         XElement properties = new XElement(_style + "paragraph-properties");
-        if (paragraph.SpaceBefore is { } before)
+        if (spaceBefore is { } before)
         {
             properties.Add(new XAttribute(_fo + "margin-top", before.ToString()));
         }
 
-        if (paragraph.SpaceAfter is { } after)
+        if (spaceAfter is { } after)
         {
             properties.Add(new XAttribute(_fo + "margin-bottom", after.ToString()));
         }

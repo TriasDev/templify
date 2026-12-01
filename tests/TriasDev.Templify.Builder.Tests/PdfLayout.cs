@@ -84,10 +84,11 @@ internal static partial class PdfLayout
         return LibreOfficeRunner.Convert(filled, template.FileExtension.TrimStart('.'), "pdf", "pdf");
     }
 
-    /// <summary>The words of the first page in reading order.</summary>
-    public static List<Word> Words(byte[] pdf)
+    /// <summary>The words of a page (the first by default) in reading order.</summary>
+    public static List<Word> Words(byte[] pdf, int page = 1)
     {
-        string html = Run(Tool("pdftotext"), pdf, "pdf", (file, _) => ["-bbox", "-f", "1", "-l", "1", file, "-"], output: null);
+        string number = page.ToString(CultureInfo.InvariantCulture);
+        string html = Run(Tool("pdftotext"), pdf, "pdf", (file, _) => ["-bbox", "-f", number, "-l", number, file, "-"], output: null);
         return WordBox().Matches(html).Select(m => new Word(
             System.Net.WebUtility.HtmlDecode(m.Groups[5].Value),
             Number(m.Groups[1].Value),
