@@ -815,3 +815,8 @@ static TriasDev.Templify.Builder.Json.TemplateJson.Outline(string! json) -> Syst
 static TriasDev.Templify.Builder.Json.TemplateJson.Read(string! json, string! pointer) -> string!
 static TriasDev.Templify.Builder.Json.TemplateJsonNode.operator !=(TriasDev.Templify.Builder.Json.TemplateJsonNode? left, TriasDev.Templify.Builder.Json.TemplateJsonNode? right) -> bool
 static TriasDev.Templify.Builder.Json.TemplateJsonNode.operator ==(TriasDev.Templify.Builder.Json.TemplateJsonNode? left, TriasDev.Templify.Builder.Json.TemplateJsonNode? right) -> bool
+TriasDev.Templify.Builder.Json.TemplatePatchResult
+TriasDev.Templify.Builder.Json.TemplatePatchResult.Applied.get -> bool
+TriasDev.Templify.Builder.Json.TemplatePatchResult.Check.get -> TriasDev.Templify.Builder.TemplateCheckResult!
+TriasDev.Templify.Builder.Json.TemplatePatchResult.Json.get -> string!
+static TriasDev.Templify.Builder.Json.TemplateJson.Patch(string! json, string! patch, TriasDev.Templify.Builder.Json.TemplateJsonImportOptions! import, TriasDev.Templify.Builder.TemplateBuildOptions? build = null) -> TriasDev.Templify.Builder.Json.TemplatePatchResult!

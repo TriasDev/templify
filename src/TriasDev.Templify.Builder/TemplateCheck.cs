@@ -109,5 +109,8 @@ internal static class CheckCodes
 
     /// <summary>A component the template was built from is at an older version, or no longer registered.</summary>
     public const string OlderComponent = "TB9306";
+
+    /// <summary>A JSON Patch could not be applied to a definition (malformed, missing path, failed test).</summary>
+    public const string PatchFailed = "TB9207";
 }
 

@@ -207,6 +207,52 @@ public static class TemplateJson
     }
 
     /// <summary>
+    /// Applies a JSON Patch (RFC 6902: add, remove, replace, move, copy, test) to a definition, all operations or none,
+    /// and checks the result like <see cref="TemplateInspector.CheckDefinition"/>: the import with the data catalogue
+    /// and, with <paramref name="build"/>, the build. The host saves <see cref="TemplatePatchResult.Json"/> when the check
+    /// is Ok; an agent reads the problems, located by JSON pointer, and sends the next patch.
+    /// </summary>
+    /// <param name="json">The definition.</param>
+    /// <param name="patch">The patch: a JSON array of operations.</param>
+    /// <param name="import">The import options; <see cref="TemplateJsonImportOptions.Data"/> is required.</param>
+    /// <param name="build">The options to build with; null to check the import only.</param>
+    /// <returns>Whether it applied, the new definition and its check.</returns>
+    /// <exception cref="ArgumentException">The definition is not JSON, or the import options have no data catalogue.</exception>
+    public static TemplatePatchResult Patch(string json, string patch, TemplateJsonImportOptions import, TemplateBuildOptions? build = null)
+    {
+        ArgumentNullException.ThrowIfNull(patch);
+        ArgumentNullException.ThrowIfNull(import);
+        if (import.Data is null)
+        {
+            throw new ArgumentException("Checking a patched definition needs the current data catalogue (TemplateJsonImportOptions.Data).", nameof(import));
+        }
+
+        JsonNode document = JsonOutline.Parse(json);
+        JsonNode? patched;
+        try
+        {
+            patched = JsonPatch.Apply(document, patch);
+        }
+        catch (JsonPatchException exception)
+        {
+            TemplateCheckProblem problem = new TemplateCheckProblem(CheckCodes.PatchFailed, TemplateCheckSeverity.Error, exception.Message)
+            {
+                Location = exception.Index < 0 ? string.Empty : "/" + exception.Index.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            };
+            return new TemplatePatchResult(false, json, new TemplateCheckResult(TriasDev.Templify.Core.TemplateFormat.Unknown, null, [problem]));
+        }
+
+        string text = patched is null ? "null" : patched.ToJsonString(Indented);
+        return new TemplatePatchResult(true, text, TemplateInspector.CheckDefinition(text, import, build));
+    }
+
+    private static readonly System.Text.Json.JsonSerializerOptions Indented = new System.Text.Json.JsonSerializerOptions
+    {
+        WriteIndented = true,
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
+
+    /// <summary>
     /// Imports a JSON definition. The result builds with <see cref="TemplateBuilder.Build"/> like a C# definition;
     /// problems are reported as build errors with the JSON pointer in <see cref="BuildDiagnostic.Location"/>.
     /// </summary>
