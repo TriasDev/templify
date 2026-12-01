@@ -71,6 +71,7 @@ public sealed class OdtValidationParityTests
         { "orphan else and elseif", new[] { "{{#else}}", "x", "{{#elseif B}}" } },
         { "nested end markers in loop", new[] { "{{#foreach Items}}", "{{#if A}}", "{{Title}}", "{{/if}}{{/foreach}}" } },
         { "text next to nested markers", new[] { "{{#foreach Items}}", "Sub: {{#if Active}}", "{{Title}}", "{{/if}}", "{{/foreach}}" } },
+        { "nested item paths (#299)", new[] { "{{#foreach item in Items}}", "{{item.Details.Code}} {{item.Details.Nope}} {{Details.Nope}}", "{{#if item.Details.Nope}}", "x", "{{/if}}", "{{/foreach}}" } },
     };
 
     [Theory]
@@ -126,7 +127,7 @@ public sealed class OdtValidationParityTests
         ["List"] = new List<string> { "a" },
         ["Items"] = new List<Dictionary<string, object>>
         {
-            new() { ["Title"] = "i1", ["Active"] = true },
+            new() { ["Title"] = "i1", ["Active"] = true, ["Details"] = new Dictionary<string, object> { ["Code"] = "d" } },
             new() { ["Title"] = "i2" },
         },
         ["Categories"] = new List<Dictionary<string, object>>

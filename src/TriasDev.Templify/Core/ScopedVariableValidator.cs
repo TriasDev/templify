@@ -397,10 +397,9 @@ internal sealed class ScopedVariableValidator
             }
 
             // Property access via the named iteration variable (e.g., {{item.Name}}) or implicit
-            // property access (e.g., {{Name}}, {{Address.City}}).
-            // Note: During static validation, only the root property is verified against the loop items;
-            // runtime processing reports invalid nested paths.
-            if (GetPathRelativeToScope(placeholder, scope) != null)
+            // property access (e.g., {{Name}}, {{Address.City}}): the whole path must resolve on an item
+            // (#299). Otherwise processing falls back to the outer scopes, and so does validation.
+            if (GetPathRelativeToScope(placeholder, scope) is { } relativePath && ResolvesOnAnItem(relativePath, scope.Items))
             {
                 return true;
             }
@@ -408,6 +407,21 @@ internal sealed class ScopedVariableValidator
 
         // Try global scope
         return _resolver.TryResolveValue(_data, placeholder, out _);
+    }
+
+    /// <summary>
+    /// Whether a path relative to the loop items resolves on at least one item. A null on the way counts as present
+    /// (the item has the property, its value is empty), as in processing.
+    /// </summary>
+    internal static bool ResolvesOnAnItem(string relativePath, IReadOnlyList<object?> items)
+    {
+        if (relativePath.IndexOfAny(['.', '[']) < 0 || !PropertyPath.TryParse(relativePath, out PropertyPath? path) || path == null)
+        {
+            // One segment: the aggregated item properties already hold it.
+            return true;
+        }
+
+        return items.Any(item => item != null && PropertyPathResolver.TryResolvePath(item, path, out _));
     }
 
     private static IReadOnlyList<LoopBlock> DetectLoops(IReadOnlyList<OpenXmlElement> elements)
