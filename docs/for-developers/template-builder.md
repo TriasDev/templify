@@ -180,11 +180,14 @@ Loops always have a named item, so nested loops can reach outer items:
 ```csharp
 c.ForEach(order["lines"], "line", (line, b) => b.Paragraph(Body, x =>
 {
-    x.Value(line.Number);          // {{@number}}
+    x.Value(line.Loop.Number);     // {{@number}}
     x.Text(". ");
     x.Value(line["description"]);  // {{line.description}}
 }));
 ```
+
+The loop's metadata is under `Loop`: `line.Loop.Index` (`{{@index}}`), `Number`, `Count`, `IsFirst` and `IsLast`. It
+is a member of its own, so a data property named `Number` or `Count` is always the data.
 
 Tables loop over rows (`table.ForEachRow`, `RowsIf`), and lists loop over items (`list.ForEach`). A `LoopItem` that
 escapes its loop, or loop metadata of an outer loop used in an inner one, is a build error.
@@ -360,8 +363,9 @@ default); `[JsonIgnore]` hides a property. A collection property gives a `Templa
 item has the item type's properties. Every generated property is shorthand for the lambda form, which always works too:
 `order.Path(o => o.Customer.Name)`.
 
-- A property whose name the path or loop item type already uses (`Number`, `Count`, `Index` on a loop item; `Path`,
-  `Items`, `Exists`, `IsEmpty` on a path) is not generated (information TBG001); use the lambda there.
+- A property whose name the path or loop item type already uses (`Self`, `Item`, `Loop`, `Path`, `Items` on a loop
+  item; `Path`, `Items`, `Exists`, `IsEmpty`, `IsNotEmpty`, the comparison methods on a path) is not generated, and the
+  build warns (TBG001): `order.Exists` would mean the condition "order exists", not the property. Use the lambda there.
 - Types of .NET itself (`Uri`, `Version`, …) get a path but are not walked into, like the lambda API. Private,
   protected and `file` types, ref structs (`Span<T>`) and ref-returning properties are skipped. An `[Obsolete]` data
   property gives an `[Obsolete]` path property.
