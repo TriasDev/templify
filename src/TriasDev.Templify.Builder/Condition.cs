@@ -169,7 +169,12 @@ internal static class ConditionText
             throw new ArgumentOutOfRangeException(parameterName, value, "A condition compares with a finite number of at most 7.9e27.");
         }
 
-        return ((decimal)value).ToString(CultureInfo.InvariantCulture);
+        // The shortest text that reads back as the same double ("R"), without an exponent. A cast to decimal is exact on
+        // .NET 11 (19.99 → 19.989999999999998436805981328) and rounded on .NET 10, which made the bytes differ by runtime.
+        string shortest = value.ToString("R", CultureInfo.InvariantCulture);
+        return shortest.Contains('E', StringComparison.Ordinal)
+            ? decimal.Parse(shortest, NumberStyles.Float, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)
+            : shortest;
     }
 }
 
