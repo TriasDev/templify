@@ -592,6 +592,7 @@ When adding new features:
 
 ### Public API Compatibility (hard rule)
 The library has external consumers. **Do not change, remove or rename public API** (types, members, signatures, namespaces) as a side effect of a fix or refactoring.
+This rule is for the core library (`TriasDev.Templify`). The builder packages (`TriasDev.Templify.Builder`, `TriasDev.Templify.Builder.Testing`) are experimental (`[assembly: Experimental("TPLB001")]`, `0.x`): their API may change when a change needs it, without compatibility shims; record every change in their `PublicAPI.*.txt` files (entries carry the `[TPLB001]` prefix) and in the commit message.
 - Public API is tracked in `src/TriasDev.Templify/PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt`; the build fails on undeclared additions (RS0016) or removals/changes (RS0017). `dotnet pack` validates against the last released package (`PackageValidationBaselineVersion`).
 - New public API → add it to `PublicAPI.Unshipped.txt` deliberately. Prefer `internal` unless the symbol is meant for consumers.
 - Retire API with `[Obsolete]`; remove only in a major version.
