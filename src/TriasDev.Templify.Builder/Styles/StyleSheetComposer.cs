@@ -380,13 +380,15 @@ public sealed class ParagraphStyleComposer
     /// <summary>Draws a line under the paragraph, for example under a running head.</summary>
     /// <param name="width">The line width; more than 0 and at most 6 pt.</param>
     /// <param name="color">The colour.</param>
-    /// <param name="space">The space between the text and the line; not negative.</param>
+    /// <param name="space">The space between the text and the line; 0 to 31 pt (what DOCX holds), in whole points in DOCX.</param>
     /// <returns>This composer.</returns>
     public ParagraphStyleComposer BorderBottom(Length width, Color color, Length space)
     {
         _owner.EnsureOpen();
         _style.Paragraph.BorderBottom = StyleRanges.Line(width, color, nameof(width));
-        _style.Paragraph.BorderBottomSpace = StyleRanges.NotNegative(space, nameof(space));
+        _style.Paragraph.BorderBottomSpace = StyleRanges.NotNegative(space, nameof(space)) > 31.Pt()
+            ? throw new ArgumentOutOfRangeException(nameof(space), space, "The space between text and border is at most 31 pt.")
+            : space;
         return this;
     }
 

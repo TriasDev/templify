@@ -258,7 +258,8 @@ public sealed class TableComposer
     public TableComposer Indent(Length indent)
     {
         EnsureOpen();
-        _table.Indent = StyleRanges.NotNegative(indent, nameof(indent));
+        // No indent is the table at the frame's start: zero writes nothing, so both formats place it alike.
+        _table.Indent = StyleRanges.NotNegative(indent, nameof(indent)) == Length.Zero ? null : indent;
         return this;
     }
 
@@ -764,7 +765,8 @@ internal static class TableLayout
             context.Error(DiagnosticCodes.UndefinedStyle, $"A box uses the box style '{box.Id}', which the template's style sheet does not define.");
         }
 
-        if (table.Indent is { } indent && indent >= frame)
+        // Compared in twips, the unit written: 160 mm and an A4 frame (210 − 25 − 25 mm) differ by a rounding millipoint.
+        if (table.Indent is { } indent && indent.Twips >= frame.Twips)
         {
             context.Error(DiagnosticCodes.TableTooWide, $"A table is indented by {indent}, but its container is only {frame} wide.");
             return;
@@ -797,11 +799,15 @@ internal static class TableLayout
             int column = 0;
             foreach (TableCellModel cell in row.Cells)
             {
-                Length cellFrame = CellFrame(widths, column, cell.Span, PaddingOf(cell, tableStyle));
-                if (cellFrame <= Length.Zero)
+                // Only padding the definition sets is an error when it takes the whole width: a narrow gutter column
+                // with Word's default cell margins built before #296 and still does.
+                Insets padding = PaddingOf(cell, tableStyle);
+                Length cellFrame = CellFrame(widths, column, cell.Span, padding);
+                bool ownPadding = cell.Padding != null || (tableStyle != null && tableStyle.Padding != TableStyleDefinition.DefaultPadding);
+                if (cellFrame <= Length.Zero && ownPadding)
                 {
                     context.At(table);
-                    context.Error(DiagnosticCodes.TableTooWide, $"A cell's left and right padding take all of its {cellFrame + PaddingOf(cell, tableStyle).Left + PaddingOf(cell, tableStyle).Right} width.");
+                    context.Error(DiagnosticCodes.TableTooWide, $"A cell's left and right padding ({padding.Left}, {padding.Right}) take all of its {cellFrame + padding.Left + padding.Right} width.");
                 }
                 else
                 {
