@@ -230,12 +230,12 @@ public sealed class OrderConfirmation(BrandTheme theme) : ITemplateDefinition
             table.Row(r =>
             {
                 r.ParagraphStyle(Styles.TableHeader);
-                r.Cell(cell => cell.ColumnSpan(3).Paragraph(t["total"]));
-                r.Cell(cell => cell.Paragraph(x => x.Value(order["total"], ValueFormat.Currency)));
+                r.Cell(cell => cell.ColumnSpan(3).Border(Sides.Top, 1.Pt(), c.Shared<BrandTheme>().Accent).Paragraph(t["total"]));
+                r.Cell(cell => cell.Border(Sides.Top, 1.Pt(), c.Shared<BrandTheme>().Accent).Paragraph(x => x.Value(order["total"], ValueFormat.Currency)));
             });
         });
 
-        c.Paragraph(x => x.Text(t["freeExpress"] + " ").Expression(order["isExpress"] & order["total"].Gt(1000), ValueFormat.YesNo));
+        c.Paragraph(null, x => x.Text(t["freeExpress"] + " ").Expression(order["isExpress"] & order["total"].Gt(1000), ValueFormat.YesNo), p => p.SpaceBefore(6.Pt()));
     }
 
     private static void Status(BlockComposer c, TemplateTexts t, TemplatePath order)

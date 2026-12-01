@@ -253,6 +253,9 @@ internal sealed record TocBlock(int MaxLevel) : Block;
 internal sealed record SpacerBlock(Length Height) : Block;
 
 /// <summary>A horizontal rule: an empty paragraph whose top border is the line.</summary>
+/// <param name="Line">The line.</param>
+/// <param name="SpaceBefore">The space above the line.</param>
+/// <param name="SpaceAfter">The space below the line.</param>
 /// <param name="Width">The rule's width from the start of the frame; null for the whole frame.</param>
 internal sealed record RuleBlock(BorderLine Line, Length SpaceBefore, Length SpaceAfter, Length? Width = null) : Block;
 
