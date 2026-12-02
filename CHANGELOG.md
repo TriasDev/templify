@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.11.0](https://github.com/TriasDev/templify/compare/v1.10.0...v1.11.0) (2026-12-01)
 
+### ⚠️ Upgrade notes
+
+#### `ValidateTemplate` reports more problems
+
+Processing output of existing templates does not change (apart from the bug fixes below). `ValidateTemplate` is stricter, so a template that passed before can now fail:
+
+- **Block marker with other text** ([#253](https://github.com/TriasDev/templify/issues/253)): a `{{#if}}`, `{{#foreach}}`, `{{/if}}` … marker that shares its paragraph (or table row) with other text is now a `ValidationErrorType.BlockMarkerWithText` error. Processing drops that text, as before, and now reports it as a `ProcessingWarningType.BlockMarkerWithText` warning. Move the marker into its own paragraph.
+- **Template lint** ([#255](https://github.com/TriasDev/templify/issues/255)): unterminated tags (`ValidationErrorType.UnterminatedTag`), several block markers in one paragraph (`ValidationErrorType.MultipleBlockMarkers`) and orphan `{{/if}}`, `{{#else}}`, `{{#elseif}}`, `{{/foreach}}` are errors. Structural errors now carry a location (`body, table 1, row 2, cell 3, paragraph 1: '…'`) in `Location`, and the same error at two places is reported at each.
+- **Loop item paths with data** ([#299](https://github.com/TriasDev/templify/issues/299)): `ValidateTemplate(stream, data)` resolves the whole path of a loop item (`{{item.Customer.Name}}`), not only its first segment. A nested path that no item has is now a `MissingVariable` error (values) or a `MissingConditionVariable` warning (conditions).
+
+#### New enum members
+
+`ValidationErrorType.BlockMarkerWithText`, `UnterminatedTag`, `MultipleBlockMarkers` and `ProcessingWarningType.BlockMarkerWithText`. A `switch` over these enums without a default branch needs the new cases.
 
 ### Features
 
