@@ -149,6 +149,7 @@ TriasDev.Templify.Core.ProcessingWarning.ProcessingWarning(TriasDev.Templify.Cor
 TriasDev.Templify.Core.ProcessingWarning.Type.get -> TriasDev.Templify.Core.ProcessingWarningType
 TriasDev.Templify.Core.ProcessingWarning.VariableName.get -> string?
 TriasDev.Templify.Core.ProcessingWarningType
+TriasDev.Templify.Core.ProcessingWarningType.BlockMarkerWithText = 4 -> TriasDev.Templify.Core.ProcessingWarningType
 TriasDev.Templify.Core.ProcessingWarningType.ExpressionFailed = 3 -> TriasDev.Templify.Core.ProcessingWarningType
 TriasDev.Templify.Core.ProcessingWarningType.MissingLoopCollection = 1 -> TriasDev.Templify.Core.ProcessingWarningType
 TriasDev.Templify.Core.ProcessingWarningType.MissingVariable = 0 -> TriasDev.Templify.Core.ProcessingWarningType
@@ -203,14 +204,17 @@ TriasDev.Templify.Core.ValidationError.Type.get -> TriasDev.Templify.Core.Valida
 TriasDev.Templify.Core.ValidationError.Type.init -> void
 TriasDev.Templify.Core.ValidationError.ValidationError() -> void
 TriasDev.Templify.Core.ValidationErrorType
+TriasDev.Templify.Core.ValidationErrorType.BlockMarkerWithText = 8 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.InvalidConditionalExpression = 6 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.InvalidDocument = 7 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.InvalidPlaceholderSyntax = 4 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.MissingVariable = 5 -> TriasDev.Templify.Core.ValidationErrorType
+TriasDev.Templify.Core.ValidationErrorType.MultipleBlockMarkers = 10 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.UnmatchedConditionalEnd = 1 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.UnmatchedConditionalStart = 0 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.UnmatchedLoopEnd = 3 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationErrorType.UnmatchedLoopStart = 2 -> TriasDev.Templify.Core.ValidationErrorType
+TriasDev.Templify.Core.ValidationErrorType.UnterminatedTag = 9 -> TriasDev.Templify.Core.ValidationErrorType
 TriasDev.Templify.Core.ValidationResult
 TriasDev.Templify.Core.ValidationResult.AllPlaceholders.get -> System.Collections.Generic.IReadOnlyList<string!>!
 TriasDev.Templify.Core.ValidationResult.AllPlaceholders.init -> void
