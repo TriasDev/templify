@@ -107,3 +107,53 @@ public sealed class InputLimitTests
         Assert.Single(texts, t => t == "item x");
     }
 }
+
+/// <summary>#302: the size of a JSON definition is limited (TB9206).</summary>
+public sealed class DefinitionLimitTests
+{
+    private static string Definition(int paragraphs) =>
+        """{ "templifyDefinition": 1, "identity": { "id": "size", "version": 1 }, "content": [ """
+        + string.Join(", ", Enumerable.Repeat("\"Hello\"", paragraphs))
+        + " ] }";
+
+    // Values: the root, its version, the identity object with two values, the content array, one string per paragraph.
+    private static int Values(int paragraphs) => 6 + paragraphs;
+
+    [Fact]
+    public void Length_JustBelow_Imports_JustAbove_IsTB9206()
+    {
+        string json = Definition(10);
+        TemplateJson.Import(json, new TemplateJsonImportOptions { MaximumLength = json.Length });
+
+        TemplateBuildException exception = Assert.Throws<TemplateBuildException>(() => TemplateJson.Import(json, new TemplateJsonImportOptions { MaximumLength = json.Length - 1 }));
+        BuildDiagnostic error = Assert.Single(exception.Errors);
+        Assert.Equal("TB9206", error.Code);
+        Assert.Equal(string.Empty, error.Location);
+    }
+
+    [Fact]
+    public void Values_JustBelow_Imports_JustAbove_IsTB9206()
+    {
+        string json = Definition(10);
+        TemplateJson.Import(json, new TemplateJsonImportOptions { MaximumValues = Values(10) });
+
+        TemplateBuildException exception = Assert.Throws<TemplateBuildException>(() => TemplateJson.Import(json, new TemplateJsonImportOptions { MaximumValues = Values(10) - 1 }));
+        Assert.Equal("TB9206", Assert.Single(exception.Errors).Code);
+    }
+
+    [Fact]
+    public void Defaults_AreDocumented()
+    {
+        TemplateJsonImportOptions options = new TemplateJsonImportOptions();
+        Assert.Equal(1_000_000, options.MaximumLength);
+        Assert.Equal(100_000, options.MaximumValues);
+    }
+
+    [Fact]
+    public void CheckDefinition_ReportsTheLimit()
+    {
+        TemplateCheckResult result = TemplateInspector.CheckDefinition(Definition(10), new TemplateJsonImportOptions { Data = DataCatalog.From<object>(), MaximumValues = 5 });
+        Assert.Equal(TemplateCheckStatus.Broken, result.Status);
+        Assert.Equal("TB9206", Assert.Single(result.Problems).Code);
+    }
+}

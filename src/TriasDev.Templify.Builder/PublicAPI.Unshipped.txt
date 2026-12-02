@@ -811,3 +811,7 @@
 [TPLB001]TriasDev.Templify.Builder.LoopInfo.Number.get -> TriasDev.Templify.Builder.TemplatePath
 [TPLB001]TriasDev.Templify.Builder.LoopItem.Loop.get -> TriasDev.Templify.Builder.LoopInfo!
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Loop.get -> TriasDev.Templify.Builder.LoopInfo!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumLength.get -> int
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumLength.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumValues.get -> int
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumValues.init -> void

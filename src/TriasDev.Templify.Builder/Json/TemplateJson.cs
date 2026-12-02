@@ -106,7 +106,7 @@ public static class TemplateJson
         ITemplateDefinition imported;
         try
         {
-            imported = Import(json, new TemplateJsonImportOptions { Assets = assets, Components = export.Components, Shared = shared, AllowRawXml = true, AcceptsAnyValueFormat = true });
+            imported = Import(json, new TemplateJsonImportOptions { Assets = assets, Components = export.Components, Shared = shared, AllowRawXml = true, AcceptsAnyValueFormat = true, MaximumLength = int.MaxValue, MaximumValues = int.MaxValue });
         }
         catch (TemplateBuildException exception)
         {
@@ -331,6 +331,11 @@ public static class TemplateJson
     {
         ArgumentNullException.ThrowIfNull(json);
         options ??= new TemplateJsonImportOptions();
+        if (json.Length > options.MaximumLength)
+        {
+            throw TooLarge($"The definition has {json.Length} characters; at most {options.MaximumLength} are accepted (TemplateJsonImportOptions.MaximumLength).");
+        }
+
         System.Text.Json.JsonElement root;
         try
         {
@@ -340,6 +345,11 @@ public static class TemplateJson
         catch (System.Text.Json.JsonException exception)
         {
             throw Invalid(string.Empty, "The text is not JSON: " + exception.Message);
+        }
+
+        if (!WithinValues(root, options.MaximumValues))
+        {
+            throw TooLarge($"The definition has more than {options.MaximumValues} JSON values (TemplateJsonImportOptions.MaximumValues).");
         }
 
         if (root.ValueKind != System.Text.Json.JsonValueKind.Object
@@ -385,6 +395,42 @@ public static class TemplateJson
         {
             throw new TemplateBuildException(problems);
         }
+    }
+
+    private static TemplateBuildException TooLarge(string message) =>
+        new TemplateBuildException([new BuildDiagnostic(DiagnosticCodes.DefinitionTooLarge, message) { Location = string.Empty }]);
+
+    /// <summary>Whether a JSON value holds at most <paramref name="maximum"/> values, itself included (iterative: no deep recursion).</summary>
+    private static bool WithinValues(System.Text.Json.JsonElement root, int maximum)
+    {
+        Stack<System.Text.Json.JsonElement> pending = new Stack<System.Text.Json.JsonElement>();
+        pending.Push(root);
+        long count = 0;
+        while (pending.Count > 0)
+        {
+            if (++count > maximum)
+            {
+                return false;
+            }
+
+            System.Text.Json.JsonElement element = pending.Pop();
+            if (element.ValueKind == System.Text.Json.JsonValueKind.Object)
+            {
+                foreach (System.Text.Json.JsonProperty property in element.EnumerateObject())
+                {
+                    pending.Push(property.Value);
+                }
+            }
+            else if (element.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                foreach (System.Text.Json.JsonElement item in element.EnumerateArray())
+                {
+                    pending.Push(item);
+                }
+            }
+        }
+
+        return true;
     }
 
     private static TemplateBuildException Invalid(string location, string message) =>
