@@ -383,3 +383,48 @@ public sealed class UploadLimitTests
         return copy;
     }
 }
+
+/// <summary>#302: no definition within the import limits makes Preview, CheckDefinition or Check grow out of bounds.</summary>
+public sealed class LimitPropertyTests
+{
+    private sealed record Root(System.Text.Json.JsonElement Data);
+
+    public static TheoryData<int> Seeds => new TheoryData<int>(Enumerable.Range(0, 12));
+
+    /// <summary>Loops nested <paramref name="depth"/> deep, and in the innermost body a path indexed at every level.</summary>
+    private static string Definition(int depth, int index)
+    {
+        string indexed = "data." + string.Join(".", Enumerable.Range(0, depth).Select(level => $"c{level}[{index}]")) + ".leaf";
+        string body = $$$"""[ "{{l{{{depth - 1}}}.leaf}} {{{{{indexed}}}}}" ]""";
+        for (int level = depth - 1; level >= 0; level--)
+        {
+            string collection = level == 0 ? "data.c0" : $"l{level - 1}.c{level}";
+            body = $$"""[ { "forEach": "{{collection}}", "as": "l{{level}}", "body": {{body}} } ]""";
+        }
+
+        return $$"""{ "templifyDefinition": 1, "identity": { "id": "nested", "version": 1 }, "content": {{body}} }""";
+    }
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void RandomNestingAndIndexes_StayBounded(int seed)
+    {
+        Random random = new Random(302 + seed);
+        int depth = random.Next(1, 7);
+        int index = random.Next(0, 1000);
+        string json = Definition(depth, index);
+        TemplateJsonImportOptions import = new TemplateJsonImportOptions { Data = DataCatalog.From<Root>() };
+
+        TemplatePreview preview = InputLimitTests.Bounded(() => TemplateJson.Preview(json, import, BuilderHarness.Options(TemplateFormat.Docx)));
+        Assert.Equal(TemplateCheckStatus.Ok, preview.Check.Status);
+
+        Assert.Equal(TemplateCheckStatus.Ok, InputLimitTests.Bounded(() => TemplateInspector.CheckDefinition(json, import)).Status);
+
+        foreach (TemplateFormat format in BuilderHarness.Formats)
+        {
+            GeneratedTemplate upload = TemplateBuilder.Build(TemplateJson.Import(json, import), BuilderHarness.Options(format));
+            TemplateCheckResult check = InputLimitTests.Bounded(() => TemplateInspector.Check(upload.OpenRead(), new TemplateCheckOptions { Data = DataCatalog.From<Root>() }));
+            Assert.DoesNotContain(check.Problems, p => p.Severity == TemplateCheckSeverity.Error);
+        }
+    }
+}
