@@ -34,6 +34,18 @@ public sealed class TemplateJsonImportOptions
     public bool AllowRawXml { get; init; }
 
     /// <summary>
+    /// Gets the most characters a definition may have; a longer one is refused (TB9206) before it is read. Default:
+    /// 1,000,000. A definition comes from outside (a customer, an agent): cap what you accept.
+    /// </summary>
+    public int MaximumLength { get; init; } = 1_000_000;
+
+    /// <summary>
+    /// Gets the most JSON values (objects, arrays, strings, numbers, booleans, nulls) a definition may have; more is
+    /// refused (TB9206). Default: 100,000.
+    /// </summary>
+    public int MaximumValues { get; init; } = 100_000;
+
+    /// <summary>
     /// Whether any value format is accepted: the export's self-check, which reads back what the C# definition wrote
     /// (host formats included); the host's own list applies when it imports.
     /// </summary>

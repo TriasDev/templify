@@ -244,7 +244,7 @@ builds it; its problems carry the JSON pointer. See the known limits for what th
 
 | Code | Severity | Meaning |
 |---|---|---|
-| TB9300 | error | The syntax is broken (unclosed loop, …) or the file is not a DOCX/ODT template. |
+| TB9300 | error | The syntax is broken (unclosed loop, …), the file is not a DOCX/ODT template, or it exceeds an upload limit (below). |
 | TB9301 | error | The copy reads a path the data does not have (`DataPath` names it as the copy writes it). |
 | TB9302 | error | Filling with the data's shape fails, for example a loop over a value. |
 | TB9303 | warning | No stamp: edited in an application that dropped it, or not built by the builder. |
@@ -252,6 +252,22 @@ builds it; its problems carry the JSON pointer. See the known limits for what th
 | TB9305 | warning | Built from an older version of the definition than `Expected`. |
 | TB9306 | warning | Built from an older version of a component, or from one no longer registered in `Components`. |
 | TB92xx, others | error | `CheckDefinition`: the import's and the build's own codes (TB9203: unknown data path). |
+
+**Upload limits.** An upload comes from outside, so `Check` reads the package once within limits before anything
+parses it, counting what the entries really unpack to (a ZIP can declare false sizes). Exceeding a limit is TB9300 at
+the entry (`word/document.xml`) or paragraph (`content.xml, paragraph 12`), and the check stops there. The defaults fit
+real templates with room to spare; raise them in `TemplateCheckOptions` if yours are larger. Cap the size of the raw
+upload in the host too: `Check` reads the whole stream before it looks inside.
+
+| Option | Default | Limits |
+|---|---|---|
+| `MaximumEntries` | 1,000 | entries in the package |
+| `MaximumUnpackedSize` | 64 MiB | bytes all entries unpack to |
+| `MaximumMarkupSize` | 8 MiB | bytes the XML entries unpack to (recognised by content, not name: what the engine parses; about half a second of checking per MiB) |
+| `MaximumParagraphLength` | 20,000 | characters of text in one paragraph |
+
+The trial fill uses witness data in which a collection answers every index (`lines[999]`) with one shared item and
+loops once, so it is linear in the template, however many indexes and nested loops it has.
 
 **Changing the data.** Adding a field is safe. Renaming or removing one is a breaking change: stored templates that read
 it break. Check every stored template after such a change (for example on deploy) and show the result to the users
@@ -556,8 +572,24 @@ Export the definitions a host stores with `TemplateJsonExportOptions.TextLanguag
 the JSON and an agent can read and change them; without, the texts come from the host's catalogue and the agent only
 sees the keys.
 
-A patch that cannot be applied (malformed, a missing path, a failed `test` operation, a `move` into its own child)
-changes nothing and reports TB9207 at the operation (`/1` is the second). The description and the schema are generated
+A patch that cannot be applied (malformed, a missing path, a failed `test` operation, a `move` or `copy` into its own
+child, or a limit below) changes nothing and reports TB9207 at the operation (`/1` is the second).
+
+**Limits.** Everything an agent sends is input from outside. Cap it in the host as well (request size, rate), and keep
+these limits, which hold whatever the host does:
+
+| Limit | Default | Exceeded |
+|---|---|---|
+| `TemplateJsonImportOptions.MaximumLength` | 1,000,000 characters | TB9206 at `""` (import, check, preview); a patch that would make the definition longer: TB9207 at the operation |
+| `TemplateJsonImportOptions.MaximumValues` | 100,000 JSON values (objects, arrays, strings, numbers, …) | TB9206 at `""` |
+| operations in one patch | 1,000 | TB9207 at `/1000` |
+| depth of a patched definition | 64 levels | TB9207 at the operation |
+
+A patch's growth is counted per operation, so a `copy` that doubles the definition is refused before memory runs
+out; a patch longer than `MaximumLength` is refused at `""`, and one that copies or removes more than 16 times
+`MaximumLength` in total at the operation that crosses it. `Patch` writes the result compact (as the length is counted);
+`Read` gives indented parts to read. `Preview` without data fills with the contract's witness, which, like the check's, loops once and answers every
+index with one item; `Preview` with data fills with the host's data as it is. The description and the schema are generated
 from one vocabulary that a test compares with the reader, so they always describe what the import accepts.
 
 ## Testing your definitions

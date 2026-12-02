@@ -115,6 +115,9 @@ internal static class DiagnosticCodes
     /// <summary>A theme value the host sets on import names a token the definition's theme does not have; it is not used.</summary>
     public const string UnusedThemeValue = "TB9205";
 
+    /// <summary>A JSON definition is longer or has more values than the import options allow.</summary>
+    public const string DefinitionTooLarge = "TB9206";
+
     /// <summary><see cref="TemplateComposer.Page"/> was called more than once.</summary>
     public const string PageAlreadySet = "TB6001";
 

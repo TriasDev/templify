@@ -108,9 +108,9 @@ public sealed class DataContractTests
 
         Dictionary<string, object?> order = Assert.IsType<Dictionary<string, object?>>(witness["order"]);
         Assert.Equal("x", order["number"]);
-        Dictionary<string, object?> line = Assert.IsType<Dictionary<string, object?>>(Assert.Single(Assert.IsType<List<object?>>(order["lines"])));
+        Dictionary<string, object?> line = Assert.IsType<Dictionary<string, object?>>(Assert.Single(Assert.IsAssignableFrom<System.Collections.IList>(order["lines"]).Cast<object?>()));
         Assert.Equal("x", line["description"]);
-        Assert.Equal("x", Assert.Single(Assert.IsType<List<object?>>(line["tags"])));
+        Assert.Equal("x", Assert.Single(Assert.IsAssignableFrom<System.Collections.IList>(line["tags"]).Cast<object?>()));
         Assert.Equal("x", ((Dictionary<string, object?>)((Dictionary<string, object?>)order["customer"]!)["address"]!)["city"]);
     }
 

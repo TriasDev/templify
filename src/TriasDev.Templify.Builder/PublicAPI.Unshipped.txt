@@ -811,3 +811,15 @@
 [TPLB001]TriasDev.Templify.Builder.LoopInfo.Number.get -> TriasDev.Templify.Builder.TemplatePath
 [TPLB001]TriasDev.Templify.Builder.LoopItem.Loop.get -> TriasDev.Templify.Builder.LoopInfo!
 [TPLB001]TriasDev.Templify.Builder.LoopItem<T>.Loop.get -> TriasDev.Templify.Builder.LoopInfo!
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumLength.get -> int
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumLength.init -> void
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumValues.get -> int
+[TPLB001]TriasDev.Templify.Builder.Json.TemplateJsonImportOptions.MaximumValues.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumEntries.get -> int
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumEntries.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumUnpackedSize.get -> long
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumUnpackedSize.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumMarkupSize.get -> long
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumMarkupSize.init -> void
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumParagraphLength.get -> int
+[TPLB001]TriasDev.Templify.Builder.TemplateCheckOptions.MaximumParagraphLength.init -> void
