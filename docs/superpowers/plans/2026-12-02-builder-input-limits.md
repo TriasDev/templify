@@ -73,4 +73,4 @@ depth and count guards in the patch applier.
 - [ ] `Limits_RandomNestingAndIndexes_StayBounded`: seeded random definitions (loop depth 1–6, indexes 0–999) through
   Preview and CheckDefinition + built upload through Check; each < 2 s and < 100 MB.
 - [ ] Docs: limits table and the agent-input sentence in `docs/for-developers/template-builder.md`.
-- [ ] File the core issue for the quadratic unterminated-tag scan; link it in #302.
+- [x] Core issue #321 for the quadratic unterminated-tag scan.
