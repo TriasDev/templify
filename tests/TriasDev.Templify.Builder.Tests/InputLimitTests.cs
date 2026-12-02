@@ -157,3 +157,90 @@ public sealed class DefinitionLimitTests
         Assert.Equal("TB9206", Assert.Single(result.Problems).Code);
     }
 }
+
+/// <summary>#302: a JSON Patch cannot grow a definition without bound (TB9207 at the operation).</summary>
+public sealed class PatchLimitTests
+{
+    private const string Definition = """{"templifyDefinition":1,"identity":{"id":"patch","version":1},"content":["Hello","World"]}""";
+
+    private static TemplatePatchResult Patch(string patch, int maximumLength = 1_000_000) =>
+        TemplateJson.Patch(Definition, patch, new TemplateJsonImportOptions { Data = DataCatalog.From<object>(), MaximumLength = maximumLength });
+
+    private static TemplateCheckProblem Refused(TemplatePatchResult result, string location)
+    {
+        Assert.False(result.Applied);
+        Assert.Equal(Definition, result.Json);
+        TemplateCheckProblem problem = Assert.Single(result.Check.Problems);
+        Assert.Equal("TB9207", problem.Code);
+        Assert.Equal(location, problem.Location);
+        return problem;
+    }
+
+    private static string Operations(IEnumerable<string> operations) => "[" + string.Join(",", operations) + "]";
+
+    [Fact]
+    public void SelfCopies_AreRefused()
+    {
+        string patch = Operations(Enumerable.Repeat("""{"op":"copy","from":"/content","path":"/content/-"}""", 23));
+        TemplatePatchResult result = InputLimitTests.Bounded(() => Patch(patch));
+        Refused(result, "/0");
+    }
+
+    [Fact]
+    public void DoublingCopies_StopAtTheSizeLimit()
+    {
+        string patch = Operations(Enumerable.Range(0, 23).SelectMany(_ => new[]
+        {
+            """{"op":"copy","from":"/content","path":"/b"}""",
+            """{"op":"copy","from":"/b","path":"/content/-"}""",
+        }));
+        TemplatePatchResult result = InputLimitTests.Bounded(() => Patch(patch));
+        Assert.False(result.Applied);
+        Assert.Equal("TB9207", Assert.Single(result.Check.Problems).Code);
+    }
+
+    [Fact]
+    public void Size_JustBelow_Applies_JustAbove_IsRefused()
+    {
+        // The copied value "Hello" is 7 characters of JSON.
+        const string patch = """[{"op":"copy","from":"/content/0","path":"/content/-"}]""";
+        TemplatePatchResult fits = Patch(patch, Definition.Length + 7);
+        Assert.True(fits.Applied);
+        Assert.DoesNotContain(fits.Check.Problems, p => p.Code == "TB9207");
+
+        Refused(Patch(patch, Definition.Length + 6), "/0");
+    }
+
+    [Fact]
+    public void Removing_MakesRoomAgain()
+    {
+        const string patch = """[{"op":"remove","path":"/content/1"},{"op":"copy","from":"/content/0","path":"/content/-"}]""";
+        Assert.True(Patch(patch, Definition.Length).Applied);
+    }
+
+    [Fact]
+    public void CopyIntoItsOwnSource_IsRefused()
+    {
+        Refused(Patch("""[{"op":"add","path":"/x","value":{"a":[]}},{"op":"copy","from":"/x","path":"/x/a/-"}]"""), "/1");
+    }
+
+    [Fact]
+    public void Operations_JustBelow_Apply_JustAbove_AreRefused()
+    {
+        const string test = """{"op":"test","path":"/templifyDefinition","value":1}""";
+        Assert.True(Patch(Operations(Enumerable.Repeat(test, 1000))).Applied);
+        Refused(Patch(Operations(Enumerable.Repeat(test, 1001))), "/1000");
+    }
+
+    [Fact]
+    public void TooDeep_IsRefused_NoException()
+    {
+        string deep = new string('[', 60) + new string(']', 60);
+        string patch = $$"""
+            [{"op":"add","path":"/a","value":{{deep}}},
+             {"op":"add","path":"/b","value":{{deep}}},
+             {"op":"copy","from":"/a","path":"/b/0/0/0/0/0/-"}]
+            """;
+        Refused(Patch(patch), "/2");
+    }
+}

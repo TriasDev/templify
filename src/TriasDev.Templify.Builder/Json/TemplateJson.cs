@@ -233,7 +233,7 @@ public static class TemplateJson
         JsonNode? patched;
         try
         {
-            patched = JsonPatch.Apply(document, patch);
+            patched = JsonPatch.Apply(document, patch, json.Length, import.MaximumLength);
         }
         catch (JsonPatchException exception)
         {
