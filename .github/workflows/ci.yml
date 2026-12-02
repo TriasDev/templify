@@ -164,6 +164,22 @@ jobs:
       - name: Pack
         run: dotnet pack src/TriasDev.Templify/TriasDev.Templify.csproj --no-build --configuration Release --output ./artifacts
 
+      # The builder packages, as the release packs them: a packaging error shows on the PR, not in the release.
+      - name: Pack the builder packages
+        run: |
+          for project in src/TriasDev.Templify.Builder src/TriasDev.Templify.Builder.Testing; do
+            dotnet pack "$project" --no-build --configuration Release --output ./artifacts
+          done
+          ./.github/scripts/check-builder-package.sh ./artifacts "$(tr -d '[:space:]' < src/TriasDev.Templify.Builder/version.txt)"
+
+      # On the builder's release PR: the core it depends on must be released first (the publish job checks it again,
+      # but only after the tag exists).
+      - name: Check that the core is released (builder release PR)
+        if: startsWith(github.head_ref, 'release-please--branches--main--components--builder')
+        run: |
+          git fetch --tags --unshallow --quiet || git fetch --tags --quiet
+          ./.github/scripts/check-core-released.sh
+
       - name: Upload NuGet package artifact
         uses: actions/upload-artifact@v7
         with:

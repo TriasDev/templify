@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The builder is experimental (TPLB001, docs/for-developers/template-builder.md#preview-status); this repository opts in. -->
+    <NoWarn>$(NoWarn);TPLB001</NoWarn>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TriasDev.Templify.Builder\TriasDev.Templify.Builder.csproj" />
+    <ProjectReference Include="..\..\src\TriasDev.Templify.Builder.Testing\TriasDev.Templify.Builder.Testing.csproj" />
+    <!-- The typed path generator (in a package it comes with TriasDev.Templify.Builder): order.Number instead of
+         order.Path(o => o.Number) in TypedOrderConfirmation. -->
+    <ProjectReference Include="..\..\src\TriasDev.Templify.Builder.Generators\TriasDev.Templify.Builder.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="logo.png" LogicalName="logo.png" />
+    <EmbeddedResource Include="sample-data.json" LogicalName="sample-data.json" />
+  </ItemGroup>
+
+</Project>
