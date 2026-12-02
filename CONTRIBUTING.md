@@ -256,15 +256,20 @@ dotnet format --no-restore
 ```
 templify/
 ├── src/
-│   └── TriasDev.Templify/                   # Core library (NuGet package)
+│   ├── TriasDev.Templify/                   # Core library (NuGet package)
+│   ├── TriasDev.Templify.Builder/           # Template builder (NuGet package, experimental 0.x)
+│   ├── TriasDev.Templify.Builder.Testing/   # Builder test kit (NuGet package, experimental 0.x)
+│   └── TriasDev.Templify.Builder.Generators/ # Typed-path source generator (ships inside the builder package)
 ├── tests/
 │   ├── TriasDev.Templify.Tests/             # Core library tests
+│   ├── TriasDev.Templify.Builder.Tests/     # Builder tests (incl. LibreOffice round trips)
 │   ├── TriasDev.Templify.Converter.Tests/   # Converter tests
 │   └── TriasDev.Templify.Tools.Tests/       # Tests for GUI view models and DocumentGenerator
 ├── benchmarks/
 │   └── TriasDev.Templify.Benchmarks/        # BenchmarkDotNet performance benchmarks
 ├── samples/
-│   └── TriasDev.Templify.Demo/              # Demo console application
+│   ├── TriasDev.Templify.Demo/              # Demo console application
+│   └── TriasDev.Templify.Builder.Sample/    # Builder sample (order confirmation)
 ├── tools/
 │   ├── TriasDev.Templify.Converter/         # CLI converter (OpenXMLTemplates → Templify)
 │   ├── TriasDev.Templify.Gui/               # Avalonia GUI application
@@ -359,9 +364,12 @@ every change to OpenDocument code or the shared engine, and before every release
 
 ```bash
 dotnet test tests/TriasDev.Templify.Tests/TriasDev.Templify.Tests.csproj -c Release -f net11.0 --filter "Category=LibreOffice"
+dotnet test tests/TriasDev.Templify.Builder.Tests/TriasDev.Templify.Builder.Tests.csproj -c Release --filter "Category=LibreOffice"
 ```
 
-They need LibreOffice installed (macOS default path is detected; otherwise set `TEMPLIFY_SOFFICE` to the `soffice`
+The second line is for builder changes and before every builder release PR; the builder's round trips also need
+poppler (`pdftotext`, `pdftoppm`, `pdffonts`, `pdfimages`, looked up in `/opt/homebrew/bin`, `/usr/local/bin` and
+`/usr/bin`). They need LibreOffice installed (macOS default path is detected; otherwise set `TEMPLIFY_SOFFICE` to the `soffice`
 executable). The run must show **0 skipped** — a skipped run means LibreOffice was not found. Put the result in the PR
 description.
 
@@ -568,6 +576,38 @@ mkdocs build --strict
   `PackageValidationBaselineVersion` to the released version (once it is indexed on nuget.org).
 - Write PR titles for users: they become changelog lines. Put behavior changes and migration notes in the PR description
   so maintainers can carry them into the release notes.
+
+### Builder releases (preview, 0.x)
+
+`TriasDev.Templify.Builder` and `TriasDev.Templify.Builder.Testing` have their own version line and their own
+release-please package (`src/TriasDev.Templify.Builder`, component `builder`, tags `builder-v0.x.y`, changelog
+`src/TriasDev.Templify.Builder/CHANGELOG.md`):
+
+- Core and builder get separate release PRs (`separate-pull-requests`), each with its own changelog.
+- The builder's release-please package is `src` without `src/TriasDev.Templify` (`exclude-paths`), so commits to any
+  of the three shipped builder projects (`src/TriasDev.Templify.Builder`, `.Builder.Testing`, `.Builder.Generators`)
+  count for the builder; `version-file` and `changelog-path` keep `version.txt` and `CHANGELOG.md` in
+  `src/TriasDev.Templify.Builder`. The core package excludes those projects, the builder tests and sample, and `docs/`,
+  so builder commits do not reach the core release notes. Root files (solution, `Directory.*.props`, `CLAUDE.md`,
+  `CONTRIBUTING.md`, CI) count for core: change them in their own `build`/`chore`/`docs`/`ci` commits.
+- The PR that merges builder work into `main` gets a `chore(builder): …` title and a merge commit (no
+  `BEGIN_COMMIT_OVERRIDE`, no `BREAKING CHANGE`): GitHub puts the title into the merge commit body, and
+  release-please would read a `feat:` title as a core change.
+- `src/TriasDev.Templify.Builder/version.txt` is the single version source of both packages; release-please updates
+  it in the builder's release PR. During `0.x`, a breaking change bumps the minor version (`bump-minor-pre-major`).
+- The builder package depends on the core version in `TriasDev.Templify.csproj`. **Release core first** when the
+  builder needs unreleased core changes: the `publish-builder` job refuses to publish when that core version is not
+  on nuget.org or when the core source changed since its tag.
+- Merging the builder's release PR runs `publish-builder` (builder tests, pack, Trusted Publishing with the `nuget`
+  environment, as for core). The core release job is not involved.
+- The builder packages are experimental (`[assembly: Experimental("TPLB001")]`, docs "Preview status"): their API may
+  change in any `0.x` release, and the compatibility rules for core do not apply. There is no
+  `PackageValidationBaselineVersion` for them. Their `PublicAPI.*.txt` files are still kept (entries carry the
+  `[TPLB001]` prefix), so every change of the API is visible in review. After a builder release, move the
+  `PublicAPI.Unshipped.txt` entries to `PublicAPI.Shipped.txt` in the builder, the test kit and the generator, and the
+  generator's `AnalyzerReleases.Unshipped.md` entries to `AnalyzerReleases.Shipped.md`.
+- The first release is 0.1.0 (`"initial-version"` in `release-please-config.json`; it no longer applies once a builder
+  release exists).
 
 ---
 

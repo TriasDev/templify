@@ -12,18 +12,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Solution Structure
 
-`templify.slnx` holds 9 projects in solution folders that mirror the directories (same layout as TriasDev/tabular):
+`templify.slnx` holds 14 projects in solution folders that mirror the directories (same layout as TriasDev/tabular):
 
 - `src/` (only what ships to NuGet)
   - **TriasDev.Templify** - Core library with template processing logic
+  - **TriasDev.Templify.Builder** - Code-first template builder (0.x preview, own version line): generates .docx/.odt templates from C#; uses the core's public API only. Design: `docs/superpowers/specs/2026-11-25-template-builder-design.md`, epic #261
+  - **TriasDev.Templify.Builder.Testing** - Consumer test kit for the builder (same version line): `TemplateVerifier` (`VerifyAll` over languages × formats: build, ValidateTemplate, witness and sample fills, DOCX schema / ODT package, determinism, contract parity), `TemplateSnapshot` (canonical text dump), `LibreOfficeConverter`
+  - **TriasDev.Templify.Builder.Generators** - Roslyn source generator for typed data paths (`order.Number`); not a package of its own, it ships inside the builder package (`analyzers/dotnet/cs`). Must load in Roslyn 5.0 (.NET 10 SDK)
 - `tests/`
   - **TriasDev.Templify.Tests** - xUnit test suite (~2,360 tests, ~91% line / ~85% branch coverage)
   - **TriasDev.Templify.Tools.Tests** - xUnit tests for the tools/apps (GUI ViewModel/services headless, DocumentGenerator smoke tests)
   - **TriasDev.Templify.Converter.Tests** - xUnit tests for the Converter CLI (round trips through the core, file safety, CLI parsing)
+  - **TriasDev.Templify.Builder.Tests** - xUnit tests for the builder (every test: ValidateTemplate, fill through the engine, DOCX schema / ODT package checks, byte determinism; LibreOffice round trips with `Category=LibreOffice`). Its invariants are the test kit's checks (dogfooding); links `OdtDocumentVerifier`, `OdtDocumentBuilder` and `LibreOfficeRunner` from the core tests
 - `benchmarks/`
   - **TriasDev.Templify.Benchmarks** - BenchmarkDotNet performance tests
 - `samples/`
   - **TriasDev.Templify.Demo** - Demo console application
+  - **TriasDev.Templify.Builder.Sample** - Builder sample (order confirmation, DE/EN, DOCX/ODT, every construct; verified with the test kit, run by `SampleTests`)
 - `tools/` (applications that are not packages)
   - **TriasDev.Templify.Converter** - CLI tool for converting Word documents
   - **TriasDev.Templify.Gui** - Avalonia-based GUI application
@@ -104,6 +109,9 @@ Instead these tests are a **required local step**:
 
 ```bash
 dotnet test tests/TriasDev.Templify.Tests/TriasDev.Templify.Tests.csproj -c Release -f net11.0 --filter "Category=LibreOffice"
+# builder changes, and before every builder release PR (also needs poppler: pdftotext, pdftoppm, pdffonts, pdfimages
+# in /opt/homebrew/bin, /usr/local/bin or /usr/bin)
+dotnet test tests/TriasDev.Templify.Builder.Tests/TriasDev.Templify.Builder.Tests.csproj -c Release --filter "Category=LibreOffice"
 ```
 
 - all tests must **pass with 0 skipped** (a skip means `soffice` was not found — that is not a pass). Mention the result
@@ -588,6 +596,7 @@ When adding new features:
 
 ### Public API Compatibility (hard rule)
 The library has external consumers. **Do not change, remove or rename public API** (types, members, signatures, namespaces) as a side effect of a fix or refactoring.
+This rule is for the core library (`TriasDev.Templify`). The builder packages (`TriasDev.Templify.Builder`, `TriasDev.Templify.Builder.Testing`) are experimental (`[assembly: Experimental("TPLB001")]`, `0.x`): their API may change when a change needs it, without compatibility shims; record every change in their `PublicAPI.*.txt` files (entries carry the `[TPLB001]` prefix) and in the commit message.
 - Public API is tracked in `src/TriasDev.Templify/PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt`; the build fails on undeclared additions (RS0016) or removals/changes (RS0017). `dotnet pack` validates against the last released package (`PackageValidationBaselineVersion`).
 - New public API → add it to `PublicAPI.Unshipped.txt` deliberately. Prefer `internal` unless the symbol is meant for consumers.
 - Retire API with `[Obsolete]`; remove only in a major version.

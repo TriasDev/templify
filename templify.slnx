@@ -3,12 +3,17 @@
     <Project Path="benchmarks/TriasDev.Templify.Benchmarks/TriasDev.Templify.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/samples/">
+    <Project Path="samples/TriasDev.Templify.Builder.Sample/TriasDev.Templify.Builder.Sample.csproj" />
     <Project Path="samples/TriasDev.Templify.Demo/TriasDev.Templify.Demo.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/TriasDev.Templify/TriasDev.Templify.csproj" />
+    <Project Path="src/TriasDev.Templify.Builder/TriasDev.Templify.Builder.csproj" />
+    <Project Path="src/TriasDev.Templify.Builder.Generators/TriasDev.Templify.Builder.Generators.csproj" />
+    <Project Path="src/TriasDev.Templify.Builder.Testing/TriasDev.Templify.Builder.Testing.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/TriasDev.Templify.Builder.Tests/TriasDev.Templify.Builder.Tests.csproj" />
     <Project Path="tests/TriasDev.Templify.Converter.Tests/TriasDev.Templify.Converter.Tests.csproj" />
     <Project Path="tests/TriasDev.Templify.Tests/TriasDev.Templify.Tests.csproj" />
     <Project Path="tests/TriasDev.Templify.Tools.Tests/TriasDev.Templify.Tools.Tests.csproj" />

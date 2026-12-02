@@ -22,6 +22,11 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       version: ${{ steps.release.outputs.version }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      # The builder is a second release-please package: path src (minus src/TriasDev.Templify), component "builder",
+      # tags builder-v0.x.y.
+      builder_release_created: ${{ steps.release.outputs['src--release_created'] }}
+      builder_version: ${{ steps.release.outputs['src--version'] }}
+      builder_tag_name: ${{ steps.release.outputs['src--tag_name'] }}
 
     steps:
       - id: release
@@ -132,3 +137,108 @@ jobs:
           echo "| **Package** | \`TriasDev.Templify\` |" >> $GITHUB_STEP_SUMMARY
           echo "| **Version** | \`${{ env.VERSION }}\` |" >> $GITHUB_STEP_SUMMARY
           echo "| **Tag** | \`${{ needs.release-please.outputs.tag_name }}\` |" >> $GITHUB_STEP_SUMMARY
+
+  # TriasDev.Templify.Builder and TriasDev.Templify.Builder.Testing: own version line (0.x), released by their own
+  # release-please PR. Core and builder releases never share a job, so one cannot publish the other by accident.
+  publish-builder:
+    if: needs.release-please.outputs.builder_release_created == 'true'
+    needs: release-please
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      VERSION: ${{ needs.release-please.outputs.builder_version }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The core guard below compares the core source with its release tag.
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+          global-json-file: global.json
+
+      # The same check runs on the builder release PR (ci.yml), so it fails there, before a tag exists.
+      - name: Check that the core it depends on is released
+        run: ./.github/scripts/check-core-released.sh
+
+      - name: Check that version.txt is the released version
+        run: |
+          file=$(tr -d '[:space:]' < src/TriasDev.Templify.Builder/version.txt)
+          [ "$file" = "$VERSION" ] || { echo "::error::version.txt ($file) is not the released version ($VERSION)"; exit 1; }
+
+      # No -p:Version: a global property would also version the referenced core project, and the builder package would
+      # depend on TriasDev.Templify >= its own version. version.txt is the version source.
+      - name: Build
+        run: |
+          for project in src/TriasDev.Templify.Builder src/TriasDev.Templify.Builder.Testing tests/TriasDev.Templify.Builder.Tests; do
+            dotnet build "$project" --configuration Release -p:RestoreLockedMode=true
+          done
+
+      - name: Run tests
+        run: |
+          dotnet test tests/TriasDev.Templify.Builder.Tests/TriasDev.Templify.Builder.Tests.csproj \
+            --configuration Release \
+            --no-build \
+            --verbosity normal \
+            --logger trx \
+            --results-directory ./test-results
+
+      - name: Verify tests ran
+        run: |
+          shopt -s nullglob
+          files=(./test-results/*.trx)
+          if [ "${#files[@]}" -lt 1 ]; then
+            echo "::error::No test result file"
+            exit 1
+          fi
+          for f in "${files[@]}"; do ./.github/scripts/verify-test-results.sh "$f"; done
+
+      - name: Pack
+        run: |
+          for project in src/TriasDev.Templify.Builder src/TriasDev.Templify.Builder.Testing; do
+            dotnet pack "$project" --configuration Release --no-build --output ./artifacts
+          done
+
+      - name: Check the packed dependencies
+        run: ./.github/scripts/check-builder-package.sh ./artifacts "$VERSION"
+
+      - name: NuGet login (Trusted Publishing)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push ./artifacts/*.nupkg \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" \
+            --skip-duplicate
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: nuget-packages-builder
+          path: |
+            ./artifacts/*.nupkg
+            ./artifacts/*.snupkg
+
+      - name: Summary
+        run: |
+          echo "## NuGet Release (builder)" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Key | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| **Packages** | \`TriasDev.Templify.Builder\`, \`TriasDev.Templify.Builder.Testing\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Version** | \`${{ env.VERSION }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Tag** | \`${{ needs.release-please.outputs.builder_tag_name }}\` |" >> $GITHUB_STEP_SUMMARY

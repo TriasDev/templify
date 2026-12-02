@@ -25,9 +25,9 @@ xUnit v3 through VSTest, GitHub Actions, release-please, MkDocs.
   frameworks, package ID, namespaces.
 - `Version` and `PackageValidationBaselineVersion` stay in `src/TriasDev.Templify/TriasDev.Templify.csproj`.
 - `docs/archive/**` and `docs/superpowers/**` (other than this plan and its spec) are not edited.
-- Run all commands from the repository root `/Users/vaceslavustinov/Documents/work/triasdev/templify`.
+- Run all commands from the repository root `<repo>`.
 - Scratch files (baseline packages, test logs) go to
-  `/private/tmp/claude-501/-Users-vaceslavustinov-Documents-work-triasdev-templify/10f81cd0-4b6d-459a-b6a1-298912a1a9f2/scratchpad`
+  `<scratchpad>`
   (written below as `$SCRATCH`; set `SCRATCH=<that path>` in each shell).
 
 ## Review Focus
@@ -56,7 +56,7 @@ xUnit v3 through VSTest, GitHub Actions, release-please, MkDocs.
 - [ ] **Step 1: Pack the current layout**
 
 ```bash
-SCRATCH=/private/tmp/claude-501/-Users-vaceslavustinov-Documents-work-triasdev-templify/10f81cd0-4b6d-459a-b6a1-298912a1a9f2/scratchpad
+SCRATCH=<scratchpad>
 mkdir -p $SCRATCH/baseline
 dotnet pack TriasDev.Templify/TriasDev.Templify.csproj -c Release -p:ContinuousIntegrationBuild=true -o $SCRATCH/baseline
 unzip -l $SCRATCH/baseline/TriasDev.Templify.1.9.0.nupkg | awk 'NR>3 {print $4}' | grep -v '^$' | sort > $SCRATCH/baseline/files.txt
@@ -520,7 +520,7 @@ project reference; `tests/TriasDev.Templify.Tools.Tests` keeps `TargetFramework`
 - [ ] **Step 5: Verify restore, build, tests and package equivalence**
 
 ```bash
-SCRATCH=/private/tmp/claude-501/-Users-vaceslavustinov-Documents-work-triasdev-templify/10f81cd0-4b6d-459a-b6a1-298912a1a9f2/scratchpad
+SCRATCH=<scratchpad>
 dotnet restore --locked-mode
 dotnet build -c Release -p:ContinuousIntegrationBuild=true 2>&1 | tail -3
 dotnet test -c Release --no-build 2>&1 | grep -E "^(Passed|Failed)!"
@@ -641,7 +641,7 @@ Expected: no `BROKEN` lines.
 ```bash
 git grep -nP '(?<![\w/.-])TriasDev\.Templify(\.[A-Za-z]+)?/' -- ':!docs/archive/**' ':!docs/superpowers/**'
 git grep -nP 'templify\.sln(?!x)' -- ':!docs/archive/**' ':!docs/superpowers/**'
-SCRATCH=/private/tmp/claude-501/-Users-vaceslavustinov-Documents-work-triasdev-templify/10f81cd0-4b6d-459a-b6a1-298912a1a9f2/scratchpad
+SCRATCH=<scratchpad>
 mkdocs build --strict -d $SCRATCH/site 2>&1 | grep -iE "warn|error|built"
 ```
 
@@ -676,7 +676,7 @@ Expected: 0 warnings / 0 errors; `format-exit=0`.
 - [ ] **Step 2: All tests, compared with the baseline**
 
 ```bash
-SCRATCH=/private/tmp/claude-501/-Users-vaceslavustinov-Documents-work-triasdev-templify/10f81cd0-4b6d-459a-b6a1-298912a1a9f2/scratchpad
+SCRATCH=<scratchpad>
 dotnet test -c Release --no-build 2>&1 | grep -E "^(Passed|Failed)!" | sed -E 's/Duration: [^-]+- //' | sort > $SCRATCH/after/tests.txt
 diff $SCRATCH/baseline/tests.txt $SCRATCH/after/tests.txt && echo TESTS-SAME
 ```
@@ -694,12 +694,12 @@ Expected: all passed, `Skipped: 0`. Note the count for the PR description.
 - [ ] **Step 4: Converter scripts**
 
 ```bash
-SCRATCH=/private/tmp/claude-501/-Users-vaceslavustinov-Documents-work-triasdev-templify/10f81cd0-4b6d-459a-b6a1-298912a1a9f2/scratchpad
+SCRATCH=<scratchpad>
 sample=$(git ls-files 'examples/templates/*.docx' | head -1); cp "$sample" $SCRATCH/sample.docx
-(cd $SCRATCH && /Users/vaceslavustinov/Documents/work/triasdev/templify/scripts/validate.sh sample.docx; echo exit=$?)
-(cd $SCRATCH && /Users/vaceslavustinov/Documents/work/triasdev/templify/scripts/analyze.sh sample.docx --output report.md; echo exit=$?)
-(cd $SCRATCH && /Users/vaceslavustinov/Documents/work/triasdev/templify/scripts/clean.sh sample.docx --output cleaned.docx; echo exit=$?)
-(cd $SCRATCH && /Users/vaceslavustinov/Documents/work/triasdev/templify/scripts/convert.sh sample.docx --output converted.docx; echo exit=$?)
+(cd $SCRATCH && <repo>/scripts/validate.sh sample.docx; echo exit=$?)
+(cd $SCRATCH && <repo>/scripts/analyze.sh sample.docx --output report.md; echo exit=$?)
+(cd $SCRATCH && <repo>/scripts/clean.sh sample.docx --output cleaned.docx; echo exit=$?)
+(cd $SCRATCH && <repo>/scripts/convert.sh sample.docx --output converted.docx; echo exit=$?)
 ```
 
 Expected: each script starts the converter (no "project file does not exist"); `exit=0` for each.
