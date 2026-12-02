@@ -230,21 +230,24 @@ public static class TemplateJson
         }
 
         JsonNode document = JsonOutline.Parse(json);
-        JsonNode? patched;
+        string text;
         try
         {
-            patched = JsonPatch.Apply(document, patch, json.Length, import.MaximumLength);
+            JsonNode? patched = JsonPatch.Apply(document, patch, document.ToJsonString(JsonPatch.Compact).Length, import.MaximumLength);
+
+            // Compact, as the patch's length was counted: indenting a deeply nested value can multiply its length.
+            text = patched is null ? "null" : patched.ToJsonString(JsonPatch.Compact);
         }
-        catch (JsonPatchException exception)
+        catch (Exception exception) when (exception is JsonPatchException or InvalidOperationException)
         {
+            int index = exception is JsonPatchException failed ? failed.Index : -1;
             TemplateCheckProblem problem = new TemplateCheckProblem(CheckCodes.PatchFailed, TemplateCheckSeverity.Error, exception.Message)
             {
-                Location = exception.Index < 0 ? string.Empty : "/" + exception.Index.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                Location = index < 0 ? string.Empty : "/" + index.ToString(System.Globalization.CultureInfo.InvariantCulture),
             };
             return new TemplatePatchResult(false, json, new TemplateCheckResult(TriasDev.Templify.Core.TemplateFormat.Unknown, null, [problem]));
         }
 
-        string text = patched is null ? "null" : patched.ToJsonString(_indented);
         return new TemplatePatchResult(true, text, TemplateInspector.CheckDefinition(text, import, build));
     }
 
@@ -312,12 +315,6 @@ public static class TemplateJson
         byte[] filled = output.ToArray();
         return new TemplatePreview(new TemplateCheckResult(template.Format, null, warnings), filled, PreviewText.Of(filled, template.Format));
     }
-
-    private static readonly System.Text.Json.JsonSerializerOptions _indented = new System.Text.Json.JsonSerializerOptions
-    {
-        WriteIndented = true,
-        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-    };
 
     /// <summary>
     /// Imports a JSON definition. The result builds with <see cref="TemplateBuilder.Build"/> like a C# definition;

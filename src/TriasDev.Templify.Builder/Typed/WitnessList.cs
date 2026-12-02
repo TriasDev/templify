@@ -21,15 +21,17 @@ internal sealed class WitnessList : IList
         Count = Math.Max(1, count);
     }
 
+    // Count is public, as on List<T>: a template may read it. The other members are explicit, so a path cannot read a
+    // name (SyncRoot, IsReadOnly) that real data's lists do not offer.
     public int Count { get; }
 
-    public bool IsFixedSize => true;
+    bool IList.IsFixedSize => true;
 
-    public bool IsReadOnly => true;
+    bool IList.IsReadOnly => true;
 
-    public bool IsSynchronized => false;
+    bool ICollection.IsSynchronized => false;
 
-    public object SyncRoot => this;
+    object ICollection.SyncRoot => this;
 
     public object? this[int index]
     {

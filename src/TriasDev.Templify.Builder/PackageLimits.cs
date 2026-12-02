@@ -10,7 +10,9 @@ namespace TriasDev.Templify.Builder;
 /// <summary>
 /// Reads an uploaded package once within the limits of <see cref="TemplateCheckOptions"/> before anything parses it
 /// (#302): entries, unpacked bytes (counted while reading, since declared sizes can lie), XML bytes and the text of one
-/// paragraph. A package that is not a ZIP is left to the format check.
+/// paragraph. An entry is XML by its content, not its name (a package may name its main part <c>document.bin</c>). A
+/// package that is not a ZIP is left to the format check; an entry that cannot be read (encrypted, an unknown
+/// compression) is skipped, since the engine cannot read it either.
 /// </summary>
 internal static class PackageLimits
 {
@@ -33,15 +35,22 @@ internal static class PackageLimits
             Counter counter = new Counter(options);
             foreach (ZipArchiveEntry entry in archive.Entries)
             {
-                if (Read(entry, counter, options) is { } problem)
+                try
                 {
-                    return problem;
+                    if (Read(entry, counter, options) is { } problem)
+                    {
+                        return problem;
+                    }
+                }
+                catch (Exception exception) when (exception is InvalidDataException or NotSupportedException or IOException)
+                {
+                    // Unreadable here, so unreadable for the engine: what it yielded so far is counted.
                 }
             }
         }
-        catch (InvalidDataException)
+        catch (Exception exception) when (exception is InvalidDataException or NotSupportedException or IOException)
         {
-            // Not a ZIP, or a damaged one: the format check reports it.
+            // Not a ZIP, or a damaged directory: the format check reports it.
         }
 
         return null;
@@ -49,7 +58,7 @@ internal static class PackageLimits
 
     private static TemplateCheckProblem? Read(ZipArchiveEntry entry, Counter counter, TemplateCheckOptions options)
     {
-        bool markup = entry.FullName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) || entry.FullName.EndsWith(".rels", StringComparison.OrdinalIgnoreCase);
+        bool markup = LooksLikeXml(entry);
         using CountingStream stream = new CountingStream(entry.Open(), counter, markup);
         try
         {
@@ -71,6 +80,38 @@ internal static class PackageLimits
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Whether an entry starts like XML: <c>&lt;</c> after an optional byte order mark and white space (a UTF-16 mark
+    /// counts too). Media, fonts and other binary data do not.
+    /// </summary>
+    private static bool LooksLikeXml(ZipArchiveEntry entry)
+    {
+        Span<byte> start = stackalloc byte[64];
+        int length = 0;
+        using (Stream stream = entry.Open())
+        {
+            int read;
+            while (length < start.Length && (read = stream.Read(start[length..])) > 0)
+            {
+                length += read;
+            }
+        }
+
+        ReadOnlySpan<byte> bytes = start[..length];
+        if (bytes.StartsWith((ReadOnlySpan<byte>)[0xFF, 0xFE]) || bytes.StartsWith((ReadOnlySpan<byte>)[0xFE, 0xFF]))
+        {
+            return true;
+        }
+
+        if (bytes.StartsWith((ReadOnlySpan<byte>)[0xEF, 0xBB, 0xBF]))
+        {
+            bytes = bytes[3..];
+        }
+
+        bytes = bytes.TrimStart((ReadOnlySpan<byte>)[(byte)' ', (byte)'\t', (byte)'\r', (byte)'\n']);
+        return bytes.Length > 0 && bytes[0] == (byte)'<';
     }
 
     /// <summary>The 1-based number of the first paragraph (in document order) with too much text; null when none.</summary>

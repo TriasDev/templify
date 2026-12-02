@@ -69,8 +69,8 @@ public sealed record TemplateCheckOptions
     public long MaximumUnpackedSize { get; init; } = 64L * 1024 * 1024;
 
     /// <summary>
-    /// Gets the most bytes the XML entries (<c>.xml</c>, <c>.rels</c>: what the engine parses) may unpack to; more is
-    /// TB9300 at the entry that crosses it. Default: 8 MiB.
+    /// Gets the most bytes the XML entries (by their content, whatever their name: what the engine parses) may unpack
+    /// to; more is TB9300 at the entry that crosses it. Default: 8 MiB.
     /// </summary>
     public long MaximumMarkupSize { get; init; } = 8L * 1024 * 1024;
 

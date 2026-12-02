@@ -214,8 +214,10 @@ public sealed class PatchLimitTests
     [Fact]
     public void Removing_MakesRoomAgain()
     {
+        // The second paragraph is longer than the patch, so the patch itself is within the limit.
+        string stored = Definition.Replace("World", new string('W', 200), StringComparison.Ordinal);
         const string patch = """[{"op":"remove","path":"/content/1"},{"op":"copy","from":"/content/0","path":"/content/-"}]""";
-        Assert.True(Patch(patch, Definition.Length).Applied);
+        Assert.True(TemplateJson.Patch(stored, patch, new TemplateJsonImportOptions { Data = DataCatalog.From<object>(), MaximumLength = stored.Length }).Applied);
     }
 
     [Fact]
@@ -426,5 +428,164 @@ public sealed class LimitPropertyTests
             TemplateCheckResult check = InputLimitTests.Bounded(() => TemplateInspector.Check(upload.OpenRead(), new TemplateCheckOptions { Data = DataCatalog.From<Root>() }));
             Assert.DoesNotContain(check.Problems, p => p.Severity == TemplateCheckSeverity.Error);
         }
+    }
+}
+
+/// <summary>#302 review: the limits cannot be switched off by naming or by one unreadable entry; patches stay bounded.</summary>
+public sealed class LimitReviewTests
+{
+    private const string LongParagraph = "PLACEHOLDER";
+
+    private static byte[] Upload() =>
+        BuilderHarness.Build(new TestDefinition(t => t.Content(c => c.Paragraph(LongParagraph))), TemplateFormat.Docx).Content.ToArray();
+
+    private static string Unterminated => string.Concat(Enumerable.Repeat("{{#if a ", 80_000));
+
+    private static TemplateCheckResult Check(byte[] upload) =>
+        TemplateInspector.Check(new MemoryStream(upload), new TemplateCheckOptions { Data = DataCatalog.From<object>() });
+
+    /// <summary>Rewrites a package: each entry through <paramref name="map"/> (null drops it), with <paramref name="first"/> entries in front.</summary>
+    private static byte[] Rewrite(byte[] package, Func<string, string, (string Name, string Text)?> map, params (string Name, byte[] Data)[] first)
+    {
+        using MemoryStream output = new MemoryStream();
+        using (System.IO.Compression.ZipArchive target = new System.IO.Compression.ZipArchive(output, System.IO.Compression.ZipArchiveMode.Create, leaveOpen: true))
+        using (System.IO.Compression.ZipArchive source = new System.IO.Compression.ZipArchive(new MemoryStream(package), System.IO.Compression.ZipArchiveMode.Read))
+        {
+            foreach ((string name, byte[] data) in first)
+            {
+                using Stream s = target.CreateEntry(name, System.IO.Compression.CompressionLevel.NoCompression).Open();
+                s.Write(data);
+            }
+
+            foreach (System.IO.Compression.ZipArchiveEntry entry in source.Entries)
+            {
+                using StreamReader reader = new StreamReader(entry.Open());
+                if (map(entry.FullName, reader.ReadToEnd()) is { } mapped)
+                {
+                    using StreamWriter writer = new StreamWriter(target.CreateEntry(mapped.Name).Open());
+                    writer.Write(mapped.Text);
+                }
+            }
+        }
+
+        return output.ToArray();
+    }
+
+    [Fact]
+    public void MainPartNotNamedXml_IsStillMarkup()
+    {
+        byte[] upload = Rewrite(Upload(), (name, text) => name switch
+        {
+            "word/document.xml" => ("word/document.bin", text.Replace(LongParagraph, Unterminated, StringComparison.Ordinal)),
+            "word/_rels/document.xml.rels" => ("word/_rels/document.bin.rels", text),
+            _ => (name, text.Replace("word/document.xml", "word/document.bin", StringComparison.Ordinal)
+                .Replace("/word/document.xml", "/word/document.bin", StringComparison.Ordinal)),
+        });
+        TemplateCheckResult result = InputLimitTests.Bounded(() => Check(upload));
+        TemplateCheckProblem problem = Assert.Single(result.Problems);
+        Assert.Equal("TB9300", problem.Code);
+        Assert.Equal("word/document.bin, paragraph 1", problem.Location);
+    }
+
+    [Fact]
+    public void AnUnreadableEntry_DoesNotSwitchOffTheLimits()
+    {
+        byte[] upload = Rewrite(
+            Upload(),
+            (name, text) => (name, text.Replace(LongParagraph, Unterminated, StringComparison.Ordinal)),
+            ("junk.bin", new byte[] { 1, 2, 3, 4 }));
+        upload = SetCompressionMethod(upload, "junk.bin", 99);
+        TemplateCheckResult result = InputLimitTests.Bounded(() => Check(upload));
+        Assert.Contains(result.Problems, p => p.Code == "TB9300" && p.Location == "word/document.xml, paragraph 1");
+    }
+
+    private static byte[] SetCompressionMethod(byte[] zip, string name, ushort method)
+    {
+        byte[] nameBytes = System.Text.Encoding.UTF8.GetBytes(name);
+        for (int i = 0; i + 46 + nameBytes.Length < zip.Length; i++)
+        {
+            uint signature = BitConverter.ToUInt32(zip, i);
+            if (signature == 0x04034b50 && zip.AsSpan(i + 30, nameBytes.Length).SequenceEqual(nameBytes))
+            {
+                BitConverter.TryWriteBytes(zip.AsSpan(i + 8, 2), method);
+            }
+            else if (signature == 0x02014b50 && zip.AsSpan(i + 46, nameBytes.Length).SequenceEqual(nameBytes))
+            {
+                BitConverter.TryWriteBytes(zip.AsSpan(i + 10, 2), method);
+            }
+        }
+
+        return zip;
+    }
+
+    private static string Stored(int strings) =>
+        """{"templifyDefinition":1,"identity":{"id":"big","version":1},"content":[""" + string.Join(",", Enumerable.Repeat("\"Hello world\"", strings)) + "]}";
+
+    private static TemplatePatchResult Patch(string json, string patch) =>
+        TemplateJson.Patch(json, patch, new TemplateJsonImportOptions { Data = DataCatalog.From<object>() });
+
+    [Fact]
+    public void DeeplyNestedValue_DoesNotInflateTheResult()
+    {
+        string value = new string('[', 60) + string.Join(",", Enumerable.Repeat("0", 300_000)) + new string(']', 60);
+        TemplatePatchResult result = InputLimitTests.Bounded(() => Patch(Stored(2), $$"""[{"op":"add","path":"/x","value":{{value}}}]"""));
+        Assert.True(result.Json.Length <= 1_000_000, $"result has {result.Json.Length} characters");
+    }
+
+    [Fact]
+    public void RepeatedMoves_OfALargeDefinition_AreCheap()
+    {
+        string stored = Stored(60_000);
+        string patch = "[" + string.Join(",", Enumerable.Range(0, 500).SelectMany(_ => new[]
+        {
+            """{"op":"move","from":"/content","path":"/t"}""",
+            """{"op":"move","from":"/t","path":"/content"}""",
+        })) + "]";
+        TemplatePatchResult result = InputLimitTests.Bounded(() => Patch(stored, patch));
+        Assert.True(result.Applied);
+    }
+
+    [Fact]
+    public void RepeatedCopyAndRemove_OfALargeDefinition_IsRefused()
+    {
+        string stored = Stored(30_000);
+        string patch = "[" + string.Join(",", Enumerable.Range(0, 500).SelectMany(_ => new[]
+        {
+            """{"op":"copy","from":"/content","path":"/t"}""",
+            """{"op":"remove","path":"/t"}""",
+        })) + "]";
+        TemplatePatchResult result = InputLimitTests.Bounded(() => Patch(stored, patch));
+        Assert.False(result.Applied);
+        Assert.Equal("TB9207", Assert.Single(result.Check.Problems).Code);
+    }
+
+    [Theory]
+    [InlineData("""[{"op":"add","path":"/content/-","value":"\ud800"}]""")]
+    [InlineData("""[{"op":"test","path":"/content/0","value":"\ud800"}]""")]
+    public void LoneSurrogate_IsAProblem_NotAnException(string patch)
+    {
+        TemplatePatchResult result = Patch(Stored(2), patch);
+        Assert.False(result.Applied);
+        Assert.Equal("TB9207", Assert.Single(result.Check.Problems).Code);
+    }
+
+    [Fact]
+    public void APatchLongerThanTheDefinitionLimit_IsRefused()
+    {
+        string patch = """[{"op":"add","path":"/x","value":" """ + new string('a', 200) + "\"}]";
+        TemplatePatchResult result = TemplateJson.Patch(Stored(2), patch, new TemplateJsonImportOptions { Data = DataCatalog.From<object>(), MaximumLength = 150 });
+        Assert.False(result.Applied);
+        TemplateCheckProblem problem = Assert.Single(result.Check.Problems);
+        Assert.Equal("TB9207", problem.Code);
+        Assert.Equal(string.Empty, problem.Location);
+    }
+
+    [Fact]
+    public void WitnessList_ExposesOnlyCount_AsAProperty()
+    {
+        // Paths resolve public properties: a witness must not offer names that real lists do not (SyncRoot, IsReadOnly…).
+        string[] names = typeof(WitnessList).GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
+            .Where(p => p.GetIndexParameters().Length == 0).Select(p => p.Name).ToArray();
+        Assert.Equal(["Count"], names);
     }
 }

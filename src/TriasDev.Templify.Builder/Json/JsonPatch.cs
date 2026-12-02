@@ -26,7 +26,8 @@ internal static class JsonPatch
     /// <summary>The most nested levels a patched document may have (as System.Text.Json reads by default).</summary>
     public const int MaximumDepth = 64;
 
-    private static readonly JsonSerializerOptions _compact = new JsonSerializerOptions
+    /// <summary>How a patched definition is written: compact, non-ASCII text unescaped.</summary>
+    public static readonly JsonSerializerOptions Compact = new JsonSerializerOptions
     {
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
@@ -39,6 +40,11 @@ internal static class JsonPatch
     /// <exception cref="JsonPatchException">An operation is malformed, cannot be applied or exceeds a limit; the input is unchanged.</exception>
     public static JsonNode? Apply(JsonNode? document, string patch, long length = 0, long maximumLength = long.MaxValue)
     {
+        if (patch.Length > maximumLength)
+        {
+            throw new JsonPatchException(-1, $"The patch has {patch.Length} characters; at most {maximumLength} are accepted (TemplateJsonImportOptions.MaximumLength).");
+        }
+
         JsonArray operations;
         try
         {
@@ -62,8 +68,9 @@ internal static class JsonPatch
             {
                 root = Operation(root, operations[i] as JsonObject ?? throw new ArgumentException("An operation is an object with \"op\" and \"path\"."), budget);
             }
-            catch (ArgumentException exception)
+            catch (Exception exception) when (exception is ArgumentException or InvalidOperationException)
             {
+                // InvalidOperationException: a string System.Text.Json cannot write (a lone surrogate).
                 throw new JsonPatchException(i, $"Operation {i}: {exception.Message}");
             }
         }
@@ -103,14 +110,14 @@ internal static class JsonPatch
                     return root;
                 }
 
-                JsonNode? moved = JsonPointer.Resolve(root, from)?.DeepClone();
-                budget.Remove(moved);
+                // Detached, not cloned: a move neither copies nor changes the length.
+                JsonNode? moved = JsonPointer.Resolve(root, from);
                 Remove(root, from);
-                return Add(root, path, moved, budget);
+                return Add(root, path, moved, budget, JsonPointer.Parse(from).Count, charge: false);
             case "copy":
                 string source = Member(operation, "from");
                 IntoItself(source, path, "copied");
-                return Add(root, path, JsonPointer.Resolve(root, source)?.DeepClone(), budget);
+                return Add(root, path, JsonPointer.Resolve(root, source)?.DeepClone(), budget, JsonPointer.Parse(source).Count);
             case "test":
                 if (!JsonNode.DeepEquals(JsonPointer.Resolve(root, path), Value(operation)))
                 {
@@ -131,10 +138,12 @@ internal static class JsonPatch
         }
     }
 
-    private static JsonNode? Add(JsonNode? root, string path, JsonNode? value, Budget budget)
+    // sourceDepth: for a node taken from the document, how many levels down it was; charge: whether the value adds to
+    // the length (not for a move).
+    private static JsonNode? Add(JsonNode? root, string path, JsonNode? value, Budget budget, int? sourceDepth = null, bool charge = true)
     {
         IReadOnlyList<string> tokens = JsonPointer.Parse(path);
-        value = budget.Insert(path, value, tokens.Count);
+        value = budget.Insert(path, value, tokens.Count, sourceDepth, charge);
         if (tokens.Count == 0)
         {
             return value;
@@ -196,23 +205,35 @@ internal static class JsonPatch
 
     private static JsonNode? Value(JsonObject operation) =>
         operation.TryGetPropertyValue("value", out JsonNode? value) ? value?.DeepClone() : throw new ArgumentException("\"value\" is missing.");
-    /// <summary>The patched document's estimated length and its depth limit.</summary>
+    /// <summary>
+    /// The patched document's length (as <see cref="Compact"/> writes it), its depth limit, and the work a patch may
+    /// cause: serialising and walking nodes costs at most <see cref="WorkFactor"/> times the length limit, so a patch
+    /// that copies and removes a large part again and again stops early.
+    /// </summary>
     private sealed class Budget(long length, long maximum)
     {
+        private const long WorkFactor = 16;
+
+        private readonly long _maximumWork = maximum > long.MaxValue / WorkFactor ? long.MaxValue : maximum * WorkFactor;
         private long _length = length;
+        private long _work;
 
         /// <summary>Counts a value placed at <paramref name="path"/> (<paramref name="depth"/> levels down), or refuses it.</summary>
-        public JsonNode? Insert(string path, JsonNode? value, int depth = 0)
+        public JsonNode? Insert(string path, JsonNode? value, int depth = 0, int? sourceDepth = null, bool charge = true)
         {
-            if (depth + Depth(value) > MaximumDepth)
+            // The document is never deeper than the limit, so a node taken from it at least as deep fits anywhere higher.
+            if (!(sourceDepth >= depth) && depth + Depth(value) > MaximumDepth)
             {
                 throw new ArgumentException($"the document would be deeper than {MaximumDepth} levels at '{path}'.");
             }
 
-            _length += Length(value);
-            if (_length > maximum)
+            if (charge)
             {
-                throw new ArgumentException($"the definition would be longer than {maximum} characters (TemplateJsonImportOptions.MaximumLength).");
+                _length += Length(value);
+                if (_length > maximum)
+                {
+                    throw new ArgumentException($"the definition would be longer than {maximum} characters (TemplateJsonImportOptions.MaximumLength).");
+                }
             }
 
             return value;
@@ -220,10 +241,24 @@ internal static class JsonPatch
 
         public void Remove(JsonNode? value) => _length -= Length(value);
 
-        private static long Length(JsonNode? value) => value is null ? 4 : value.ToJsonString(_compact).Length;
+        private void Work(long amount)
+        {
+            _work += amount;
+            if (_work > _maximumWork)
+            {
+                throw new ArgumentException("the patch copies or removes too much in total; send smaller patches.");
+            }
+        }
+
+        private long Length(JsonNode? value)
+        {
+            long length = value is null ? 4 : value.ToJsonString(Compact).Length;
+            Work(length);
+            return length;
+        }
 
         /// <summary>The nesting depth of a value: 0 for a scalar, 1 for an empty array or object (iterative).</summary>
-        private static int Depth(JsonNode? value)
+        private int Depth(JsonNode? value)
         {
             int deepest = 0;
             Stack<(JsonNode Node, int Depth)> pending = new Stack<(JsonNode, int)>();
@@ -235,6 +270,7 @@ internal static class JsonPatch
             while (pending.Count > 0)
             {
                 (JsonNode node, int depth) = pending.Pop();
+                Work(1);
                 deepest = Math.Max(deepest, depth);
                 IEnumerable<JsonNode?> children = node is JsonObject o ? o.Select(p => p.Value) : node.AsArray();
                 foreach (JsonNode? child in children)
