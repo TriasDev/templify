@@ -118,8 +118,9 @@ public sealed class DataContract
     }
 
     /// <summary>
-    /// Builds data in which every path of the contract exists: each collection holds one item (or as many as its highest
-    /// index needs, <c>items[2]</c> → three), every item with the shape of all its uses; each value is the text <c>"x"</c>.
+    /// Builds data in which every path of the contract exists: each collection holds one item, with the shape of all its
+    /// uses, which every index reads (<c>items[2]</c> is that item too); each value is the text <c>"x"</c>. A loop over
+    /// it runs once.
     /// </summary>
     /// <returns>The data, as nested dictionaries and lists.</returns>
     public IReadOnlyDictionary<string, object?> CreateWitness()
@@ -139,7 +140,7 @@ public sealed class DataContract
 
                 // items[] (every item) or items[2] (one item): the same item shape, at least index + 1 items.
                 string index = segment[(bracket + 1)..^1];
-                node = node.Child(segment[..bracket]).Item(index.Length == 0 ? 1 : int.Parse(index, System.Globalization.CultureInfo.InvariantCulture) + 1);
+                node = node.Child(segment[..bracket]).Item(index.Length == 0 || !int.TryParse(index, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int at) ? 1 : Math.Min(at, int.MaxValue - 1) + 1);
             }
 
             if (entry.Usage == ContractUsage.Collection)
@@ -337,7 +338,8 @@ public sealed class DataContract
         {
             if (_item != null)
             {
-                return Enumerable.Range(0, _count).Select(_ => _item.ToData()).ToList();
+                // One shared item, however high the index (#302): building each anew grows as count^depth.
+                return new WitnessList(_item.ToData(), _count);
             }
 
             if (_children.Count > 0)

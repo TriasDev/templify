@@ -109,11 +109,11 @@ public sealed partial class DataCatalog
     }
 
     /// <summary>
-    /// Builds data in which every path of the catalogue exists: values are the text <c>"x"</c>, collections hold
-    /// <paramref name="items"/> items, and an open shape is an <see cref="OpenWitness"/> with the given names.
+    /// Builds data in which every path of the catalogue exists: values are the text <c>"x"</c>, a collection answers
+    /// every index below <paramref name="items"/> with one shared item and enumerates it once, and an open shape is an <see cref="OpenWitness"/> with the given names.
     /// </summary>
     /// <param name="openNames">The names an open shape has (at any depth below it); null for none.</param>
-    /// <param name="items">How many items every collection holds (an index <c>[n]</c> needs n + 1).</param>
+    /// <param name="items">How many items every collection answers by index (an index <c>[n]</c> needs n + 1).</param>
     internal IReadOnlyDictionary<string, object?> CreateWitness(IEnumerable<string>? openNames = null, int items = 1)
     {
         OpenWitness open = new OpenWitness(openNames ?? []);
@@ -139,7 +139,7 @@ public sealed partial class DataCatalog
                     return open;
                 case DataKind.Collection:
                     object? item = byPath.TryGetValue(entry.Path + "[]", out DataCatalogEntry? itemEntry) ? Witness(itemEntry) : "x";
-                    return Enumerable.Repeat(item, items).ToList();
+                    return new WitnessList(item, items);
                 default:
                     return ObjectWitness(entry.Path);
             }
