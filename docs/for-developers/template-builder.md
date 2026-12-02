@@ -256,13 +256,14 @@ builds it; its problems carry the JSON pointer. See the known limits for what th
 **Upload limits.** An upload comes from outside, so `Check` reads the package once within limits before anything
 parses it, counting what the entries really unpack to (a ZIP can declare false sizes). Exceeding a limit is TB9300 at
 the entry (`word/document.xml`) or paragraph (`content.xml, paragraph 12`), and the check stops there. The defaults fit
-real templates with room to spare; raise them in `TemplateCheckOptions` if yours are larger.
+real templates with room to spare; raise them in `TemplateCheckOptions` if yours are larger. Cap the size of the raw
+upload in the host too: `Check` reads the whole stream before it looks inside.
 
 | Option | Default | Limits |
 |---|---|---|
 | `MaximumEntries` | 1,000 | entries in the package |
 | `MaximumUnpackedSize` | 64 MiB | bytes all entries unpack to |
-| `MaximumMarkupSize` | 8 MiB | bytes the `.xml` and `.rels` entries unpack to (what the engine parses) |
+| `MaximumMarkupSize` | 8 MiB | bytes the XML entries unpack to (recognised by content, not name: what the engine parses; about half a second of checking per MiB) |
 | `MaximumParagraphLength` | 20,000 | characters of text in one paragraph |
 
 The trial fill uses witness data in which a collection answers every index (`lines[999]`) with one shared item and
@@ -584,8 +585,10 @@ these limits, which hold whatever the host does:
 | operations in one patch | 1,000 | TB9207 at `/1000` |
 | depth of a patched definition | 64 levels | TB9207 at the operation |
 
-A patch's growth is estimated per operation, so a `copy` that doubles the definition is refused before memory runs
-out. `Preview` without data fills with the contract's witness, which, like the check's, loops once and answers every
+A patch's growth is counted per operation, so a `copy` that doubles the definition is refused before memory runs
+out; a patch longer than `MaximumLength` is refused at `""`, and one that copies or removes more than 16 times
+`MaximumLength` in total at the operation that crosses it. `Patch` writes the result compact (as the length is counted);
+`Read` gives indented parts to read. `Preview` without data fills with the contract's witness, which, like the check's, loops once and answers every
 index with one item; `Preview` with data fills with the host's data as it is. The description and the schema are generated
 from one vocabulary that a test compares with the reader, so they always describe what the import accepts.
 
