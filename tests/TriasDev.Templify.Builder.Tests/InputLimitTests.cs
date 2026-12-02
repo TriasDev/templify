@@ -244,3 +244,142 @@ public sealed class PatchLimitTests
         Refused(Patch(patch), "/2");
     }
 }
+
+/// <summary>#302: Check reads an upload within limits (TB9300 at the entry), counted while reading.</summary>
+public sealed class UploadLimitTests
+{
+    public static TheoryData<TemplateFormat> Formats => new TheoryData<TemplateFormat>(BuilderHarness.Formats);
+
+    private static byte[] Upload(TemplateFormat format, string text = "Hello") =>
+        BuilderHarness.Build(new TestDefinition(t => t.Content(c => c.Paragraph(text))), format).Content.ToArray();
+
+    private static TemplateCheckResult Check(byte[] upload, Func<TemplateCheckOptions, TemplateCheckOptions>? limits = null) =>
+        TemplateInspector.Check(new MemoryStream(upload), (limits ?? (o => o))(new TemplateCheckOptions { Data = DataCatalog.From<object>() }));
+
+    private static List<(string Name, long Length)> Entries(byte[] upload)
+    {
+        using System.IO.Compression.ZipArchive archive = new System.IO.Compression.ZipArchive(new MemoryStream(upload), System.IO.Compression.ZipArchiveMode.Read);
+        return archive.Entries.Select(e => (e.FullName, e.Length)).ToList();
+    }
+
+    private static void AssertOk(TemplateCheckResult result) =>
+        Assert.DoesNotContain(result.Problems, p => p.Severity == TemplateCheckSeverity.Error);
+
+    private static TemplateCheckProblem AssertLimit(TemplateCheckResult result, string location)
+    {
+        TemplateCheckProblem problem = Assert.Single(result.Problems);
+        Assert.Equal("TB9300", problem.Code);
+        Assert.Equal(TemplateCheckSeverity.Error, problem.Severity);
+        Assert.Equal(location, problem.Location);
+        return problem;
+    }
+
+    /// <summary>The entry at which a running total of the selected entries first exceeds <paramref name="limit"/>.</summary>
+    private static string Crossing(byte[] upload, long limit, Func<string, bool> counted)
+    {
+        long total = 0;
+        foreach ((string name, long length) in Entries(upload).Where(e => counted(e.Name)))
+        {
+            total += length;
+            if (total > limit)
+            {
+                return name;
+            }
+        }
+
+        throw new InvalidOperationException("never crossed");
+    }
+
+    private static bool IsMarkup(string name) => name.EndsWith(".xml", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".rels", StringComparison.OrdinalIgnoreCase);
+
+    [Fact]
+    public void Defaults_AreDocumented()
+    {
+        TemplateCheckOptions options = new TemplateCheckOptions { Data = DataCatalog.From<object>() };
+        Assert.Equal(1000, options.MaximumEntries);
+        Assert.Equal(64L * 1024 * 1024, options.MaximumUnpackedSize);
+        Assert.Equal(8L * 1024 * 1024, options.MaximumMarkupSize);
+        Assert.Equal(20_000, options.MaximumParagraphLength);
+    }
+
+    [Theory]
+    [MemberData(nameof(Formats))]
+    public void Entries_JustBelow_Ok_JustAbove_TB9300(TemplateFormat format)
+    {
+        byte[] upload = Upload(format);
+        List<(string Name, long Length)> entries = Entries(upload);
+        AssertOk(Check(upload, o => o with { MaximumEntries = entries.Count }));
+        AssertLimit(Check(upload, o => o with { MaximumEntries = entries.Count - 1 }), entries[^1].Name);
+    }
+
+    [Theory]
+    [MemberData(nameof(Formats))]
+    public void UnpackedSize_JustBelow_Ok_JustAbove_TB9300(TemplateFormat format)
+    {
+        byte[] upload = Upload(format);
+        long total = Entries(upload).Sum(e => e.Length);
+        AssertOk(Check(upload, o => o with { MaximumUnpackedSize = total }));
+        AssertLimit(Check(upload, o => o with { MaximumUnpackedSize = total - 1 }), Crossing(upload, total - 1, _ => true));
+    }
+
+    [Theory]
+    [MemberData(nameof(Formats))]
+    public void MarkupSize_JustBelow_Ok_JustAbove_TB9300(TemplateFormat format)
+    {
+        byte[] upload = Upload(format);
+        long markup = Entries(upload).Where(e => IsMarkup(e.Name)).Sum(e => e.Length);
+        AssertOk(Check(upload, o => o with { MaximumMarkupSize = markup }));
+        AssertLimit(Check(upload, o => o with { MaximumMarkupSize = markup - 1 }), Crossing(upload, markup - 1, IsMarkup));
+    }
+
+    [Theory]
+    [MemberData(nameof(Formats))]
+    public void ParagraphLength_JustBelow_Ok_JustAbove_TB9300(TemplateFormat format)
+    {
+        byte[] upload = Upload(format, new string('a', 100));
+        AssertOk(Check(upload, o => o with { MaximumParagraphLength = 100 }));
+        TemplateCheckProblem problem = AssertLimit(Check(upload, o => o with { MaximumParagraphLength = 99 }), BuilderHarness.MainPart(format) + ", paragraph 1");
+        Assert.Contains("MaximumParagraphLength", problem.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ManyUnterminatedTags_InOneParagraph_AreFast()
+    {
+        byte[] upload = BuilderHarness.EditEntry(Upload(TemplateFormat.Docx, "PLACEHOLDER"), "word/document.xml",
+            xml => xml.Replace("PLACEHOLDER", string.Concat(Enumerable.Repeat("{{#if a ", 80_000)), StringComparison.Ordinal));
+        TemplateCheckResult result = InputLimitTests.Bounded(() => Check(upload));
+        AssertLimit(result, "word/document.xml, paragraph 1");
+    }
+
+    [Fact]
+    public void ALyingDeclaredSize_IsCountedWhileReading()
+    {
+        // The central directory says 1 byte for document.xml; the stream still yields the whole part.
+        byte[] upload = Upload(TemplateFormat.Docx);
+        long real = Entries(upload).Single(e => e.Name == "word/document.xml").Length;
+        byte[] lying = SetDeclaredSize(upload, "word/document.xml", 1);
+        TemplateCheckResult result = Check(lying, o => o with { MaximumUnpackedSize = real - 1 });
+        Assert.Contains(result.Problems, p => p.Code == "TB9300" && p.Message.Contains("MaximumUnpackedSize", StringComparison.Ordinal));
+    }
+
+    /// <summary>Overwrites the uncompressed size of an entry in the local header and the central directory.</summary>
+    private static byte[] SetDeclaredSize(byte[] zip, string name, uint size)
+    {
+        byte[] copy = (byte[])zip.Clone();
+        byte[] nameBytes = System.Text.Encoding.UTF8.GetBytes(name);
+        for (int i = 0; i + 46 < copy.Length; i++)
+        {
+            uint signature = BitConverter.ToUInt32(copy, i);
+            if (signature == 0x04034b50 && copy.AsSpan(i + 30, nameBytes.Length).SequenceEqual(nameBytes))
+            {
+                BitConverter.TryWriteBytes(copy.AsSpan(i + 22, 4), size);
+            }
+            else if (signature == 0x02014b50 && copy.AsSpan(i + 46, Math.Min(nameBytes.Length, copy.Length - i - 46)).SequenceEqual(nameBytes))
+            {
+                BitConverter.TryWriteBytes(copy.AsSpan(i + 24, 4), size);
+            }
+        }
+
+        return copy;
+    }
+}

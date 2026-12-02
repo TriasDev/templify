@@ -44,6 +44,11 @@ public static class TemplateInspector
         ArgumentNullException.ThrowIfNull(template);
         ArgumentNullException.ThrowIfNull(options);
         byte[] bytes = ReadAll(template);
+        if (PackageLimits.Check(bytes, options) is { } tooLarge)
+        {
+            return new TemplateCheckResult(TemplateFormat.Unknown, null, [tooLarge]);
+        }
+
         TemplateFormat format = DetectFormat(bytes);
         TemplateStamp? stamp = ReadStamp(bytes, format);
         List<TemplateCheckProblem> problems = new List<TemplateCheckProblem>();

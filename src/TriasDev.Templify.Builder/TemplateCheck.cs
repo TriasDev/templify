@@ -58,6 +58,24 @@ public sealed record TemplateCheckOptions
     /// versioned component the host uses should be registered.
     /// </summary>
     public ComponentCatalog? Components { get; init; }
+
+    /// <summary>
+    /// Gets the most entries the package may have; more is TB9300 and the check stops. Default: 1,000. Upload limits
+    /// are counted while reading, since a package can declare false sizes.
+    /// </summary>
+    public int MaximumEntries { get; init; } = 1000;
+
+    /// <summary>Gets the most bytes all entries may unpack to; more is TB9300 at the entry that crosses it. Default: 64 MiB.</summary>
+    public long MaximumUnpackedSize { get; init; } = 64L * 1024 * 1024;
+
+    /// <summary>
+    /// Gets the most bytes the XML entries (<c>.xml</c>, <c>.rels</c>: what the engine parses) may unpack to; more is
+    /// TB9300 at the entry that crosses it. Default: 8 MiB.
+    /// </summary>
+    public long MaximumMarkupSize { get; init; } = 8L * 1024 * 1024;
+
+    /// <summary>Gets the most characters of text one paragraph may have; more is TB9300 at the paragraph. Default: 20,000.</summary>
+    public int MaximumParagraphLength { get; init; } = 20_000;
 }
 
 /// <summary>The result of <see cref="TemplateInspector.Check"/> or <see cref="TemplateInspector.CheckDefinition"/>.</summary>
