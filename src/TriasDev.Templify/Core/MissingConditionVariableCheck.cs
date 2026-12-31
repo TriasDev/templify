@@ -7,14 +7,11 @@ using TriasDev.Templify.Conditionals;
 namespace TriasDev.Templify.Core;
 
 /// <summary>
-/// Reports the variables that a condition evaluates for truthiness on their own (bare operands, e.g.
-/// <c>{{#if Missing}}</c> or <c>{{#if A and not Missing}}</c>) and that cannot be resolved in the data.
+/// Reports condition operands that reference a missing data path.
 /// Shared by the Word and the OpenDocument validators, which supply the loop-scoped resolution.
 /// </summary>
 /// <remarks>
-/// A missing bare operand silently evaluates to <see langword="false"/>, which usually hides a typo or a data
-/// problem, so validation with data reports a <see cref="ValidationWarningType.MissingConditionVariable"/>
-/// warning. The warning is not a <see cref="ValidationErrorType.MissingVariable"/> error and does not affect
+/// The <see cref="ValidationWarningType.MissingConditionVariable"/> warning does not affect
 /// <see cref="ValidationResult.IsValid"/> or <see cref="ValidationResult.MissingVariables"/>.
 /// </remarks>
 internal static class MissingConditionVariableCheck
@@ -44,7 +41,7 @@ internal static class MissingConditionVariableCheck
                 continue;
             }
 
-            foreach (Conditionals.Engine.VariableNode variable in ConditionalEvaluator.CollectBareOperandVariables(ConditionalEvaluator.Parse(expression)))
+            foreach (Conditionals.Engine.VariableNode variable in ConditionalEvaluator.CollectValidationVariables(ConditionalEvaluator.Parse(expression)))
             {
                 string path = variable.Path;
 
@@ -54,8 +51,7 @@ internal static class MissingConditionVariableCheck
                     continue;
                 }
 
-                string message = $"Condition '{expression}' uses variable '{path}', which is not provided in the data. " +
-                    "It is treated as false.";
+                string message = $"Condition '{expression}' uses variable '{path}', which is not provided in the data.";
                 if (!warnings.Any(w => w.Type == ValidationWarningType.MissingConditionVariable && w.Message == message))
                 {
                     warnings.Add(ValidationWarning.Create(ValidationWarningType.MissingConditionVariable, message, match.Value));

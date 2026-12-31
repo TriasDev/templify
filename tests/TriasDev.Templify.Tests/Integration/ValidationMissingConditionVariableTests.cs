@@ -8,7 +8,7 @@ namespace TriasDev.Templify.Tests.Integration;
 
 /// <summary>
 /// <c>ValidateTemplate(template, data)</c> warns (<see cref="ValidationWarningType.MissingConditionVariable"/>) when a
-/// condition evaluates a variable that is missing from the data for truthiness on its own. Every case is validated as
+/// condition references a missing data path. Every case is validated as
 /// a Word and as an OpenDocument template, directly and through the <see cref="TemplateProcessor"/> facade.
 /// </summary>
 public sealed class ValidationMissingConditionVariableTests
@@ -104,6 +104,41 @@ public sealed class ValidationMissingConditionVariableTests
         Assert.Empty(result.MissingVariables);
     }
 
+    [Theory]
+    [InlineData("order.priority = \"high\"", "order.priority")]
+    [InlineData("3 < order.weight", "order.weight")]
+    [InlineData("order.region in (\"EU\", \"US\")", "order.region")]
+    [InlineData("order.note is empty", "order.note")]
+    [InlineData("Missing is not empty", "Missing")]
+    [InlineData("A and Missing is empty", "Missing")]
+    [InlineData("Items[9] = \"x\"", "Items[9]")]
+    [InlineData("Status contains order.category", "order.category")]
+    public void MissingValueOperand_WarnsWithoutChangingValidity(string condition, string path)
+    {
+        string marker = $"{{{{#elseif {condition}}}}}";
+        ValidationResult result = Validate(Data(), "{{#if A}}", "a", marker, "b", "{{/if}}");
+
+        ValidationWarning warning = Assert.Single(ConditionWarnings(result));
+        Assert.Contains($"uses variable '{path}'", warning.Message);
+        Assert.DoesNotContain("treated as false", warning.Message);
+        Assert.Equal(marker, warning.Location);
+        Assert.True(result.IsValid);
+        Assert.Empty(result.MissingVariables);
+    }
+
+    [Fact]
+    public void InLoop_ComparisonChecksPathsAgainstTheItem()
+    {
+        ValidationResult result = Validate(
+            Data(),
+            "{{#foreach item in Items}}",
+            "{{#if item.Title = \"i1\" or item.Kind = \"service\"}}", "x", "{{/if}}",
+            "{{/foreach}}");
+
+        ValidationWarning warning = Assert.Single(ConditionWarnings(result));
+        Assert.Contains("uses variable 'item.Kind'", warning.Message);
+    }
+
     public static TheoryData<string> NoWarningConditions => new TheoryData<string>
     {
         "A",
@@ -111,9 +146,11 @@ public sealed class ValidationMissingConditionVariableTests
         "A and Status = \"Active\"",
         "Missing exists",
         "not (Missing exists)",
-        "Missing is empty",
-        "Missing is not empty",
-        "A and Missing is empty",
+        "order.note exists",
+        "Status is empty",
+        "Empty is not empty",
+        "Status = \"order.priority\"",
+        "Items[0].Title = \"i1\"",
         "Status = Active",
         "Missing = \"x\"",
         "Missing != Other",
@@ -129,7 +166,7 @@ public sealed class ValidationMissingConditionVariableTests
 
     [Theory]
     [MemberData(nameof(NoWarningConditions))]
-    public void NonBareOrResolvedOperand_DoesNotWarn(string condition)
+    public void OptionalLiteralOrResolvedOperand_DoesNotWarn(string condition)
     {
         ValidationResult result = Validate(Data(), $"{{{{#if {condition}}}}}", "x", "{{/if}}");
 
@@ -139,7 +176,7 @@ public sealed class ValidationMissingConditionVariableTests
     [Fact]
     public void WithoutData_DoesNotWarn()
     {
-        ValidationResult result = Validate(null, "{{#if Missing}}", "x", "{{/if}}");
+        ValidationResult result = Validate(null, "{{#if Missing or order.total > 0}}", "x", "{{/if}}");
 
         Assert.Empty(result.Warnings);
         Assert.True(result.IsValid);

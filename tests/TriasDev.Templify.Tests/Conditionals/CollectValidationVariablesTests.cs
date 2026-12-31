@@ -6,10 +6,9 @@ using TriasDev.Templify.Conditionals;
 namespace TriasDev.Templify.Tests.Conditionals;
 
 /// <summary>
-/// <see cref="ConditionalEvaluator.CollectBareOperandVariables"/> finds the variables evaluated for truthiness on
-/// their own.
+/// <see cref="ConditionalEvaluator.CollectValidationVariables"/> identifies condition operands to check against data.
 /// </summary>
-public sealed class CollectBareOperandVariablesTests
+public sealed class CollectValidationVariablesTests
 {
     [Theory]
     [InlineData("A", "A")]
@@ -23,7 +22,11 @@ public sealed class CollectBareOperandVariablesTests
     [InlineData("(A and B) = true", "A,B")]
     [InlineData("not (A = B)", "")]
     [InlineData("A exists", "")]
-    [InlineData("A is empty or B is not empty", "")]
+    [InlineData("A is empty or B is not empty", "A,B")]
+    [InlineData("A.B exists", "")]
+    [InlineData("A.B = C.D", "A.B,C.D")]
+    [InlineData("A.B in (C.D, Other, \"E.F\")", "A.B,C.D")]
+    [InlineData("not (Items[2] >= 1.5)", "Items[2]")]
     [InlineData("Status = Active", "")]
     [InlineData("A != B", "")]
     [InlineData("A > 1", "")]
@@ -32,10 +35,10 @@ public sealed class CollectBareOperandVariablesTests
     [InlineData("A startswith B or C endswith D", "")]
     [InlineData("true and not null", "")]
     [InlineData("\"text\"", "")]
-    public void CollectsBareOperands(string expression, string expected)
+    public void CollectsValidationVariables(string expression, string expected)
     {
         IEnumerable<string> paths = ConditionalEvaluator
-            .CollectBareOperandVariables(ConditionalEvaluator.Parse(expression))
+            .CollectValidationVariables(ConditionalEvaluator.Parse(expression))
             .Select(v => v.Path);
 
         Assert.Equal(expected, string.Join(",", paths));

@@ -245,7 +245,7 @@ the syntax only. Inside a loop, the whole path of an item (`{{line.product.name}
 items: it counts as present when at least one item has it (a `null` on the way counts too), otherwise the outer
 scopes and the data are tried, as processing does. `validation.Warnings` reports loops over empty collections (`EmptyLoopCollection`, controlled by
 `WarnOnEmptyLoopCollections`), condition keywords used as variable names (`ReservedWordAsVariable`) and conditions
-that test a variable missing from the data on its own (`MissingConditionVariable`, see below). Warnings never make
+that reference missing data paths (`MissingConditionVariable`, see below). Warnings never make
 `IsValid` false.
 
 `ValidationWarning.Type` is one of these `ValidationWarningType` values:
@@ -254,14 +254,16 @@ that test a variable missing from the data on its own (`MissingConditionVariable
 |------|---------|
 | `EmptyLoopCollection` | A loop collection is empty, so the loop content could not be checked (only with `WarnOnEmptyLoopCollections`) |
 | `ReservedWordAsVariable` | A condition uses a bare keyword (`Exists`, `Empty`, ...) as a variable that is in the data; write `[Exists]` |
-| `MissingConditionVariable` | A condition tests a variable that is not in the data for truthiness on its own, so it is treated as false |
+| `MissingConditionVariable` | A condition references a variable that cannot be resolved in the current scope |
 
 `MissingConditionVariable` covers variables used as bare operands: the whole condition (`{{#if Missing}}`,
 `{{#elseif Missing}}`, inline `{{#if Missing}}...{{/if}}`) and the operands of `and`, `or` and `not`
-(`{{#if not Missing}}`, `{{#if A and Missing}}`). Inside loops, item properties, named iteration variables and loop
-metadata (`@first`, ...) are resolved as in processing. It is not reported for the operands of `exists`, `is empty`
-and `is not empty` (they are meant for missing values), for comparison operands (`Status = Active` compares with the
-text `Active` when there is no such variable) or for the other operators, and not for inline `{{(...)}}` expressions.
+(`{{#if not Missing}}`, `{{#if A and Missing}}`). It also covers `is empty` and `is not empty` operands and dotted
+or indexed paths used in comparisons, membership tests and string operations (`{{#if order.total > 0}}`,
+`{{#if Roles[0] in ("Admin", "Owner")}}`). Inside loops, item properties, named iteration variables and loop
+metadata (`@first`, ...) are resolved as in processing. Use `exists` to check for an optional variable without a warning.
+Single-word comparison operands stay silent because `Status = Active` compares with the text `Active` when there is
+no such variable. Quote literal text that looks like a path.
 The variable is not added to `MissingVariables` and is not a `MissingVariable` error, so existing validation code
 keeps its result. The warning is the same for Word and OpenDocument templates.
 

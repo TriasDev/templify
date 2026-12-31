@@ -3,6 +3,7 @@
 
 using System.Collections.Frozen;
 using System.Text;
+using TriasDev.Templify.Conditionals.Engine.Operators;
 using TriasDev.Templify.Core;
 using TriasDev.Templify.Placeholders;
 
@@ -313,39 +314,49 @@ internal sealed class ConditionalEvaluator
     }
 
     /// <summary>
-    /// Collects the variables of a parsed expression that are evaluated for truthiness on their own: the whole
-    /// expression (<c>Flag</c>) and the operands of <c>and</c>, <c>or</c> and <c>not</c>.
+    /// Collects condition variables whose absence should produce a warning when validating with data.
     /// </summary>
     /// <remarks>
-    /// Operands of comparisons (<c>Status = Active</c>, where a missing bareword falls back to a string literal),
-    /// of <c>exists</c> / <c>is empty</c> / <c>is not empty</c> (designed for missing values), of <c>in</c> and of
-    /// the string operators are not bare operands. Nested operator nodes are always descended into, so the
-    /// operands of a logical operator nested in a comparison (<c>(A and B) = true</c>) are still found.
+    /// Truthiness and emptiness checks expect variables. In comparisons a bareword can be a literal
+    /// (<c>Status = Active</c>), so only dotted or indexed paths are checked. An explicit <c>exists</c>
+    /// probes for an optional variable.
     /// </remarks>
-    internal static IEnumerable<Engine.VariableNode> CollectBareOperandVariables(Engine.ConditionNode node)
+    internal static IEnumerable<Engine.VariableNode> CollectValidationVariables(Engine.ConditionNode node)
     {
-        return Collect(node, isBooleanContext: true);
+        return Collect(node, parent: null);
 
-        static IEnumerable<Engine.VariableNode> Collect(Engine.ConditionNode node, bool isBooleanContext)
+        static IEnumerable<Engine.VariableNode> Collect(Engine.ConditionNode node, Engine.IConditionOperator? parent)
         {
+            IReadOnlyList<Engine.ConditionNode> operands;
             switch (node)
             {
-                case Engine.VariableNode variable when isBooleanContext:
-                    yield return variable;
-                    break;
-                case Engine.OperatorNode op:
-                    bool isLogical = op.Operator is Engine.Operators.AndOperator
-                        or Engine.Operators.OrOperator
-                        or Engine.Operators.NotOperator;
-                    foreach (Engine.ConditionNode operand in op.Operands)
+                case Engine.VariableNode variable:
+                    bool requiresVariable = parent is null or AndOperator or OrOperator or NotOperator
+                        or IsEmptyOperator or IsNotEmptyOperator;
+                    bool isPath = variable.Path.Contains('.') || variable.Path.Contains('[');
+                    if (requiresVariable || (isPath && parent is not ExistsOperator))
                     {
-                        foreach (Engine.VariableNode v in Collect(operand, isLogical))
-                        {
-                            yield return v;
-                        }
+                        yield return variable;
                     }
-
+                    yield break;
+                case Engine.OperatorNode op:
+                    parent = op.Operator;
+                    operands = op.Operands;
                     break;
+                case Engine.ListNode list:
+                    // List items inherit the membership operator's context.
+                    operands = list.Items;
+                    break;
+                default:
+                    yield break;
+            }
+
+            foreach (Engine.ConditionNode operand in operands)
+            {
+                foreach (Engine.VariableNode child in Collect(operand, parent))
+                {
+                    yield return child;
+                }
             }
         }
     }
